@@ -1,0 +1,80 @@
+## Interface: 30300
+## X-MWH-Provider: 1
+## Title: |cff1784d1ElvUI|r Mortoize's |cffd7b56dGuild|r|cff76b8e7DKP|r
+## Notes: Raid loot, DKP, licit, foglalas es jatekbeli szimulacio.
+## Version: 0.15.2-RC2
+## Dependencies: ElvUI, ElvUI_GearLens
+## OptionalDeps: ElvUI_GRM, ElvUI_InspectData, AtlasLoot, MerfinAtlasLoot, DBM-Core, Skada
+## SavedVariables: ElvUI_MortoizeGuildDKPDB
+
+State.lua
+LocaleStyle.lua
+EnglishLocale.lua
+Integrations.lua
+RaidCatalog.lua
+EncounterCatalog.lua
+BidderExtras.lua
+BidderCache.lua
+Bidder.lua
+BidderHelp.lua
+BidderPlanning.lua
+BidderWatchRow.lua
+BidderConfig.lua
+OfficerNotes.lua
+BankResolver.lua
+Legacy.lua
+BoundedComm.lua
+Runtime.lua
+LootManager.lua
+RaidRewards.lua
+PotionGrades.lua
+RaidBonuses.lua
+RaidTemplates.lua
+Finance.lua
+Queries.lua
+RoleProtocol.lua
+DirectoryProtocol.lua
+AuctionWorkflow.lua
+ConsumableCatalog.lua
+Consumables.lua
+RaidLifecycle.lua
+RaidLootSetup.lua
+RaidBoE.lua
+LootRouting.lua
+EpicLedger.lua
+Administration.lua
+Backup.lua
+EquipmentFacts.lua
+EquipmentWarnings.lua
+EncounterControl.lua
+DKPViews.lua
+UI.lua
+LootManagerConfig.lua
+Simulation.lua
+RewardWidgets.lua
+ConsumableEditor.lua
+ProfileStore.lua
+ConfigCodec.lua
+ConfigProfiles.lua
+ConfigTransfer.lua
+ProfileRewards.lua
+ProfileWidgets.lua
+ConfigSharingUI.lua
+RoleConfiguration.lua
+ProfileOptions.lua
+Sections.lua
+CommandCenter.lua
+Operations.lua
+ProfileSessions.lua
+ProfileLoot.lua
+ProfileOperations.lua
+ManagementHelp.lua
+UIGeometry.lua
+Sidekick.lua
+History.lua
+EncounterHistory.lua
+RaidAutomation.lua
+FinanceAnnouncements.lua
+Launcher.lua
+Libs\LibMortoizeWhisper-1.0\LibMortoizeWhisper-1.0.lua
+WhisperProvider.lua

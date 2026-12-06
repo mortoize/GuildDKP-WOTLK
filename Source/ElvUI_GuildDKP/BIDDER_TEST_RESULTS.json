@@ -1,0 +1,179 @@
+{
+  "version": "0.7.1-beta1",
+  "date": "2026-11-10T18:44:59.812236",
+  "live_client_tested": false,
+  "tests": [
+    {
+      "name": "test_inline_gui.py",
+      "passed": true,
+      "output": "PASS actual AceGUI 3.0 + native Label: custom progress creation, height, embedding, release and pool reuse\nPASS actual native dropdown item and Label: item properties hover, leave, pool reuse and saved-item links\nPASS actual Dropdown/Pullout: selected item hover, item controls and release/reacquire\nPASS single-line deduplicated watch row: geometry, MS/OS controls, edit/tooltip and pool reuse\nPASS in-place save/cancel/spec-delete/item-delete, draft preservation and distinct simultaneous rows\nPASS native InlineGroup: highlighted separate watch settings frame\nPASS native LM framed section: gold border and pooled-state restoration\n",
+      "error": ""
+    },
+    {
+      "name": "test_bar_loot.py",
+      "passed": true,
+      "output": "PASS 60 loot-bar preview/position/isolation and raid material/blood/token participation checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_icon_roll.py",
+      "passed": true,
+      "output": "PASS 40 embedded icon and one-shot manual/automatic roll checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_loot_manager.py",
+      "passed": true,
+      "output": "PASS 51 loot manager lifecycle, queue, countdown, cap, reserve and deferred-custody checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_lm_policy_sets.py",
+      "passed": true,
+      "output": "PASS 14 announcement-set, exact-quality, fixed-MIN and obsolete-price isolation checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_raid_start_size.py",
+      "passed": true,
+      "output": "PASS 24 neutral raid-start, mixed-boss rewards, shared end bonus and compatibility checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_templates_views.py",
+      "passed": true,
+      "output": "PASS 32 named template CRUD/snapshot, callable roles, officer-note views and UI recovery checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_template_persistence_authority.py",
+      "passed": true,
+      "output": "PASS 27 actual AceConfig confirm, template save/reload/serialization and dynamic Master Looter authority checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_raid_setup_routing.py",
+      "passed": true,
+      "output": "PASS 38 raid-entry RW/native Master Loot, handover guards, quality routes, no-winner DE, receipt/DKP/provenance checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_raid_boe_template.py",
+      "passed": true,
+      "output": "PASS 34 BoE fact/cache, template isolation, bank protection/receipts, auction/no-winner and legacy migration checks\nPASS real serializer: guild-bank custody flags survive reload\n",
+      "error": ""
+    },
+    {
+      "name": "test_raid_rewards.py",
+      "passed": true,
+      "output": "PASS 33 raid reward snapshot, mixed-difficulty, bank dedup, acknowledgement, conflict and deferred-close checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_raid_bonuses.py",
+      "passed": true,
+      "output": "PASS 28 actual-callback Skada potion grades/count thresholds, roles, dedup and acknowledgement checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_lm_configuration.py",
+      "passed": true,
+      "output": "PASS 239 framed full-width manager UI, dedup, reserve variants and potion-stage configuration checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_win_cleanup.py",
+      "passed": true,
+      "output": "PASS 24 trusted own-win cleanup, replay/tie/cancel/foreign protection and score-cache preservation checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_responsive.py",
+      "passed": true,
+      "output": "PASS 22 responsive OS, cancellation, key uniqueness, in-place model and deletion checks\n",
+      "error": ""
+    },
+    {
+      "name": "test_planning.py",
+      "passed": true,
+      "output": "PASS 45 planning/cache/watch checks; 600+ items, reload, changed inputs, recommendation, direct controls\n",
+      "error": ""
+    },
+    {
+      "name": "test_pipeline.py",
+      "passed": true,
+      "output": "{\"passed\": true, \"checks\": 28, \"uncached_items_processed\": 40, \"real_client_render_tested\": false}\n",
+      "error": ""
+    },
+    {
+      "name": "test_merfin_real.py",
+      "passed": true,
+      "output": "PASS real installed AtlasLoot: 36 raid/difficulty combinations {\"NAXX/10 NM\": 144, \"NAXX/25 NM\": 238, \"NAXX/10 HC\": 0, \"NAXX/25 HC\": 0, \"EOE/10 NM\": 17, \"EOE/25 NM\": 27, \"EOE/10 HC\": 0, \"EOE/25 HC\": 0, \"OS/10 NM\": 22, \"OS/25 NM\": 25, \"OS/10 HC\": 0, \"OS/25 HC\": 0, \"ULDUAR/10 NM\": 208, \"ULDUAR/25 NM\": 252, \"ULDUAR/10 HC\": 0, \"ULDUAR/25 HC\": 0, \"TOC/10 NM\": 66, \"TOC/25 NM\": 81, \"TOC/10 HC\": 66, \"TOC/25 HC\": 81, \"ONY/10 NM\": 42, \"ONY/25 NM\": 42, \"ONY/10 HC\": 0, \"ONY/25 HC\": 0, \"ICC/10 NM\": 142, \"ICC/25 NM\": 151, \"ICC/10 HC\": 145, \"ICC/25 HC\": 147, \"RS/10 NM\": 12, \"RS/25 NM\": 16, \"RS/10 HC\": 12, \"RS/25 HC\": 16, \"VOA/10 NM\": 462, \"VOA/25 NM\": 466, \"VOA/10 HC\": 0, \"VOA/25 HC\": 0}\nACTUAL ItemDB + Token + Wrath + 335 overlay PASS {'NAXX/10 NM': 138, 'NAXX/25 NM': 231, 'EOE/10 NM': 17, 'EOE/25 NM': 27, 'OS/10 NM': 22, 'OS/25 NM': 25, 'ULDUAR/10 NM': 198, 'ULDUAR/25 NM': 240, 'TOC/10 NM': 66, 'TOC/25 NM': 81, 'ONY/10 NM': 39, 'ONY/25 NM': 39, 'ICC/10 NM': 140, 'ICC/25 NM': 143, 'RS/10 NM': 12, 'RS/25 NM': 16, 'VOA/10 NM': 407, 'VOA/25 NM': 416}\nACTUAL ICC provider PASS: Primordial Saronite, both Acidic Bloods, six Sanctification tokens\nICC all-mode union PASS: 563 unique loot IDs\nPersistent loot cache PASS: provider-free reuse, version invalidation, explicit refresh, index reconstruction\nLM provenance PASS: known T7-T10 loot independent of personal bidder tier filters\nReserve picker PASS: actual provider parameter order and 10/25 NM/HC tables\n",
+      "error": ""
+    },
+    {
+      "name": "test_config.py",
+      "passed": true,
+      "output": "{\"passed\": true, \"checks\": 117, \"released_crash_reproduced\": true, \"actual_gearlens_profiles\": true, \"actual_elvui_registry\": true, \"live_client_render_tested\": false}\n",
+      "error": ""
+    },
+    {
+      "name": "test_bidder.py",
+      "passed": true,
+      "output": "PASS 80 bidder checks; all Lua compiled\n",
+      "error": ""
+    },
+    {
+      "name": "test_providers.py",
+      "passed": true,
+      "output": "PASS real installed AtlasLoot: 36 raid/difficulty combinations {\"NAXX/10 NM\": 144, \"NAXX/25 NM\": 238, \"NAXX/10 HC\": 0, \"NAXX/25 HC\": 0, \"EOE/10 NM\": 17, \"EOE/25 NM\": 27, \"EOE/10 HC\": 0, \"EOE/25 HC\": 0, \"OS/10 NM\": 22, \"OS/25 NM\": 25, \"OS/10 HC\": 0, \"OS/25 HC\": 0, \"ULDUAR/10 NM\": 208, \"ULDUAR/25 NM\": 252, \"ULDUAR/10 HC\": 0, \"ULDUAR/25 HC\": 0, \"TOC/10 NM\": 66, \"TOC/25 NM\": 81, \"TOC/10 HC\": 66, \"TOC/25 HC\": 81, \"ONY/10 NM\": 42, \"ONY/25 NM\": 42, \"ONY/10 HC\": 0, \"ONY/25 HC\": 0, \"ICC/10 NM\": 142, \"ICC/25 NM\": 151, \"ICC/10 HC\": 145, \"ICC/25 HC\": 147, \"RS/10 NM\": 12, \"RS/25 NM\": 16, \"RS/10 HC\": 12, \"RS/25 HC\": 16, \"VOA/10 NM\": 462, \"VOA/25 NM\": 466, \"VOA/10 HC\": 0, \"VOA/25 HC\": 0}\nPASS real installed Merfin loot rows and exact-mode fallback {\"ULDUAR/10 NM\": 233, \"ULDUAR/25 NM\": 235, \"TOC/10 NM\": 66, \"TOC/25 NM\": 81, \"ONY/10 NM\": 20, \"ONY/25 NM\": 20, \"ICC/10 NM\": 141, \"ICC/25 NM\": 143, \"RS/10 NM\": 12, \"RS/25 NM\": 16, \"VOA/10 NM\": 407, \"VOA/25 NM\": 416}\n",
+      "error": ""
+    },
+    {
+      "name": "test_gls.py",
+      "passed": true,
+      "output": "PASS actual GearLens 0.12.3 Lua: MS/OS, ownership, bag/MH+OH baseline, BTANK BiS/alternative lookup without item query\n",
+      "error": ""
+    },
+    {
+      "name": "run_regression.py",
+      "passed": true,
+      "output": "PASS: Lua 5.1 compact UI drag/drop, MAX/STEP, officer note acknowledgement and two-client catch-up\nPASS: full legacy event/UI path: unconfigured Start, host balance query, net cap, pass, OS roll\nPASS: AtlasLoot and MerfinAtlasLoot catalog/list adapters, exact difficulty and spec filtering\n",
+      "error": ""
+    },
+    {
+      "name": "ecosystem",
+      "passed": true,
+      "output": "{\n  \"tests\": [\n    {\n      \"name\": \"GearLens regression: gearlens_tests.lua\",\n      \"status\": \"passed\",\n      \"result\": 306\n    },\n    {\n      \"name\": \"GearLens regression: model_tests.lua\",\n      \"status\": \"passed\",\n      \"result\": 250\n    },\n    {\n      \"name\": \"GearLens regression: revision_tests.lua\",\n      \"status\": \"passed\",\n      \"result\": 120\n    },\n    {\n      \"name\": \"GearLens regression: group_tests.lua\",\n      \"status\": \"passed\",\n      \"result\": 62\n    },\n    {\n      \"name\": \"GearLens regression: profession_tests.lua\",\n      \"status\": \"passed\",\n      \"result\": 51\n    },\n    {\n      \"name\": \"GearLens regression: character_score_tests.lua\",\n      \"status\": \"passed\",\n      \"result\": 179\n    },\n    {\n      \"name\": \"GearLens regression: live_item_tests.lua\",\n      \"status\": \"passed\",\n      \"result\": 35\n    },\n    {\n      \"name\": \"Native reader, effect states, uncertainty and metric invalidation (no equipment fixtures)\",\n      \"status\": \"passed\",\n      \"result\": 124\n    },\n    {\n      \"name\": \"Worn inventory tooltip: native proc reproduction, conditional advice and raw/profession gates\",\n      \"status\": \"passed\",\n      \"result\": 29\n    },\n    {\n      \"name\": \"Effect-state analysis, stacks/set thresholds, caps and exact Stoneskin-to-Agility reproduction\",\n      \"status\": \"passed\",\n      \"result\": 25\n    },\n    {\n      \"name\": \"Spec stat/cap advice: researched BDK arithmetic, socket tradeoffs, head enchants and all 33 profiles\",\n      \"status\": \"passed\",\n      \"result\": 212\n    },\n    {\n      \"name\": \"Sigil of Insolence analytical value, cooperative tooltip queue and stale/hidden protection\",\n      \"status\": \"passed\",\n      \"result\": 27\n    },\n    {\n      \"name\": \"Native equipment cache fit and coalesced startup event burst\",\n      \"status\": \"passed\",\n      \"result\": 389\n    },\n    {\n      \"name\": \"Carbonite punk detection: Stormwind, sanctuary opt-in, cap/TTL, secure HUD and no inspect paths\",\n      \"status\": \"passed\",\n      \"result\": 2894\n    },\n    {\n      \"name\": \"GRM persistence, dual builds, protocol-2 and self-report regression\",\n      \"status\": \"passed\",\n      \"result\": 44\n    },\n    {\n      \"name\": \"GS and GLS are persisted before ordinary UPDATE consumers, even with labels off\",\n      \"status\": \"passed\",\n      \"result\": 3\n    },\n    {\n      \"name\": \"Metric pair shares exact snapshot; unchanged GS/GLS reuses computations\",\n      \"status\": \"passed\",\n      \"result\": 2\n    },\n    {\n      \"name\": \"Cached guild scores survive record release and Lua SavedVariables round-trip\",\n      \"status\": \"passed\",\n      \"result\": 2\n    },\n    {\n      \"name\": \"External recalculation emits METRIC; identical report does not churn callbacks\",\n      \"status\": \"passed\",\n      \"result\": 5\n    },\n    {\n      \"name\": \"Duplicate profession data preserves fingerprint and invalidates neither score\",\n      \"status\": \"passed\",\n      \"result\": 2\n    },\n    {\n      \"name\": \"New talent record overrides a lagging own-character profile context\",\n      \"status\": \"passed\",\n      \"result\": 1\n    },\n    {\n      \"name\": \"Explicit same-class GearLens evaluation profile override remains supported\",\n      \"status\": \"passed\",\n      \"result\": 1\n    },\n    {\n      \"name\": \"GRM saves real InspectData GLS and flags old model without deleting historical data\",\n      \"status\": \"passed\",\n      \"result\": 4\n    },\n    {\n      \"name\": \"GRM uses shared GS with external API poisoned; missing or mismatched data never falls back\",\n      \"status\": \"passed\",\n      \"result\": 3\n    },\n    {\n      \"name\": \"PlayerAlias reads the same GLS without requesting or calculating inspect data\",\n      \"status\": \"passed\",\n      \"result\": 1\n    },\n    {\n      \"name\": \"GuildDKP uses service-returned C freshness and bounded temporary snapshots\",\n      \"status\": \"passed\",\n      \"result\": 3\n    },\n    {\n      \"name\": \"Repeated identical updates have bounded retained Lua memory\",\n      \"status\": \"passed\",\n      \"result\": {\n        \"limit_kib\": 32,\n        \"retained_lua_kib\": 0.150390625,\n        \"iterations\": 500\n      }\n    },\n    {\n      \"name\": \"RoleUISync actual adapter preserves character-local GearLens preferences\",\n      \"status\": \"passed\",\n      \"result\": 3\n    },\n    {\n      \"name\": \"Independent InspectData-only VM reads persisted GS/GLS without GearLens or inspect requests\",\n      \"status\": \"passed\",\n      \"result\": 3\n    },\n    {\n      \"name\": \"Tooltip lifecycle: repeated native refresh, modifier churn, cache retention, genuine invalidation and item switching\",\n      \"status\": \"passed\",\n      \"result\": 982\n    },\n    {\n      \"name\": \"RoleUISync Omen3: native AceDB, SetAnchors, profile callbacks, modes and transfer\",\n      \"status\": \"passed\",\n      \"result\": 12\n    },\n    {\n      \"name\": \"Carbonite social window: native geometry, 27 sizes, tab reuse, combat deferral and RUIS\",\n      \"status\": \"passed\",\n      \"result\": 353\n    },\n    {\n      \"name\": \"Carbonite social inner panels: native Guild/Who/Friends scrolling, Raid slots, pooling and restoration\",\n      \"status\": \"passed\",\n      \"result\": 6704\n    },\n    {\n      \"name\": \"Carbonite social screenshot regression: inherited tab/text anchors, guild controls and column alignment\",\n      \"status\": \"passed\",\n      \"result\": 146\n    },\n    {\n      \"name\": \"Carbonite social resize grip: native resizing, persistence, lock/combat guards and reuse\",\n      \"status\": \"passed\",\n      \"result\": 11\n    },\n    {\n      \"name\": \"All ElvUI-dependent/optional modules: Lua 5.1 syntax, TOC paths, interface and module names\",\n      \"status\": \"passed\",\n      \"result\": {\n        \"module_collections\": 9,\n        \"lua_files_compiled\": 146,\n        \"direct_inspect_calls\": [\n          {\n            \"file\": \"ElvUI_InspectData\\\\Source\\\\ElvUI_InspectData\\\\Core.lua\",\n            \"line\": 489\n          }\n        ]\n      }\n    }\n  ],\n  \"module_collections\": 9\n}\n",
+      "error": ""
+    }
+  ],
+  "source_sha256": {
+    "Bidder.lua": "92dfc40c5f48df66e68f5e94afad05463ccb470c43548e53a48c537665d75cad",
+    "BidderCache.lua": "2eaffc97099689e0fbdb6552c583952de707d38ec425e569de4a96f3f59af468",
+    "BidderConfig.lua": "e066d02e89d18a2db4e45e7d9b106b64bfe31a0152ad2055d3492367e7885a85",
+    "BidderExtras.lua": "22554407cf202159bba204c871cc2b210f78960b4790c023f7360d44ac8a1381",
+    "BidderHelp.lua": "04fd0e21bb8f821851b94397f96643b1c66286015a523586521b00b4fcc2900a",
+    "BidderPlanning.lua": "b12f7f871e60b025d7a5ce2f14941be53f1679a3de9dd7e22c4bd20c89181a0e",
+    "BidderWatchRow.lua": "5465b9dd8888739d19351c735bca0d1f1759b0b6fd558b1986e03074a73866ad",
+    "DKPViews.lua": "1ebf4d4ceda44914eecde04861d374d63324f8dd4ddd0480b6a0f83f5318d66e",
+    "Integrations.lua": "b8c8f537f71bb3f9abd665583b8e33d880b95108e57e1bbd2a4889b54682ccc4",
+    "Legacy.lua": "78702312be0ea502917ad5db69cef23bbacff073b5e2b2c52c7e0e44b0bf5129",
+    "LootManager.lua": "d6c9d1da1d8e08b24f34286806517837254414e90143082fd46b86bbd13693c0",
+    "LootManagerConfig.lua": "0d6244d0d3e08c91340ca23f0f1bc338b00fad7ab0c7b730ab980f23161dcd92",
+    "LootRouting.lua": "ac6787991c05cc0c879010e3009cb571162750e93c37a11dd0d545e77599d62d",
+    "OfficerNotes.lua": "321884eb314d23492efb74e86b5ff000a8ab099823062d8161c73e6300a67074",
+    "PotionGrades.lua": "86fdd35837fe084a44ffdcb3fc30c2a79ae23b401c6d05c299244838a21362bd",
+    "RaidBoE.lua": "e7a95f109fe4392edacac0146363390712478e338865ea4703d5acfa7ea99dbb",
+    "RaidBonuses.lua": "292fa9137974a329e1200ded2e271147afce26c4d41db81de0b85ab268187fd1",
+    "RaidCatalog.lua": "d2892fe207c6d64a0a6426f51c31315b9605450940698bf5f6f8b4ea29d1c2ac",
+    "RaidLootSetup.lua": "a66df1112959f662788a7ea60d10573b9606972504cdea4bb0ad20d5a9ee0a26",
+    "RaidRewards.lua": "8a72b3d0d55ada294c5f8d205ee2bfe9cd8d82970c34ba85ef2553a27a83460b",
+    "RaidTemplates.lua": "51d0e2535d7792d32d69986aee25fc165c2738781cd8bf4e6dc25f2f8a3b510b",
+    "Runtime.lua": "07ef903b80261643f946c6ab556ba82c82ebd2c520a13edbc8dae546b7b30c03",
+    "Simulation.lua": "7bafbba979d537508dfe14e4e971646fdcbb8fd396214e28a4bfc77d873a3a2e",
+    "State.lua": "368cdd1bb8ad605ea21d57a7552ddeff328a277da53042dd42840d3bc1471d20",
+    "UI.lua": "a269e00cbcea1374d99d305dc8d8507cbf39fb2ebe9944b493b4414949c74cfb"
+  },
+  "passed": true
+}

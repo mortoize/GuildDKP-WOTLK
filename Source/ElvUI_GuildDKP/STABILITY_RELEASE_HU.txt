@@ -1,0 +1,244 @@
+TELJES ADDON-STABILITÁSI JAVÍTÓCSOMAG — 2026.12.05.1
+Eredeti WotLK 3.3.5a / build 12340 / Interface 30300 / Lua 5.1
+
+Ez a kiadás csomagokat készít. A készítése során nem történt játékba telepítés,
+WTF-/SavedVariables-írás, addonüzenet-küldés, MotD-/guildnote-/pénzügyi művelet.
+A futó kliensben és raidben történő elfogadás még hátravan.
+
+TARTALOM ÉS ALKALMAZÁSI SORREND
+
+1. ElvUI_GuildDKP 0.15.1-RC1: teljes saját addon, a korábbi mappa helyére.
+2. Mortoizes_RaidFails 0.9.0-RC1: teljes core + mind a kilenc raidmodul.
+3. External_Stability_20261205_1.zip: kilenc külső fájl ellenőrzött overlaye.
+4. WeakAura_Stability_20261205_1.zip: két célzott WA-import és a mezőszintű diff.
+5. MortoizeStabilityMonitor 0.1.0-RC1: opcionális, kézzel indítható diagnosztika.
+
+Minden saját ZIP-ben közvetlenül az addonmappa vagy addonmappák vannak.
+A külső overlay ZIP nem teljes addon: a FILES alatt levő fájlok a megfelelő
+meglévő addonhoz tartoznak. A teljes addonmappát nem szabad overlayvel lecserélni.
+
+A korábbi LibGetFrame scan engine 2026.12.05.3 továbbra is szükséges, ha már
+telepítettük, maradjon meg. A jelen kiadás nem helyettesíti egy régi beágyazott
+LibGetFrame-változattal. RoleUISync aktuális login-javítása 0.4.20-RC1.
+
+Minden éles telepítés későbbi, külön művelet: teljesen bezárt játék, megőrzött
+addon- és SavedVariables-mentés, majd az összetartozó fájlok és modulok együtt.
+Az új TOC-fájlok és azonos minorú könyvtárpéldányok miatt teljes kliensújraindítás
+kell. A /reload önmagában nem a kiadás elfogadási próbája.
+
+F01 — SPECIALIZEDABSORBS: A TÉNYLEGESEN KIVÁLASZTHATÓ PÉLDÁNYOK JAVÍTÁSA
+
+Fájlok az overlayben:
+  Cell/Libs/SpecializedAbsorbs-1.0/SpecializedAbsorbs-1.0.lua
+  WeakAuras/Libs/SpecializedAbsorbs-1.0/SpecializedAbsorbs-1.0.lua
+  DBM-Core/Libs/SpecializedAbsorbs-1.0/SpecializedAbsorbs-1.0.lua
+  ElvUI_ProjectZidras/Libraries/SpecializedAbsorbs-1.0/SpecializedAbsorbs-1.0.lua
+
+A javított minor 4-et eddig a javítatlan minor 7 felülírhatta a LibStubban.
+Mind a négy jelenlegi példány ugyanazt a bemeneti védelmet kapta, a saját
+upstream minorjának megőrzésével. A UnitDispatch csak érvényes függvényt,
+nem üres GUID-t, létező és frissen GUID-egyező unitot fogad el; a getter
+Lua-hibája vagy érvénytelen/nem véges/negatív eredménye 0-ra vezet.
+Új diagnosztikai marker: MortoizeUnitDispatchFix.revision=2026.12.05.1.
+Ez Lua-helyességi javítás. A pcall nem képes natív memóriasértést megfogni.
+
+A LibStub és CallbackHandler könyvtármappákat meg kell őrizni. Nem kell őket
+kitörölni vagy másik WoW-generációból származó könyvtárakkal lecserélni.
+
+F02 — GUILDDKP: KORLÁTOS FOGADÁS, VÁLTOZATLAN ÜZLETI JOGOSULTSÁG
+
+Új modul: BoundedComm.lua; módosult Runtime.lua, ConfigTransfer.lua és TOC.
+A fő MORTGDKP2 és a MORTGDKPCFG1 prefix a saját korlátos fogadóhoz kerül.
+Az AceComm küldőoldala és a helyi WotLK-fragmentformátum megmarad: az 1/2/3
+vezérlőbyte a prefix végén jelzi az első/középső/utolsó fragmentet.
+A többi addon AceComm-ját, globális függvényét és könyvtárminorját nem írjuk át.
+
+A fő payload legfeljebb 524288 byte, 24000 szerkezeti token és 32-es mélység.
+Az ismert kind allowlist még a Deserialize előtt ellenőrzött.
+A konfigurációs payload legfeljebb 8192 byte; a meglévő részletes ConfigTransfer
+preflight, kérés/nonce/index/ACK és jogosultsági szabályok is megmaradnak.
+
+Közös korlátok: 16 párhuzamos stream, összesen 2 MiB spool, 4096 fragment/stream,
+180 másodperc a stream kezdetétől, legfeljebb 32 várakozó teljes üzenet / 2 MiB.
+Üres fragmentek is fogyasztják a csomagszámkeretet. Küldőnként 80 csomagos burst,
+40 csomag/s utántöltés, 256 KiB byte-burst / 32 KiB/s; közös byte-burst 1 MiB,
+256 KiB/s utántöltéssel. A rátakulcsok száma legfeljebb 128.
+
+A 16 KiB feletti teljes üzenetekből legfeljebb egy fut képkockánként.
+A soron belüli FIFO rend megmarad. Kontextusváltás eldobja a befejezetlen,
+még nem alkalmazott átadást. A küldő/kapcsolat újra ellenőrzött a feldolgozáskor.
+Az előzetes tagsági cache csak bemeneti szűrő; pénzügyi jogosultságot nem ad.
+A raidtag előbb a kis groupcache-ből ellenőrzött: a rendes raidfragmentek
+GUILD_ROSTER_UPDATE-hullámban sem olvassák végig az egész guildet.
+A végső host/RL/guild/session/round/request/revision/ACK ellenőrzések az eredeti
+üzleti kódban megmaradtak. A limitbe ütköző üzenet nem kerül részben alkalmazásra.
+
+A meglévő history már lapozott. A határokon kívüli egyedi/idegen payload elutasul;
+ezt A.CommDiagnostics számlálja, nem indít chatspam-et vagy pénzügyi újraküldést.
+Másik WoW-verzió payloadba tett AceComm-vezérlőformátuma nem célplatform.
+
+F04 — CELL: VÉGES, ÁLLANDÓ IDEJŰ FLIPBOOK
+
+Fájl: Cell/Compatibility.lua.
+A CreateFlipBook/Play/setterek ellenőrzik a véges pozitív durationt és az egész,
+pozitív rows/columns/frames értékeket, valamint a sprite-sheet kapacitását.
+Érvénytelen létrehozás nil + hibakód; érvénytelen setter false + hibakód, az előző
+állapot megmarad. A jelenlegi két belső hívó érvényes paraméterei megmaradtak.
+A catch-up while helyett közvetlen frame-számítás fut, nagy időugrásra is.
+Nem looping animáció az utolsó frame-en leáll. Stop leválasztja az OnUpdate-ot.
+
+F05 — DBM: GENERÁCIÓHATÁR ÉS FELADATVESZTÉS NÉLKÜLI KERET
+
+Fájl: DBM-Core/modules/Scheduler.lua.
+Callback közben felvett feladat a következő scheduler-generációba kerül.
+Egy menet legfeljebb 64 callbacket és, ha elérhető, 2 ms-os időkeretet használ.
+A már megkezdett callback nem szakítható félbe; az esedékes maradék megmarad.
+Az azonos due idő stabil sorrendjét sorszám adja. Az Unschedule a deferred
+feladatokat is törli. Nil argumentumok, module owner és callbackhiba kezelése
+megmarad; a hiba után nem marad aktív dispatching flag.
+NaN/végtelen/nem szám delay hibát ad; negatív delay 0-ra normalizált.
+A DBMScheduler.MortoizeStability korlátos számlálói: callbacks, budgetYields,
+maxBatch és maxLateness; /mst libs is megjeleníti őket. Üres deferred queue-nál
+nem készül új munkatábla minden képkockán.
+A modulok külön OnUpdate-függvényeinek saját költségét ez a javítás nem keretezi.
+Legitim nagy torlódásnál a figyelmeztetés késhet; ezt a natív DBM-próbában mérni kell.
+
+F08 — ELVUI NAMEPLATES: HELYES DEFAULT ÉS GEOMETRIAI HATÁR
+
+Fájl: ElvUI/Modules/Nameplates/Elements/HealthBar.lua.
+Hiányzó/érvénytelen width vagy height esetén az adott UnitType saját P.nameplates
+alapértékét használja. A mentett profilba nem ír vissza önkényes méretet.
+Mindkét ágban véges pozitív scale, width, height és véges szorzat kell;
+a 100000 feletti geometriát az érintett frissítés nem adja át a natív API-nak.
+Utolsó rendellenes bemenet: NP.stabilityGeometry, egyetlen korlátos rekord.
+Ez megszünteti az ismert nil-szorzási utat. A hiányos profil eredeti létrejöttének
+pontos műveletsora továbbra is kliensdiagnosztikai kérdés.
+
+F03/F09 — KÉT CÉLZOTT WEAKAURA-IMPORT
+
+HunterFood_IMPORT.txt: a meglévő [Merfin] Pet Bar Food Dropdown csoport és
+90 child aurája, az eredeti UID-kkal, class/load/geometry beállításokkal.
+Update meglévő aurákra kell használni; ne új, párhuzamos másolatként importáld.
+Előtte az adott csoport eredeti exportját külön meg kell őrizni a visszaállításhoz.
+A PATCH.json tételesen tartalmazza a 364 megváltozott mező előtte/utána értékét,
+az összes érintett auranevet és UID-t. Egyedi későbbi módosítás esetén ez a diff
+az összehasonlítás alapja; a két import az auditált mentésből készült.
+
+A zárt food panel BAG_UPDATE-ja nem kér inventory-/ikonadatot és nem emittál
+változatlan vizuális állapotot. Nyitott állapotban a bagburst egy célzott,
+késleltetett refresh-re összevont; a SetButton ugyanazt a friss inventoryértéket
+használja. A vizuális producer és a fogyasztó is UID szerint címzett eseményt kap.
+A nem változó hover/pressed no-op. A korábbi 90 -> 8100 fanout így megszűnik.
+Ez Hunterre vonatkozó javítás, a DK-d ICC-crashének nem bizonyított oka.
+
+Baltharus_IMPORT.txt: csak [Bar] [Baltharus] Split.
+FRAME_UPDATE helyett health/target/roster események és 0,2 s-os saját fallback.
+A sikertelen teljes unitfelderítés sűrűsége az eseményhullám alatt is korlátozott.
+Csak megváltozott health/maximum/difficulty/unit kerül új state-ként publikálásra.
+A saját fallback unload után leáll. RS encounter 890 loadhatár megmarad.
+Ezek importszövegek, nem AddOns-mappába másolandó Lua-fájlok.
+
+F06 — RAIDFAILS 0.9.0-RC1: VESZTESÉGMENTES, OPT-IN ARCHÍVUM
+
+Új modulok: StorageCodec.lua és Archive.lua. Minden raidmodul verziója egységes.
+Az MIT-licencű LibSerialize helyi, privát példánya dolgozik: nem regisztrál
+LibStubban és nem érinti a WA vagy más addon serializerét.
+
+Parancsok, kizárólag későbbi telepítés után:
+  /mrf archive              státusz
+  /mrf archive compact      lezárt pullok fokozatos archiválása
+  /mrf archive expand       visszaalakítás normál historytáblákká
+  /mrf archive stop         folyamatban lévő munka megszakítása
+
+Loginon, logouton, hálózati eseményre és harcban nem indul automatikus migráció.
+Compact előtt zárd be a review/export ablakokat és hagyd el a harcot.
+A munka körülbelül 1 ms-os kooperatív részlépésekre bontott. Harc, aktív
+encounter vagy review megnyitása megállítja a compact munkát az eredeti adatokkal.
+Módosult review/epoch esetén az éppen készülő rész eredménye eldobódik.
+Csak elkészült és visszaellenőrzött payload váltja fel a régi pullt.
+A félbemaradt többi pull rendes táblaként megmarad.
+
+A scalar index azonnal olvasható, a részletes evidence/timeline/review bináris
+payloadban van. A normál review kijelölése fokozatosan bontja ki; betöltés közben
+Loading jelzés látható, részleges selection-totál nem jelenik meg teljesként.
+A hibás checksum/payload megmarad, explicit elérhetetlenségi hibát ad, nem alakul
+át üres incidenslistává. A közvetlen belső Copy/Export API továbbra is szinkron
+olvasható; a rendes UI ehhez előbb a fokozatos kibontást használja.
+
+Az összes manual decision/reason/reviewer/audit/evidence/timeline/assignment
+megmarad. A compact nem zár review-t és nem von le DKP-t. A cold archívumokat
+az automatikus retention konzervatívan megőrzi, még ha eredetileg nem is pendingek.
+Az általános 200 retained pull kapacitás megmarad. Kibontás után a normál
+retention ismét használhatja az eredeti reviewállapotot.
+
+TÁROLÁSI KOMPATIBILITÁS:
+  A régi mentés addig schema 1 marad, amíg az első compact tényleg el nem készül.
+  Ezután schema 2 kerül a DB-be. Régebbi RaidFails ezt nem tudja olvasni.
+  Az expand visszaadja a normál táblákat, de nem állítja automatikusan vissza
+  a sémajelzőt 1-re. Régi addonra rollbackhez az előzetesen megőrzött teljes
+  régi mentés és a régi teljes addoncsomag együtt szükséges.
+  A ZIP visszamásolása önmagában nem tárolásiformátum-visszaállítás.
+
+Az 53 valódi pull írás nélküli, izolált visszajátszásában minden historymező
+egyezett; az Adler32 értékeket külön Python/zlib is ellenőrizte.
+A becsült Lua-mentés 18 993 537 -> 3 324 720 byte, a parse ~233 -> ~11 ms.
+A mért compact-részlépés maximum ~2,8 ms, a fokozatos UI-read maximum ~2,3 ms
+volt a host VM-ben. Ezek offline minták, nem natív FPS- vagy raidgaranciák.
+
+F07 — OPCIONÁLIS STABILITY MONITOR
+
+  /mst start      képkockaközök mérése
+  /mst stop       mérés leállítása és összesítés
+  /mst status     számlálók, loaded addondarabszám, teljes Lua-heap
+  /mst libs       választott minorok és javításmarkerek
+
+Nincs SavedVariables, addonüzenet vagy folyamatos memóriascan. Alapállapotban
+nincs OnUpdate; start után csak rögzített számlálók frissülnek.
+A monitor nem állítja át a GarbageProtectort, nem hív full GC-t vagy memória-
+frissítést. Az addonmemória a GarbageProtector miatt elavult lehet.
+A frame-gap megmutatja a megakadást, annak okát önmagában nem azonosítja.
+
+F10 — KÉT KÜLSŐ MANIFEST PONTOSÍTÁSA
+
+ElvUI_ProjectZidras/Libraries/Compat/Compat.xml: a nem létező elements/unit.lua
+include helyére magyarázó komment került. Más kompatibilitási funkciót nem pótol.
+WotLK-RSA/embeds.xml: a hibás második LibStub-út eltávolítva; a helyes
+Libs/LibStub/LibStub.lua behívás megmarad.
+A Blizzard Glyph/Inspect referenciaeltérései nem kaptak vak fájlpótlást:
+ezekhez nem volt bizonyítottan szükséges és biztonságos új runtime-fájl.
+
+A TOVÁBBI STARTUP-MEGFIGYELÉSEK HATÁRA
+
+A RoleUISync aktuális gyorsabb bootstrapja megmarad; a SkadaStorage, Auctions,
+GRM és a teljes WA-adatbázis mérete önmagában nem bizonyított kódhiba.
+Ezekhez a következő lépés a hiteles loaded/latency mérés és célzott retention-
+vagy adatformátum-tervezés. Pénzügyi ledger vagy személyes előzmény törlése
+nem része a jelen kiadásnak.
+
+KÜLSŐ OVERLAY ELLENŐRZÉSE ÉS VISSZAÁLLÍTÁSA
+
+A patch_tool.py alapból csak olvasó ellenőrzést végez. Példa későbbi használatra:
+  python patch_tool.py --target "E:/world of warcraft 3.3.5a hd/Interface/AddOns"
+
+Csak explicit --apply kapcsoló ír. Előbb minden bemeneti és csomaghash-t
+ellenőriz, majd a csomag melletti Backups mappába ellenőrzött eredeti ZIP-et
+készít. Ismeretlen vagy hiányzó fájlnál a telepítés az első írás előtt megáll.
+Az ismételt alkalmazás idempotens. A backup helye ne a játék addonfája legyen.
+
+Az adott, teljesen bezárt klienshez később:
+  python patch_tool.py --target "E:/.../Interface/AddOns" --apply
+  python patch_tool.py --target "E:/.../Interface/AddOns" --restore "Backups/....zip"
+
+Az overlay csak a pontosan leltározott inputverziókhoz készült. Későbbi addon-
+frissítés eltérő hash-énél újra kell illeszteni a javítást. A DIFFS és MANIFEST
+fájlok mutatják az egyes fájlok változását és eredeti/javított ellenőrzőösszegét.
+
+ELLENŐRZÉSI SZINT ÉS NATÍV ELFOGADÁS
+
+A csomagok Lua 5.1-ben fordítottak, a célzott hibák és működési regressziók
+offline ellenőrzöttek. A kiadási bizonyíték külön sorolja a Source/ZIP
+ellenőrzéseket, eredményeket és bemeneti hash-eket.
+Natív render/secure-frame/taint, tényleges hálózati időzítés, ICC Deathwhisper/LK,
+wipe/reconnect és ritka natív crash elfogadás még szükséges a későbbi telepítés után.
+A két feltételes Cell/DBM ciklus javítása nem bizonyítja, hogy ezek okozták
+a korábbi ICC-crasht. A korábbi LibGetFrame enginejavítás továbbra is fontos.

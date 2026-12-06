@@ -1,0 +1,292 @@
+{
+  "date": "2026-11-09",
+  "runtime": "Lupa Lua 5.1",
+  "live_client_tested": false,
+  "tests": [
+    {
+      "name": "GearLens regression: gearlens_tests.lua",
+      "status": "passed",
+      "result": 306
+    },
+    {
+      "name": "GearLens regression: model_tests.lua",
+      "status": "passed",
+      "result": 250
+    },
+    {
+      "name": "GearLens regression: revision_tests.lua",
+      "status": "passed",
+      "result": 120
+    },
+    {
+      "name": "GearLens regression: group_tests.lua",
+      "status": "passed",
+      "result": 62
+    },
+    {
+      "name": "GearLens regression: profession_tests.lua",
+      "status": "passed",
+      "result": 51
+    },
+    {
+      "name": "GearLens regression: character_score_tests.lua",
+      "status": "passed",
+      "result": 169
+    },
+    {
+      "name": "GearLens regression: live_item_tests.lua",
+      "status": "passed",
+      "result": 35
+    },
+    {
+      "name": "GRM persistence, dual builds, protocol-2 and self-report regression",
+      "status": "passed",
+      "result": 44
+    },
+    {
+      "name": "GS and GLS are persisted before ordinary UPDATE consumers, even with labels off",
+      "status": "passed",
+      "result": 3
+    },
+    {
+      "name": "Metric pair shares exact snapshot; unchanged GS/GLS reuses computations",
+      "status": "passed",
+      "result": 2
+    },
+    {
+      "name": "Cached guild scores survive record release and Lua SavedVariables round-trip",
+      "status": "passed",
+      "result": 2
+    },
+    {
+      "name": "External recalculation emits METRIC; identical report does not churn callbacks",
+      "status": "passed",
+      "result": 5
+    },
+    {
+      "name": "Duplicate profession data preserves fingerprint and invalidates neither score",
+      "status": "passed",
+      "result": 2
+    },
+    {
+      "name": "New talent record overrides a lagging own-character profile context",
+      "status": "passed",
+      "result": 1
+    },
+    {
+      "name": "Explicit same-class GearLens evaluation profile override remains supported",
+      "status": "passed",
+      "result": 1
+    },
+    {
+      "name": "GRM saves real InspectData GLS and flags old model without deleting historical data",
+      "status": "passed",
+      "result": 4
+    },
+    {
+      "name": "PlayerAlias reads the same GLS without requesting or calculating inspect data",
+      "status": "passed",
+      "result": 1
+    },
+    {
+      "name": "GuildDKP uses service-returned C freshness and bounded temporary snapshots",
+      "status": "passed",
+      "result": 3
+    },
+    {
+      "name": "Repeated identical updates have bounded retained Lua memory",
+      "status": "passed",
+      "result": {
+        "limit_kib": 32,
+        "retained_lua_kib": 0.140625,
+        "iterations": 500
+      }
+    },
+    {
+      "name": "RoleUISync actual adapter preserves character-local GearLens preferences",
+      "status": "passed",
+      "result": 3
+    },
+    {
+      "name": "Independent InspectData-only VM reads persisted GS/GLS without GearLens or inspect requests",
+      "status": "passed",
+      "result": 3
+    },
+    {
+      "name": "All ElvUI-dependent/optional modules: Lua 5.1 syntax, TOC paths, interface and module names",
+      "status": "passed",
+      "result": {
+        "module_collections": 9,
+        "lua_files_compiled": 118,
+        "direct_inspect_calls": [
+          {
+            "file": "ElvUI_InspectData\\Source\\ElvUI_InspectData\\Core.lua",
+            "line": 475
+          }
+        ]
+      }
+    }
+  ],
+  "modules": [
+    {
+      "collection": "DeathRollMate",
+      "tocs": [
+        {
+          "path": "DeathRollMate\\Source\\DeathRollMate\\DeathRollMate.toc",
+          "version": "2.0.0-beta1"
+        }
+      ],
+      "lua_files": 2,
+      "scope": "syntax and TOC/dependency audit; no full runtime startup except suites listed separately"
+    },
+    {
+      "collection": "ElvUI_CarboniteRevisited",
+      "tocs": [
+        {
+          "path": "ElvUI_CarboniteRevisited\\Source\\ElvUI_CarboniteRevisited\\ElvUI_CarboniteRevisited.toc",
+          "version": "0.3.1-beta1"
+        },
+        {
+          "path": "ElvUI_CarboniteRevisited\\Source\\MCR_Items\\MCR_Items.toc",
+          "version": "1.00"
+        },
+        {
+          "path": "ElvUI_CarboniteRevisited\\Source\\MCR_Nodes\\MCR_Nodes.toc",
+          "version": "1.00"
+        },
+        {
+          "path": "ElvUI_CarboniteRevisited\\Source\\MCR_Transfer\\MCR_Transfer.toc",
+          "version": "1.01"
+        }
+      ],
+      "lua_files": 26,
+      "scope": "syntax and TOC/dependency audit; no full runtime startup except suites listed separately"
+    },
+    {
+      "collection": "ElvUI_GearLens",
+      "tocs": [
+        {
+          "path": "ElvUI_GearLens\\Source\\ElvUI_GearLens\\ElvUI_GearLens.toc",
+          "version": "0.10.1-RC1"
+        }
+      ],
+      "lua_files": 26,
+      "scope": "syntax and TOC/dependency audit; no full runtime startup except suites listed separately"
+    },
+    {
+      "collection": "ElvUI_GRM",
+      "tocs": [
+        {
+          "path": "ElvUI_GRM\\Source\\ElvUI_GRM\\ElvUI_GRM.toc",
+          "version": "2.1.1-RC1"
+        }
+      ],
+      "lua_files": 32,
+      "scope": "syntax and TOC/dependency audit; no full runtime startup except suites listed separately"
+    },
+    {
+      "collection": "ElvUI_GuildDKP",
+      "tocs": [
+        {
+          "path": "ElvUI_GuildDKP\\Source\\ElvUI_GuildDKP\\ElvUI_GuildDKP.toc",
+          "version": "0.2.1"
+        }
+      ],
+      "lua_files": 7,
+      "scope": "syntax and TOC/dependency audit; no full runtime startup except suites listed separately"
+    },
+    {
+      "collection": "ElvUI_InspectData",
+      "tocs": [
+        {
+          "path": "ElvUI_InspectData\\Source\\ElvUI_InspectData\\ElvUI_InspectData.toc",
+          "version": "0.4.5-RC1"
+        }
+      ],
+      "lua_files": 4,
+      "scope": "syntax and TOC/dependency audit; no full runtime startup except suites listed separately"
+    },
+    {
+      "collection": "ElvUI_PlayerAlias",
+      "tocs": [
+        {
+          "path": "ElvUI_PlayerAlias\\Source\\ElvUI_PlayerAlias\\ElvUI_PlayerAlias.toc",
+          "version": "0.3.5-RC2"
+        }
+      ],
+      "lua_files": 6,
+      "scope": "syntax and TOC/dependency audit; no full runtime startup except suites listed separately"
+    },
+    {
+      "collection": "MortoizeTargetProbe",
+      "tocs": [
+        {
+          "path": "MortoizeTargetProbe\\Source\\MortoizeTargetProbe\\MortoizeTargetProbe.toc",
+          "version": "1.1.1"
+        }
+      ],
+      "lua_files": 2,
+      "scope": "syntax and TOC/dependency audit; no full runtime startup except suites listed separately"
+    },
+    {
+      "collection": "RoleUISync",
+      "tocs": [
+        {
+          "path": "RoleUISync\\Source\\Interface\\AddOns\\RoleUISync\\RoleUISync.toc",
+          "version": "0.4.0"
+        }
+      ],
+      "lua_files": 13,
+      "scope": "syntax and TOC/dependency audit; no full runtime startup except suites listed separately"
+    }
+  ],
+  "direct_inspect_calls": [
+    {
+      "file": "ElvUI_InspectData\\Source\\ElvUI_InspectData\\Core.lua",
+      "line": 475
+    }
+  ],
+  "module_name_collisions": {},
+  "assertions": 1067,
+  "live_installation_versions_read_only": {
+    "ElvUI_InspectData": "0.4.4-RC2",
+    "ElvUI_GearLens": "0.9.3-RC2",
+    "ElvUI_GRM": "2.0.12-RC2",
+    "ElvUI_GuildDKP": "not found at known client path",
+    "ElvUI_PlayerAlias": "0.3.5-RC2",
+    "ElvUI_CarboniteRevisited": "0.2.0-beta1",
+    "DeathRollMate": "1.6.3",
+    "RoleUISync": "0.3.0"
+  },
+  "changed_lua_files": {
+    "ElvUI_InspectData": [
+      "Core.lua",
+      "Options.lua"
+    ],
+    "ElvUI_GearLens": [
+      "CharacterScore.lua",
+      "Group.lua",
+      "LegacyScore.lua",
+      "Options.lua",
+      "Profiles.lua"
+    ],
+    "ElvUI_GRM": [
+      "Bootstrap.lua",
+      "ElvUI.lua",
+      "Profile.lua",
+      "Tooltip.lua",
+      "Modules/ProfileScores.lua"
+    ],
+    "ElvUI_GuildDKP": [
+      "Integrations.lua",
+      "State.lua"
+    ]
+  },
+  "versions": {
+    "ElvUI_InspectData": "0.4.5-RC1",
+    "ElvUI_GearLens": "0.10.1-RC1",
+    "ElvUI_GRM": "2.1.1-RC1",
+    "ElvUI_GuildDKP": "0.2.1"
+  },
+  "numeric_scoring_model_changed": false
+}

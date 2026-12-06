@@ -1,0 +1,5 @@
+ElvUI_GuildDKP 0.15.2-RC1 – 2026-12-06
+
+A raid szerepbónusz-felismerése a GearLens ObservedProfile API-t használja teljes outfit-kiértékelés helyett. A natív szerep elsődleges, hiányzó/bizonytalan adatnál nincs kitalált tank/DPS. Pénzügyi jogok, aktuális session és note-ACK változatlan. Az új GearLens csomaggal együtt használandó.
+
+Csak forrás és javítócsomag. Nincs élő telepítés vagy külső WTF-írás. Offline Lua5.1/widget ellenőrzés; natív Dalaran/ICC/egér/kurzor elfogadás külön szükséges. Teljes kliensrestart az új TOC-modulokhoz.

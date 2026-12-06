@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": 117,
+  "released_crash_reproduced": true,
+  "actual_gearlens_profiles": true,
+  "actual_elvui_registry": true,
+  "live_client_render_tested": false
+}

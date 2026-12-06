@@ -1,0 +1,13 @@
+# GuildDKP 0.7.0-beta1 – raidsetup és DE útvonal
+
+Felhasználói pontosítás: raidinstance-ben aktív addon-raid hiányában helyi RW, nem csak hiányzó bidderkonfiguráció. Egy belépésen belül dedup, másik raid/új belépés újra élesít; a létező megfelelő addon/legacy raid állapotát indulási türelem után figyeli. Nincs raidchat/RW-üzenetáradat a raidtagok klienseiről.
+
+Raidvezetőnél automatikus SetLootMethod master és SetLootThreshold 2, a helyi ElvUI RaidUtility/MRT tényleges régi API-használatával egyezően. Meglévő LM megtartva, nélküle RL az alap. Csak rank2 raidvezető állít natív szerepet; harc alatt nem. Korlátos 3 próbálkozás, késleltetett állapotellenőrzés. Panelen natív LM-választás/átadás és állapot, zöld küszöb alkalmazása. Függő/aktív addonraid nem adható át némán: a jelenlegi verzióban előbb lezárás és elszámolás szükséges. Az automatikus WoW lootsetup nem indít magától pénzügyi jutalmazást.
+
+Új raidben minőségenként AUCTION vagy DISENCHANT, DE-szereplővel a közös általános raidbeállítások között. Alap zöld/kék DE, epic/legendary licit/roll. Új profil mind a négy minőséget kezeli; régi minőségjelölések megmaradnak. Beállítás snapshot raidstartkor, nincs duplikált globális azonnal/később és autoCollect választó. Régi aktív session routingVersion nélkül kompatibilisen fut tovább.
+
+Reserve elsőbbség, nem esik automatikusan DE-re. Nyertes nélküli, ténylegesen lezárt DKP vagy roll unclaimedDE jelzést kap; Cancel nem. A DE-kijelölt jelenléte, kapcsolata, felszerelés/rarity és élő Master Loot candidate ellenőrzés után egyetlen GiveMasterLoot. Nem felszerelés, legendary, hiányzó vagy nem jogosult DE → LM custody. Szétszedést a DE végzi kézzel. Egyező cél/item lootreceipt nélkül nincs kész állapot. Saját bag-count csak saját átvételt igazolhat. Pending átadást nem ismétel és nem előz meg következő kör; sikertelen API-hívás kézi ellenőrzést igényel.
+
+DE átadás nem Commit/OfficerDebit, nem díjazás; a megfigyelt célhoz jutást külön max200-as auditlistában 0 DKP-val naplózza, a Lootnaplóban látszik. LM fallback külön heldLoot custody, később manuálisan kezelhető. Aktuális raidkontextus és élő egyező loot slot igazolja véletlen BoE eredetét AtlasLoot-lista nélkül is; tetszőleges táskaitem nem kap raidforrást. Provider/cache/GLS tulajdon változatlan.
+
+Új 38 célzott próba: natív szerep/threshold, RL-jog, LM megőrzés, belépési warning dedup/új raid, DE-kiválasztás snapshot, zöld/kék/epic/legendary, no-winner licit ÉS roll, Cancel, reserve, hiányzó és ineligible recipient, anyag fallback, receipt dedup, DKP-módosítás hiánya, fizikai raid-BoE provenance. Teljes offline regresszió 23 suite. Nincs élő kliens-, WTF-, raidbeállítás- vagy officer-note módosítás a fejlesztés során. Élő renderer/loot/spell nem tesztelve.

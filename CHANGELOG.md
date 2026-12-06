@@ -1,0 +1,175 @@
+# Changelog
+
+## 0.15.2-RC2 — 2026-12-06
+
+Publication packaging release: documented source, explicit installer manifest, component notices, portable regression checks and automatic prereleases. Existing gameplay behavior and saved-data ownership are preserved.
+
+# 0.15.0-RC1 – Whisper commands
+
+Shared registry/help, explicit main/alt versus DKP-bank requests, original authorization and balance reply compatibility. Full restart and coordinated update required.
+
+# 0.14.0-RC1 — 2026-12-03
+
+## 0.14.1-RC3.1 — 2026-12-03
+
+Confirmed money changes queue persistent announcements grouped by type and payment batch. Guild/Raid/both destinations are configurable under RL / DKP announcements and manual maintenance; Guild is the default. Recipient lists, actual N/B deltas, caps, reasons and partial results are preserved. Boss/completion/Potion/Flask-Elixir/Role notices aggregate recipients instead of emitting a message per character. Native chat byte limits use UTF-8 continuations. Same preview/event/channel does not replay; unavailable channels and rejected sends remain pending. A name-checked native note submitter carries precise observer context to GRM. All prior histories remain intact. Validation: `Development/ElvUI_GuildDKP/Development/FinanceFixRC3/REPORT_HU.md` in the canonical collection. Package only; user installs and restarts.
+
+
+## 0.14.1-RC2 — 2026-12-03
+
+Transient pending-finance index, retained historical journal, pending delivery announcements and revision-aware history models. Package: `Mortoizes_GuildDKP_v0.14.1_RC2.zip`. Validation and release proof: `_Knowledge/RC2Repairs_20261203/REPORT_HU.md` in the canonical collection. This RC2 package is not automatically deployed. Earlier dated reports below retain their original scope.
+
+Immediate formation prompt and manual start outside instances; explicit per-raid 10/25 defaults replace selected-profile opt-in automation. Instance entry starts the saved default composition with peer/authority/draft validation, completion suppression and transient permission/capability recovery. Independent passive loot quality threshold, stack/recipient/quality data, one-to-one managed-receipt merging, native quality/method filters and separate loot-window sightings. Persistent DBM pull/kill/wipe attempts with original combat-log fallback, combat participants separate from presence, interrupted/reload states and a filtered participant viewer. DBM remains optional but is needed for complete complex/friendly encounter endings. Proof: Development/RaidAudit0140/REPORT_HU.md. No client control, installation or live financial write.
+
+# 0.13.0-RC5 — 2026-12-03
+
+Replaced the Guild sharing page's typed package title with native profile-type and saved-profile selectors. The selected saved profile supplies its title automatically; linked contents and an optional raid-component toggle are visible on the same page. Offer regenerates the current selected payload, independent of old Export output. Dirty, deleted and empty selections cannot announce a stale bundle. Existing request/download/manual-import, protocol and offline multi-profile Export flows remain unchanged. Proof: Development/GuildSelection0130RC5/REPORT_HU.md. No live guild messages, client control or deployment.
+
+# 0.13.0-RC4 — 2026-12-03
+
+Blank consumable stage DKP means zero reward; required unique non-negative integer minima and valid reward amounts remain enforced. Invalid stages identify the Potion/Flask-Elixir branch, row and field on the profile page and in save errors. New, Duplicate and selection in all five editors preserve prior per-profile drafts, mark them in the selector and keep saved/active policies unchanged. Strict API callers retain their unsaved-draft guard. Real saved settings were replayed read-only in a Lua VM, preserving all configured thresholds/rewards during rename/save/new. Proof: Development/ProfileEditor0130RC4/REPORT_HU.md. No client control or deployment.
+
+# 0.13.0-RC3 — 2026-12-03
+
+Reproduced invisible text/caret in the real client despite lower backdrop frame levels. Raw inputs now use the native Ace3 parent-background hierarchy with explicit visibility ownership. Manual amount starts empty, userInput commits immediately, and amount/reason/recipient changes invalidate old preview IDs. First-time guild characters with genuinely empty readable notes appear in the correction selector without pre-created N/B, GRM main fields or alt links; known main/bank links are still followed. Explicit first-credit previews use zero balances, with current main/note/authority checks through acknowledged posting. Live UI and isolated financial test evidence: Development/NativeInput0130RC3/REPORT_HU.md.
+
+# 0.13.0-RC2 — 2026-12-03
+
+Fixed shared raw EditBox backdrop ordering under native descendant frame-level propagation; preserved renderer-owned regions and centralized focus/blur across runtime and EC controls. Cached selector values/filtering, indexed guild display resolution and compact GRM alias names replace repeated roster scans and full-person cache churn. Selection summaries reflow existing controls; display queries no longer invoke financial target enumeration. Financial previews and sends still validate current notes and authority. Full audit and offline/client limits: Development/InputPerf0130RC2/REPORT_HU.md.
+
+# 0.13.0-RC1 — 2026-12-03
+
+Attached character/bank selectors and row-based DKP editing; serial, acknowledged standalone officer corrections without changing automatic raid authority. Exclusive regular windows, explicit reset scope, structured bank/link/recipient/operation selection. Passive raid/loot recording, raid-grouped attendance and per-character roster ratios with known ROLL/DKP costs. Current and backup history inspected read-only; missing old records remain unknown. Offline tests and exact release proof: Development/Sidekick0122/REPORT_HU.md. No deployment or live note writes.
+
+# Changelog
+
+## 0.12.1-RC1 — 2026-11-30
+
+RC1 promotion after the user reported successful client testing of 0.12.0-beta5. New patch version and package; runtime behavior unchanged. Version identifiers and current release documentation updated. No live deployment; previous versioned archives preserved.
+
+## 2026-11-29 — 0.12.0-beta4
+
+- Fixed unnamed UIPanelScrollFrameTemplate textareas: original 3.3.5 ScrollFrame_OnLoad requires a frame name. Added unique names, fixed-viewport focus styling, native cursor tracking and skinned scrollbars.
+- Moved picker/confirmation/form dialogs above scrolled background controls, rebased their own input/backdrop levels and closed stale auxiliary dialogs on owner page changes/hide.
+- Applied shared viewport fitting to regular and auxiliary windows, bounded button captions to their buttons and removed the one-pixel overlap between adjacent LM bid rows.
+- Reproduced both released failures using the preserved beta3 ZIP. Added 71 strict original-FrameXML, raised-background, geometric picker hit, multiline/cache/HU/EN and small-viewport checks. Evidence: `Development/Fix0120Beta4`; renderer/live deployment remain separate.
+
+## 2026-11-29 — 0.12.0-beta3
+
+- Applied named gold native InlineGroup sections across configuration pages, with separate profile context, topic settings, consumable item groups/stages, sharing and help sections. The external menu tree and existing setting/action callbacks remain intact.
+- Added matching runtime window borders and noninteractive list/detail and navigation/content boundaries. Preserved compact bid-bar geometry and blue active input borders/caret.
+- Unified section/watch border ownership and original RGBA restoration on hide/release, including overlapping decorations on shared native pooled widgets.
+- Recorded named gold section grouping as a general requirement for future new/changed addon panels in canonical standards and AGENTS instructions. No unrelated addon UI is changed.
+- Added full-tree binding/section coverage plus original AceConfigDialog/InlineGroup/Flow at three widths, pointer/focus, ownership/reuse and HU/EN checks. Evidence: `Development/Sections0120Beta3`; native renderer remains a separate client check.
+
+## 2026-11-29 — 0.12.0-beta2
+
+- Replaced nested management tabs with direct native ElvUI menu-tree pages. Kept the existing Bidder structure, with separate Raid Leader and Loot Manager branches and meaningful parent pages.
+- Split raid boss/completion/linked profiles, consumable Potion/Flask-Elixir, DKP bidding/decay and loot collection/routing/timing/disenchant. Global personal raid-entry automation now has its own RL page.
+- Every profile editor page retains its selector, draft status and whole-profile Save/Reload. Library parents retain rename/New/Duplicate/Delete; shared Export/Import/Guild pages are tree siblings. No stored profile IDs, financial state or communication schemas changed.
+- Added actual ElvUI tree-builder/schema and cross-page transaction/empty-library checks; retained native row, pointer and focus coverage. Evidence: `Development/Navigation0120Beta2`; native client rendering remains a separate check.
+
+## 2026-11-29 — 0.12.0-beta1
+
+- Separated completion modes, role rewards and each consumable threshold into native full-width rows; widened item checkboxes and remaining narrow policy controls. Derived maxima update while typing without rebuilding the editor.
+- Added explicit None for disenchanter and receipt-confirmed LM fallback when the selected disenchanter is absent, offline or ineligible. Simplified non-Epic routing while preserving legacy distinct routes.
+- Added configuration-only printable export/import for five profile types, dependency closure, local ID remapping, comparisons, explicit replacement/reuse, external link binding, atomic application and protected undo. Personal data, financial state and live raid snapshots are excluded.
+- Added user-requested guild offers and bounded BULK block transfers on a separate additive prefix; no automatic import, popup or focus takeover. UTF-8 strings use a local ASCII transport layer around the unchanged native serializer.
+- Added profile, three-client transfer, native widget/layout and DE candidate/receipt/queue scenarios. Evidence: `Development/Sharing0120`; offline, with live renderer/server transport validation pending.
+
+## 2026-11-29 — 0.11.0-beta4
+
+- Added a persistent blue focus border and native 0.5-second caret blink to the shared text input style, covering EC profile/ordinary inputs and runtime/multiline editors.
+- Restored the actual resting border, including alpha, on blur/hide/release; preserved native focus, selection, typing and application callbacks. No new mouse overlays or polling.
+- Routed bidder inline MIN/MAX/STEP fields through the addon-owned input pool, retaining Tab/Enter/Escape and avoiding focus hooks in another addon's generic pooled EditBox.
+- Recorded visible text input focus as a cross-addon requirement in the canonical development standards and instructions.
+- Evidence: `Development/Focus0110Beta4`.
+
+## 2026-11-29 — 0.11.0-beta3
+
+- Separated boss reward switches, defaults, column headers and every boss into full-width native SimpleGroup rows. AceGUI Flow can no longer append the next boss to the previous logical row; default field labels have adequate width.
+- Retained the native inputs, staging/atomic save, blank inheritance, explicit zero and Heroic availability gates. No policy or ledger schema changed.
+- Added a preserved-beta2 regression with the actual native Flow/SimpleGroup/Label/EditBox code: 31 layout, pointer, typing, save and release checks at three pane widths.
+- Live investigation of beta2 confirmed that name/default/boss inputs accepted focus and physical number-row/keypad typing; the user confirmed both fields editable after a clean UI reload. The earlier complete input lockout was not causally reproduced, so this release does not claim an additional proven input-lock fix.
+- Current evidence: `Development/Live0110Beta3`.
+
+## 2026-11-29 — 0.11.0-beta2
+
+- Repaired input and background levels after native Ace3 reparenting, including late Show, parent changes and pooled widgets. Raw runtime inputs and native AceGUI inputs retain their different skin hierarchies.
+- Routed ordinary GuildDKP single-line EC inputs through the same native wrapper; preserved disabled fields, Enter/OK behavior, explicit custom controls and multiline inputs. Shared AceGUI and ElvUI sources are unchanged.
+- Added a geometric pointer-routing regression using the full installed ElvUI Ace3 skin and the preserved beta1 ZIP. Includes actual FocusManager and EditBox callbacks, native widget versions 28/30/31, skin disabled and child-level propagation variants. This remains an offline model, not live hardware verification.
+- Current fix evidence: `Development/Fix0110Beta2`.
+
+## 2026-11-29 — 0.11.0-beta1
+
+- Added separate Raid, Consumable, Role bonus, DKP and Loot profile libraries with create/copy/rename/delete, safe empty states and immutable raid composition snapshots.
+- Replaced the new editors' raw numeric grids with native AceGUI inputs, staged typing and atomic saves; configuration redraws now defer while any editor has focus.
+- Separated boss overrides from completion DKP, target-mode and Heroic-count gates; success bonuses remain independent of those completion gates.
+- Added two pooled consumable groups, per-character flask/elixir pairing, separate role policies and reason-free DKP configuration; preserved incompatible old ladders as disabled migration archives.
+- Added quality/item-mode loot routing, native loot setup confirmation, opt-in collection, post-boss/manual serial queues and reviewed cross-client start proposals with capability checks.
+- Added `/mgdkp raid` and `/mgdkp queue`; preserved bidder gestures, one-roll/tie stages, note acknowledgements, legacy session settlement and epic-only shared loot views.
+- Current offline evidence: `Development/Profiles0110`. No game process, deployment, ElvUI core or WTF changes; native hardware/render validation remains pending.
+
+## 2026-11-28 — 0.10.0-beta1
+
+- Fixed raw EditBox native-skin background/text ordering, profile font and input focus across custom/runtime forms.
+- Added one checkbox page for 25 raid consumables, independent Normal/Heroic grids, all-visible-input saves and retained previous custom rules.
+- Removed monetary controls from ROLL; scoped MIXED monetary settings to Heroic DKP and ignored DKP constraints in free roll rounds.
+- Made the minimap left click show/hide the bidder, including an empty panel.
+- Current evidence: `Development/UI0100`; no game deployment, ElvUI core or WTF changes.
+
+## 2026-11-28 — 0.9.0-beta3
+
+- Made the bid-strip position button open a dedicated native ElvUI mover category, excluding unrelated window movers.
+- Kept visible drag surfaces above their preview/buttons and dialog windows, below the ElvUI configuration popup; restores normal layers on Lock.
+- Preserved native drag/nudge/Sticky/profile saves and the beta2 cold-drag fix.
+- Reproduced both issues from the complete beta2 ZIP and added topmost rectangular mouse-surface checks. Evidence: `Development/Fix090Beta3`.
+
+## 2026-11-28 — 0.9.0-beta2
+
+- Fixed direct GuildDKP dragging before the native ElvUI nudge window existed.
+- Lazily initializes the native mover popup and target without entering move mode; retains native Sticky/profile saves.
+- Pairs only started drag handlers and completes combat-deferred stops after combat.
+- Reproduced beta1 with unchanged ElvUI 6.09 Movers.lua/Config.lua and added 16 lifecycle checks. Evidence: `Development/Fix090Beta2`.
+
+## 2026-11-28 — 0.9.0-beta1
+
+- Split live raid/request/finance/recovery workflows from persistent EC configuration.
+- Added instance-aware template offers and 18 zero-reward WotLK presets without replacing user templates.
+- Replaced nested reward editors with one Normal/Heroic boss matrix, known targets, a completion-only Heroic-count gate and numeric consumable stages.
+- Added a round launcher, dedicated action icons, native ElvUI movers, strip width/centering and full idle preview.
+- Labeled saved-watch controls and excluded existing items from the new-rule picker.
+- Enforced one roll per character/stage and highest-finalists-only repeated tie-breaks; retained bank-based DKP accounting.
+- Current offline evidence: `Development/Rework090`; no game deployment or WTF changes.
+
+## 2026-11-28 — 0.8.0-beta2
+
+- Fixed minimap text being assigned before any font; native ElvUI profile font now precedes the caption text.
+- Kept shared window heading metadata separate from the command-center list heading, fixing the common render error.
+- Reproduced both beta1 failures; added 13 checks using native FontTemplate, strict font initialization and fatal UI error handling.
+- Current evidence: `Development/Fix080Beta2`; no game deployment or WTF changes.
+
+## 2026-11-28 — 0.8.0-beta1
+
+- Implemented separate RL/LM/Bidder configuration, common bank resolution and serial acknowledged note operations.
+- Added raid lifecycle/matrix, per-item consumables, role rewards, controlled auctions and shared epic ledger with receipt-based custody/delivery.
+- Added whispers/main approval, administration/recovery/import, native ElvUI controls, HU/EN help, minimap and isolated simulation presets.
+- Corrected bidder-strip lifecycle, timer/status/preview geometry and provisional winner cleanup.
+- Offline verification and remaining live-client checks: `Development/Implementation20261128`; current guide in Source.
+
+## 2026-11-24 — Development source migration
+
+- Established the GitHub-ready source repository from the current `0.7.1-beta1` working tree.
+- Added repository documentation, Git ignore/attribute rules and editor defaults.
+- Preserved runtime source bytes, assets, original release notes and existing attribution.
+- No addon release or runtime change was made by this migration.
+
+Earlier release history remains in the original documentation under `Source/`.
+
+## 2026-11-24 — Tests included
+
+Moved existing development tests and helpers beside Source, retained compatibility paths, documented prerequisites and excluded large local-only research inputs from Git.
+
+## 0.12.0-beta5 — 2026-11-30
+
+Collection audit repairs and install-only runtime packaging. Data ownership and prior archives preserved; see the collection repair report for exact behavior and verification.
