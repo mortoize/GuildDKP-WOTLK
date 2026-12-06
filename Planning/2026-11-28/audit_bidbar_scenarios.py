@@ -57,7 +57,7 @@ Me='Reader'
     addon=lua.table();lua.globals().A=addon
     load=lua.eval('function(source,name,a) assert(loadstring(source,"@"..name))("ElvUI_GuildDKP",a) end')
     for name in (SOURCE/'ElvUI_GuildDKP.toc').read_text(encoding='utf-8-sig').splitlines():
-        if name.endswith('.lua'):load((SOURCE/name).read_text(encoding='utf-8-sig'),name,addon)
+        if name.endswith('.lua'):load((SOURCE/name.replace('\\','/')).read_text(encoding='utf-8-sig'),name,addon)
     lua.execute('''
 -- Business/protocol scenarios historically deliver complete AceComm messages
 -- without simulating CTL time. Keep that boundary; native fragmentation/rates
