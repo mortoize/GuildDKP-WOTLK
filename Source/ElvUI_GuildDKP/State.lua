@@ -1,6 +1,6 @@
 local _, A = ...
 A.title = "Mortoize's |cffd7b56dGuild|r|cff76b8e7DKP|r"
-A.version = "0.15.2-RC2"
+A.version = "0.16.0-RC4"
 
 function A.Number(value, minimum, maximum)
     local n = tonumber(value)

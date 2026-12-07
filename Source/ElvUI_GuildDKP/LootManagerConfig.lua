@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local E=ElvUI[1]
 local raid,size='ICC','25'
@@ -81,12 +82,12 @@ function A.LMOptions()
  A.RegisterLMSections();A.RegisterBidItemWidgets()
  local start={}
  start.flow=frame('Lootkiosztás · csak ennek a raidnek a vázlata',2,{
-  award=toggle('Azonnali mód: átadás automatikusan a nyertesnek',3,'autoAward',draft),
-  mode=choose('Kör típusa',4,{DKP='DKP licit',ROLL='Egyszeri roll'},function() return draft().mode end,function(v) draft().mode=v end),
-  spec=choose('MS / OS',5,{MS='MS',OS='OS'},function() return draft().spec end,function(v) draft().spec=v end),
-  min=text('Minimum licit: 10 DKP (fix).',6),maximum=field('Maximális licit · 0 = nincs raidplafon',7,'maximum',draft),step=field('Licitlépcső (DKP)',8,'step',draft,1),
-  countdown=choose('Visszaszámlálás indítása',9,{MANUAL='Az LM indítja kézzel',AUTO='A kör kezdetén automatikusan'},function() return draft().countdown end,function(v) draft().countdown=v end),
-  seconds=field('Visszaszámlálás hossza (mp)',10,'seconds',draft,5,300)})
+  award=toggle(__m('Azonnali mód: átadás automatikusan a nyertesnek'),3,'autoAward',draft),
+  mode=choose(__m('Kör típusa'),4,{DKP='DKP licit',ROLL='Egyszeri roll'},function() return draft().mode end,function(v) draft().mode=v end),
+  spec=choose(__m('MS / OS'),5,{MS='MS',OS='OS'},function() return draft().spec end,function(v) draft().spec=v end),
+  min=text(__m('Minimum licit: 10 DKP (fix).'),6),maximum=field(__m('Maximális licit · 0 = nincs raidplafon'),7,'maximum',draft),step=field(__m('Licitlépcső (DKP)'),8,'step',draft,1),
+  countdown=choose(__m('Visszaszámlálás indítása'),9,{MANUAL='Az LM indítja kézzel',AUTO='A kör kezdetén automatikusan'},function() return draft().countdown end,function(v) draft().countdown=v end),
+  seconds=field(__m('Visszaszámlálás hossza (mp)'),10,'seconds',draft,5,300)})
  start.flow.disabled=active
  local channels={};for i,c in ipairs({'RAID_WARNING','GUILD','RAID'}) do local key=c
   channels[key]={type='toggle',name=({RAID_WARNING='Raid Warning (RW)',GUILD='Guild (G)',RAID='Raid chat (RA)'})[key],order=i,width='full',get=function() return general().channels[key]==true end,set=function(_,v)
@@ -98,69 +99,69 @@ function A.LMOptions()
  start.channels=frame('Bejelentések · minden kijelölt csatornára',3,channels);start.channels.disabled=active
  start.lootSetup=frame('Játékbeli raidloot · automatikus Master Loot',1.5,{
   status=text(A.RaidLootSetupStatus,1),
-  target=choose('Loot Master átadása · alapból a raidvezető',2,A.RaidLootMasterValues,function() return A.Name(A.Authority()) end,function(v) local ok,err=A.ChangeRaidLootMaster(v);if not ok then A.Message(err) end end,function() return not A.CanConfigureRaidLoot() or active() end),
-  apply=exe('Master Loot és zöld lootküszöb beállítása',3,function() local ok,err=A.ConfigureRaidLoot();if not ok then A.Message(err) end;notify() end,function() return not A.CanConfigureRaidLoot() end),
-  info=text('Raidinstance-ben a raidvezető automatikusan Master Lootot és zöld lootküszöböt állít. Meglévő Loot Mastert megtartunk. Átadás addon-raid lezárása után; a DKP-könyvelő mindig az aktuális LM.',4)})
+  target=choose(__m('Loot Master átadása · alapból a raidvezető'),2,A.RaidLootMasterValues,function() return A.Name(A.Authority()) end,function(v) local ok,err=A.ChangeRaidLootMaster(v);if not ok then A.Message(err) end end,function() return not A.CanConfigureRaidLoot() or active() end),
+  apply=exe(__m('Master Loot és zöld lootküszöb beállítása'),3,function() local ok,err=A.ConfigureRaidLoot();if not ok then A.Message(err) end;notify() end,function() return not A.CanConfigureRaidLoot() end),
+  info=text(__m('Raidinstance-ben a raidvezető automatikusan Master Lootot és zöld lootküszöböt állít. Meglévő Loot Mastert megtartunk. Átadás addon-raid lezárása után; a DKP-könyvelő mindig az aktuális LM.'),4)})
  local qualities={};for i,q in ipairs({2,3,4,5}) do local key=q
   qualities[tostring(q)]={type='toggle',name=({[2]='Nem gyakori (zöld)',[3]='Ritka (kék)',[4]='Epikus (lila)',[5]='Legendás (narancs)'})[key],order=i*2,width='full',get=function() return general().qualities[key]==true end,set=function(_,v) general().qualities[key]=v end}
-  qualities['route'..q]=choose(({[2]='Zöld',[3]='Kék',[4]='Epic',[5]='Legendary'})[key]..' tárgyak útvonala',i*2+0.1,{AUCTION='Azonnali licit / roll',DISENCHANT='Disenchant -> DE-játékos, hiányában LM-táska'},function() return general().qualityRoutes[key] end,function(v) general().qualityRoutes[key]=v end)
+  qualities['route'..q]=choose(({[2]='Zöld',[3]='Kék',[4]='Epic',[5]='Legendary'})[key]..__m(' tárgyak útvonala'),i*2+0.1,{AUCTION='Azonnali licit / roll',DISENCHANT='Disenchant -> DE-játékos, hiányában LM-táska'},function() return general().qualityRoutes[key] end,function(v) general().qualityRoutes[key]=v end)
  end
- qualities.de=choose('DE-játékos',10,function() local t=A.RaidLootMasterValues();t.NONE='Nincs -> LM táskája';local n=A.Name(general().disenchanter);if n~='' and not t[n] then t[n]=general().disenchanter..' (nincs a raidben -> LM)' end;return t end,function() local n=A.Name(general().disenchanter);return n~='' and n or 'NONE' end,function(v) general().disenchanter=v=='NONE' and '' or (A.GetRoster()[v] and A.GetRoster()[v].name or '') end)
- qualities.info=text('Zöld/kék alapból DE, epic/legendary alapból licit/roll. Nyertes nélküli lezárt kör is DE-re kerül. Hiányzó/nem jogosult DE vagy nem felszerelés / legendary tárgy -> LM-táska. Szétszedést a DE végzi kézzel. Nincs DKP-költség a DE/gyűjtés miatt.',11)
+ qualities.de=choose(__m('DE-játékos'),10,function() local t=A.RaidLootMasterValues();t.NONE='Nincs -> LM táskája';local n=A.Name(general().disenchanter);if n~='' and not t[n] then t[n]=general().disenchanter..' (nincs a raidben -> LM)' end;return t end,function() local n=A.Name(general().disenchanter);return n~='' and n or 'NONE' end,function(v) general().disenchanter=v=='NONE' and '' or (A.GetRoster()[v] and A.GetRoster()[v].name or '') end)
+ qualities.info=text(__m('Zöld/kék alapból DE, epic/legendary alapból licit/roll. Nyertes nélküli lezárt kör is DE-re kerül. Hiányzó/nem jogosult DE vagy nem felszerelés / legendary tárgy -> LM-táska. Szétszedést a DE végzi kézzel. Nincs DKP-költség a DE/gyűjtés miatt.'),11)
  start.qualities=frame('Milyen tárgyakat dolgozzon fel?' ,4,qualities);start.qualities.disabled=active
  start.policy=frame('DKP-sablon áttekintése',5,{summary=text(function()
   local s=A.Active();local p=s and s.active and s.rewardPolicy or common();local n=s and s.active and s.rewardPolicies[(s.size or size)..' NM'] or mode('NM');local h=s and s.active and s.rewardPolicies[(s.size or size)..' HC'] or mode('HC')
   return 'Normál boss: '..(n.boss or 0)..' DKP · '..(n.timing=='END' and 'raid végén' or 'bossonként')..'\nHeroic boss: '..(h.boss or 0)..' DKP · '..(h.timing=='END' and 'raid végén' or 'bossonként')..'\nRaidzárás: '..(p.finish or 0)..' DKP\nTank / heal bónusz: '..(A.RaidBonusPolicy(p).tank or 0)..' / '..(A.RaidBonusPolicy(p).healer or 0)..' DKP. A sablon a Raid sablonok lapon szerkeszthető.'
  end,1)})
- local templateSelector=choose('Raid sablon',1,A.RaidTemplateValues,function() local t=A.SelectedRaidTemplate();return t and t.id end,function(v) A.SelectRaidTemplate(v);selectedBoss=nil end,active)
+ local templateSelector=choose(__m('Raid sablon'),1,A.RaidTemplateValues,function() local t=A.SelectedRaidTemplate();return t and t.id end,function(v) A.SelectRaidTemplate(v);selectedBoss=nil end,active)
  local function noTemplate() return not A.SelectedRaidTemplate() end
  start.selection=frame('Indítás mentett sablonból',1,{template=templateSelector,info=text(function() local t=A.SelectedRaidTemplate();local s=A.Active();return s and s.active and ('Aktív raid: '..(s.templateName or s.name)..' · a mentett pillanatkép érvényes.') or t and ((A.RaidTemplateDirty(t.id) and 'Nem mentett módosítások! ' or '')..'Kiválasztva: '..t.name..' · '..t.raid..' '..t.size..' fő. A részleteket a Raid sablonok oldalon szerkesztheted.') or 'Hozz létre sablont a Raid sablonok oldalon.' end,2)})
  local templateFlow=start.flow;start.flow=nil
  start.channels.name='|cffd7b56dRaid általános · bejelentések|r'
  start.qualities.name='|cffd7b56dRaid általános · feldolgozott tárgyak|r'
  start.actions=frame('Raid indítása / lezárása',6,{
-  start=exe('Raid indítása a kiválasztott sablonból',1,function()
+  start=exe(__m('Raid indítása a kiválasztott sablonból'),1,function()
    local t=A.SelectedRaidTemplate();if t and A.StartRaidTemplate(t.id) then A.OpenRL() end;notify()
   end,function() return active() or noTemplate() end),
-  close=exe('Raid lezárása és elszámolás',2,A.EndRaid,function() return not active() end)})
+  close=exe(__m('Raid lezárása és elszámolás'),2,A.EndRaid,function() return not active() end)})
  local rewards={selection=frame('Mentett sablonok',1,{
-  template=choose('Sablonlista',1,A.RaidTemplateValues,function() local t=A.SelectedRaidTemplate();return t and t.id end,function(v) A.SelectRaidTemplate(v);selectedBoss=nil end),
-  new=exe('Új sablon',2,function() A.NewRaidTemplate();notify() end),
-  copy=exe('Mentett sablon másolása',3,function() local t=A.SelectedRaidTemplate();if t then A.NewRaidTemplate(nil,t.id);notify() end end,noTemplate),
-  remove=exe('Kiválasztott sablon törlése',4,function() local t=A.SelectedRaidTemplate();if t then A.DeleteRaidTemplate(t.id);notify() end end,noTemplate)})}
+  template=choose(__m('Sablonlista'),1,A.RaidTemplateValues,function() local t=A.SelectedRaidTemplate();return t and t.id end,function(v) A.SelectRaidTemplate(v);selectedBoss=nil end),
+  new=exe(__m('Új sablon'),2,function() A.NewRaidTemplate();notify() end),
+  copy=exe(__m('Mentett sablon másolása'),3,function() local t=A.SelectedRaidTemplate();if t then A.NewRaidTemplate(nil,t.id);notify() end end,noTemplate),
+  remove=exe(__m('Kiválasztott sablon törlése'),4,function() local t=A.SelectedRaidTemplate();if t then A.DeleteRaidTemplate(t.id);notify() end end,noTemplate)})}
  rewards.selection.args.remove.confirm=function() return 'Törlöd ezt a sablont? A futó raid nem változik.' end
  rewards.persistence=frame('Sablon mentése és visszatöltése',1.05,{
   status=text(function() return A.RaidTemplateDirty() and '|cffff7e79Nem mentett módosítások. A raid csak mentett sablonból indul.|r' or 'A mentett változat van betöltve.' end,1),
-  save=exe('Sablon mentése',2,function() local ok,err=A.SaveRaidTemplate();if not ok then A.Message(err) end;notify() end,noTemplate),
-  reload=exe('Mentett változat visszatöltése',3,function() A.ReloadRaidTemplate();selectedBoss=nil;stageIndex=nil;notify() end,function() return not A.RaidTemplateDirty() end)})
+  save=exe(__m('Sablon mentése'),2,function() local ok,err=A.SaveRaidTemplate();if not ok then A.Message(err) end;notify() end,noTemplate),
+  reload=exe(__m('Mentett változat visszatöltése'),3,function() A.ReloadRaidTemplate();selectedBoss=nil;stageIndex=nil;notify() end,function() return not A.RaidTemplateDirty() end)})
  rewards.persistence.args.reload.confirm=function() return 'Elveted a vázlat módosításait, és visszatöltöd a mentett sablont?' end
  rewards.identity=frame('Sablon neve és raidje',1.1,{
-  name={type='input',name='Sablon neve',order=1,width='full',get=function() return selected().name or '' end,set=function(_,v) local t=A.RaidTemplateEditor();if t then t.name=A.Trim(v) end;notify() end},
-  raid=choose('Raid',2,raidValues,function() return selected().raid end,function(v) selected().raid=v;selectedBoss=nil end),
-  size=choose('Létszám',3,{['10']='10 fő',['25']='25 fő'},function() return selected().size end,function(v) selected().size=v end)})
+  name={type='input',name=function() return __m('Sablon neve') end,order=1,width='full',get=function() return selected().name or '' end,set=function(_,v) local t=A.RaidTemplateEditor();if t then t.name=A.Trim(v) end;notify() end},
+  raid=choose(__m('Raid'),2,raidValues,function() return selected().raid end,function(v) selected().raid=v;selectedBoss=nil end),
+  size=choose(__m('Létszám'),3,{['10']='10 fő',['25']='25 fő'},function() return selected().size end,function(v) selected().size=v end)})
  templateFlow.order=1.2;templateFlow.name='|cffd7b56dSablon · loot és licit|r';templateFlow.disabled=noTemplate;rewards.flow=templateFlow
  rewards.boe=frame('Raid BoE tárgyak · sablonbeállítás',1.3,{
-  route=choose('Raidből eső Bind on Equip tárgyak',1,{GUILD_BANK='LM táskája -> guild bank számára foglalva',AUCTION='Licitálható / rollolható'},function() return draft().boeMode end,function(v) draft().boeMode=v end),
-  info=text('A BoE-szabály a minőségi útvonalak előtt érvényesül. Guild bank módban minden BoE az LM-hez kerül, nincs személyes reserve, licit, roll vagy DE, és nincs DKP-levonás. A bankba helyezést később az LM végzi. Licit módban a normál reserve és az MS/OS, DKP/roll szabályok élnek; nyertes nélküli kör továbbra is a DE-útvonalra kerül.',2)})
- rewards.common=frame('Közös raidjutalom' ,2,{enabled=toggle('DKP-jutalmazás ezen a raiden',1,'enabled',common),finish=field('Raidzáró jutalom (DKP)',2,'finish',common),online=toggle('Csak online résztvevőknek',3,'onlineOnly',common)})
+  route=choose(__m('Raidből eső Bind on Equip tárgyak'),1,{GUILD_BANK='LM táskája -> guild bank számára foglalva',AUCTION='Licitálható / rollolható'},function() return draft().boeMode end,function(v) draft().boeMode=v end),
+  info=text(__m('A BoE-szabály a minőségi útvonalak előtt érvényesül. Guild bank módban minden BoE az LM-hez kerül, nincs személyes reserve, licit, roll vagy DE, és nincs DKP-levonás. A bankba helyezést később az LM végzi. Licit módban a normál reserve és az MS/OS, DKP/roll szabályok élnek; nyertes nélküli kör továbbra is a DE-útvonalra kerül.'),2)})
+ rewards.common=frame('Közös raidjutalom' ,2,{enabled=toggle(__m('DKP-jutalmazás ezen a raiden'),1,'enabled',common),finish=field(__m('Raidzáró jutalom (DKP)'),2,'finish',common),online=toggle(__m('Csak online résztvevőknek'),3,'onlineOnly',common)})
  for i,m in ipairs({'NM','HC'}) do local key=m;local function get() return mode(key) end
   rewards[m]=frame(m=='NM' and 'Normal bossok' or 'Heroic bossok',i+2,{
-   enabled=toggle('Bossjutalom engedélyezve',1,'enabled',get),boss=field('Boss alapjutalom (DKP)',2,'boss',get),
-   timing=choose('E bossok jutalmának könyvelése',3,{BOSS='A boss után',END='A raid végén'},function() return get().timing end,function(v) get().timing=v end)})
+   enabled=toggle(__m('Bossjutalom engedélyezve'),1,'enabled',get),boss=field(__m('Boss alapjutalom (DKP)'),2,'boss',get),
+   timing=choose(__m('E bossok jutalmának könyvelése'),3,{BOSS='A boss után',END='A raid végén'},function() return get().timing end,function(v) get().timing=v end)})
  end
- local overrides={boss=choose('Boss',1,bosses,function() return selectedBoss end,function(v) selectedBoss=v end)}
+ local overrides={boss=choose(__m('Boss'),1,bosses,function() return selectedBoss end,function(v) selectedBoss=v end)}
  for i,m in ipairs({'NM','HC'}) do local key=m;overrides[m]={type='input',name=(m=='NM' and 'Normal' or 'Heroic')..' DKP · üres = alapjutalom',order=i+1,width='full',get=function() return selectedBoss and tostring(mode(key).bossValues[selectedBoss] or '') or '' end,set=function(_,v)
   if not selectedBoss then return end
   if A.Trim(v)=='' then mode(key).bossValues[selectedBoss]=nil else local n=A.Number(v,0);if n then mode(key).bossValues[selectedBoss]=n end end
  end} end
  rewards.exceptions=frame('Egyedi bossjutalmak · közös bosslista',5,overrides)
- rewards.roles=frame('Raid szerepbónusz · egyszer, raid végén',6,{tank=field('Tank bónusz (DKP)',1,'tank',bonus),healer=field('Heal bónusz (DKP)',2,'healer',bonus),info=text('0 = nincs bónusz. Automatikus kliens / GLS / Skada szerepészlelés; egy közös bank csak egyszer kap, több szerepnél a magasabb összeg jár.',3)})
- local potions={mode=choose('Mit számítsunk?',1,{PRE='Csak a pre-potion használatot',ALL='Összes elfogyasztott potiont a raidben'},function() return bonus().mode end,function(v) bonus().mode=v end),
-  rows=choose('Jutalmazási lépcső',3,function() local t={};for i,r in ipairs(stageRows()) do t[i]=r.count..' db -> '..r.dkp..' DKP' end;return t end,function() return stageIndex end,function(v) stageIndex=v end),
-  add=exe('Új darabszám-lépcső',4,function() local t=stageRows();t[#t+1]={count=1,dkp=0};stageIndex=#t;notify() end),
-  count=field('Legalább ennyi potion',5,'count',function() return selectedStage() or {} end,1),amount=field('A lépcső jutalma (DKP)',6,'dkp',function() return selectedStage() or {} end),
-  remove=exe('Lépcső törlése',7,function() if selectedStage() then table.remove(stageRows(),stageIndex);stageIndex=nil;notify() end end,noStage),
-  info=text('Csak az alább kijelölt WotLK potionok raidösszesítő darabszáma. Egy bank a legmagasabb elért jutalmat kapja, nem a lépcsők összegét. A 0 pontos lépcső inaktív. Forrás: Skada pull-buff és potion események; hiányzó adatból nincs kitalált bónusz.',8)}
+ rewards.roles=frame('Raid szerepbónusz · egyszer, raid végén',6,{tank=field(__m('Tank bónusz (DKP)'),1,'tank',bonus),healer=field(__m('Heal bónusz (DKP)'),2,'healer',bonus),info=text(__m('0 = nincs bónusz. Automatikus kliens / GLS / Skada szerepészlelés; egy közös bank csak egyszer kap, több szerepnél a magasabb összeg jár.'),3)})
+ local potions={mode=choose(__m('Mit számítsunk?'),1,{PRE='Csak a pre-potion használatot',ALL='Összes elfogyasztott potiont a raidben'},function() return bonus().mode end,function(v) bonus().mode=v end),
+  rows=choose(__m('Jutalmazási lépcső'),3,function() local t={};for i,r in ipairs(stageRows()) do t[i]=r.count..' db -> '..r.dkp..' DKP' end;return t end,function() return stageIndex end,function(v) stageIndex=v end),
+  add=exe(__m('Új darabszám-lépcső'),4,function() local t=stageRows();t[#t+1]={count=1,dkp=0};stageIndex=#t;notify() end),
+  count=field(__m('Legalább ennyi potion'),5,'count',function() return selectedStage() or {} end,1),amount=field(__m('A lépcső jutalma (DKP)'),6,'dkp',function() return selectedStage() or {} end),
+  remove=exe(__m('Lépcső törlése'),7,function() if selectedStage() then table.remove(stageRows(),stageIndex);stageIndex=nil;notify() end end,noStage),
+  info=text(__m('Csak az alább kijelölt WotLK potionok raidösszesítő darabszáma. Egy bank a legmagasabb elért jutalmat kapja, nem a lépcsők összegét. A 0 pontos lépcső inaktív. Forrás: Skada pull-buff és potion események; hiányzó adatból nincs kitalált bónusz.'),8)}
  potions.count.disabled=noStage;potions.amount.disabled=noStage
  rewards.potions=frame('Potion jutalmazása · darabszám szerinti lépcsők',7,potions)
  local items={};for spell,potion in pairs(A.WotLKPotionChoices) do local id,item,name=spell,potion.item,potion.name
@@ -168,47 +169,47 @@ function A.LMOptions()
  end
  rewards.potionItems=frame('Díjazott WotLK potionok · minden kijelölt beleszámít',7.1,items)
  local res={selection=frame('Mentett foglalások',1,{
-  rows=choose('Foglalás',1,function() local t={};for i,r in ipairs(rules()) do t[i]=(r.enabled and '' or '[KI] ')..(r.item and A.Label(r.item) or r.kind or r.category or 'CATEGORY')..' -> '..(r.character or '?')..' · '..(r.cost or 0)..' DKP'..(r.note and r.note~='' and ' · '..r.note or '') end;return t end,function() return reserveIndex end,function(v) reserveIndex=v end),
-  add=exe('Új foglalás',2,function() local t=rules();t[#t+1]={kind='ITEM',enabled=false,raid=selected().raid,difficulty='ANY',category='ANY',character='',cost=0,repeatable=true,class='ANY',spec='MS'};reserveIndex=#t;notify() end),
-  remove=exe('Foglalás törlése',3,function() local r=reserve();if r then if r.legacyKey then A.Prefs().reserves[r.legacyKey]=nil end;table.remove(rules(),reserveIndex);reserveIndex=nil;notify() end end,noReserve)})}
- local target={legacy=text(function() local r=reserve();if not r then return '' end;if r.categoryRetired then return 'Korábbi lootkategória-foglalás · inaktív. Válassz konkrét tárgyat, GLS-profilt vagy upgrade-feltételt.' end;return r.legacyKey and 'Korábbi tételes foglalás. A típus újraválasztása törli a régi kiegészítő kaszt/boss/mód feltételeket.' or '' end,0.5),kind=choose('Foglalás típusa',1,{ITEM='Konkrét tárgy',PROFILE='Felszerelés adott GLS-profilra',UPGRADE='Igazolt upgrade adott játékosnak'},reserveKind,setKind,noReserve),
-  raid=choose('Raid',2,raidValues,function() return reserve() and reserve().raid end,function(v) if reserve() then reserve().raid=v;reserve().item=nil;reserve().enabled=false end end,noReserve),
-  item=choose('Reserved tárgy · teljes raidloot-lista',3,itemValues,function() return reserve() and A.ItemID(reserve().item) end,function(v) if reserve() then reserve().item=v;reserve().category='ANY' end end,noReserve),
-  itemID=input('Item ID / link · közvetlen megadás',4,'item'),
-  profile=choose('GLS-profil',6,function() local t={};for id,p in pairs(E.GearLens and E.GearLens.byID or {}) do t[id]=(p.short or id)..' ('..id..')' end;return t end,function() return reserve() and reserve().profile end,function(v) if reserve() then reserve().profile=v end end,noReserve),
-  spec=choose('Upgrade értékelése',7,{MS='MS',OS='OS'},function() return reserve() and reserve().spec or 'MS' end,function(v) if reserve() then reserve().spec=v end end,noReserve)}
- target.source=choose('Lootforrás',2.1,{Merfin='Merfin AtlasLoot',Atlas='AtlasLoot'},function() return reserve() and (reserve().source or A.Prefs().catalog) end,function(v) local r=reserve();if r then r.source=v;r.item=nil;r.enabled=false end end,noReserve)
- target.lootDifficulty=choose('Lootmód · 10/25 és Normal/Heroic',2.2,{ALL='Összes lootmód',['10 NM']='10 Normal',['25 NM']='25 Normal',['10 HC']='10 Heroic',['25 HC']='25 Heroic'},function() local r=reserve();return r and (r.lootDifficulty or (r.difficulty~='ANY' and r.difficulty) or 'ALL') end,function(v) local r=reserve();if r then r.lootDifficulty=v;r.difficulty=v=='ALL' and 'ANY' or v;r.item=nil;r.enabled=false end end,noReserve)
+  rows=choose(__m('Foglalás'),1,function() local t={};for i,r in ipairs(rules()) do t[i]=(r.enabled and '' or '[KI] ')..(r.item and A.Label(r.item) or r.kind or r.category or 'CATEGORY')..' -> '..(r.character or '?')..' · '..(r.cost or 0)..' DKP'..(r.note and r.note~='' and ' · '..r.note or '') end;return t end,function() return reserveIndex end,function(v) reserveIndex=v end),
+  add=exe(__m('Új foglalás'),2,function() local t=rules();t[#t+1]={kind='ITEM',enabled=false,raid=selected().raid,difficulty='ANY',category='ANY',character='',cost=0,repeatable=true,class='ANY',spec='MS'};reserveIndex=#t;notify() end),
+  remove=exe(__m('Foglalás törlése'),3,function() local r=reserve();if r then if r.legacyKey then A.Prefs().reserves[r.legacyKey]=nil end;table.remove(rules(),reserveIndex);reserveIndex=nil;notify() end end,noReserve)})}
+ local target={legacy=text(function() local r=reserve();if not r then return '' end;if r.categoryRetired then return 'Korábbi lootkategória-foglalás · inaktív. Válassz konkrét tárgyat, GLS-profilt vagy upgrade-feltételt.' end;return r.legacyKey and 'Korábbi tételes foglalás. A típus újraválasztása törli a régi kiegészítő kaszt/boss/mód feltételeket.' or '' end,0.5),kind=choose(__m('Foglalás típusa'),1,{ITEM='Konkrét tárgy',PROFILE='Felszerelés adott GLS-profilra',UPGRADE='Igazolt upgrade adott játékosnak'},reserveKind,setKind,noReserve),
+  raid=choose(__m('Raid'),2,raidValues,function() return reserve() and reserve().raid end,function(v) if reserve() then reserve().raid=v;reserve().item=nil;reserve().enabled=false end end,noReserve),
+  item=choose(__m('Reserved tárgy · teljes raidloot-lista'),3,itemValues,function() return reserve() and A.ItemID(reserve().item) end,function(v) if reserve() then reserve().item=v;reserve().category='ANY' end end,noReserve),
+  itemID=input(__m('Item ID / link · közvetlen megadás'),4,'item'),
+  profile=choose(__m('GLS-profil'),6,function() local t={};for id,p in pairs(E.GearLens and E.GearLens.byID or {}) do t[id]=(p.short or id)..' ('..id..')' end;return t end,function() return reserve() and reserve().profile end,function(v) if reserve() then reserve().profile=v end end,noReserve),
+  spec=choose(__m('Upgrade értékelése'),7,{MS='MS',OS='OS'},function() return reserve() and reserve().spec or 'MS' end,function(v) if reserve() then reserve().spec=v end end,noReserve)}
+ target.source=choose(__m('Lootforrás'),2.1,{Merfin='Merfin AtlasLoot',Atlas='AtlasLoot'},function() return reserve() and (reserve().source or A.Prefs().catalog) end,function(v) local r=reserve();if r then r.source=v;r.item=nil;r.enabled=false end end,noReserve)
+ target.lootDifficulty=choose(__m('Lootmód · 10/25 és Normal/Heroic'),2.2,{ALL='Összes lootmód',['10 NM']='10 Normal',['25 NM']='25 Normal',['10 HC']='10 Heroic',['25 HC']='25 Heroic'},function() local r=reserve();return r and (r.lootDifficulty or (r.difficulty~='ANY' and r.difficulty) or 'ALL') end,function(v) local r=reserve();if r then r.lootDifficulty=v;r.difficulty=v=='ALL' and 'ANY' or v;r.item=nil;r.enabled=false end end,noReserve)
  target.source.hidden=function() return reserveKind()~='ITEM' end;target.lootDifficulty.hidden=target.source.hidden
  target.item.dialogControl='MortoizeGuildDKPItemSelect';target.item.itemControl='MortoizeGuildDKPItem'
  target.item.hidden=function() return reserveKind()~='ITEM' end;target.itemID.hidden=target.item.hidden
  target.profile.hidden=function() return reserveKind()~='PROFILE' end
  target.spec.hidden=function() return reserveKind()~='UPGRADE' end
  res.target=frame('Mit foglalunk?',2,target)
- local delivery={character=choose('Átvevő karakter',1,function()return A.CharacterChoices(false)end,function()return reserve()and reserve().character end,function(v)if reserve()then reserve().character=v end end,noReserve),cost=field('Levonandó DKP tényleges átadáskor',2,'cost',function() return reserve() or {} end),
-  note=input('Megjegyzés · szabadon szerkeszthető rövid szöveg',3,'note'),auto=toggle('Automatikus átadás, ha minden feltétel teljesül',4,'auto',function() return reserve() or {} end),repeatable=toggle('Több példányra is érvényes',5,'repeatable',function() return reserve() or {} end),
-  enabled={type='toggle',name='Foglalás aktív',order=6,width='full',disabled=noReserve,get=function() return reserve() and reserve().enabled==true end,set=function(_,v)
+ local delivery={character=choose(__m('Átvevő karakter'),1,function()return A.CharacterChoices(false)end,function()return reserve()and reserve().character end,function(v)if reserve()then reserve().character=v end end,noReserve),cost=field(__m('Levonandó DKP tényleges átadáskor'),2,'cost',function() return reserve() or {} end),
+  note=input(__m('Megjegyzés · szabadon szerkeszthető rövid szöveg'),3,'note'),auto=toggle(__m('Automatikus átadás, ha minden feltétel teljesül'),4,'auto',function() return reserve() or {} end),repeatable=toggle(__m('Több példányra is érvényes'),5,'repeatable',function() return reserve() or {} end),
+  enabled={type='toggle',name=function() return __m('Foglalás aktív') end,order=6,width='full',disabled=noReserve,get=function() return reserve() and reserve().enabled==true end,set=function(_,v)
    local r=reserve();if not r then return end
    if v and (A.Name(r.character)=='' or reserveKind()=='ITEM' and not A.ItemID(r.item) or reserveKind()=='PROFILE' and (not r.profile or r.profile=='')) then return A.Message('Előbb add meg az átvevőt és a foglalás célját.') end
    if v and r.categoryRetired then return A.Message('Válassz konkrét tárgyat, GLS-profilt vagy upgrade-foglalást a megszűnt kategóriaszabály helyett.') end
    r.enabled=v;notify()
-  end},info=text('Hiányzó átvevő foglalása kimarad. A DKP-költség egyszer vonódik le átadás után; a megjegyzés a naplóban is megmarad.',7)}
+  end},info=text(__m('Hiányzó átvevő foglalása kimarad. A DKP-költség egyszer vonódik le átadás után; a megjegyzés a naplóban is megmarad.'),7)}
  delivery.note.set=function(_,v) if reserve() then local t=A.Trim(v):gsub('[\r\n|]',' ');if #t<=80 then reserve().note=t;notify() else A.Message('Legfeljebb 80 bájtos rövid megjegyzést adj meg.') end end end
  res.delivery=frame('Kinek és milyen feltételekkel?',3,delivery);res.delivery.disabled=noReserve;res.target.disabled=noReserve
- local controls={actions=frame('Loot és licit',1,{open=exe('Loot manager ablak',1,A.OpenRL),countdown=exe('Visszaszámlálás indítása / újraindítása',2,A.BeginLMCountdown),cancel=exe('Cancel',3,A.CancelLMAuction),restart=exe('Restart',4,A.RestartLMAuction),finish=exe('Kör lezárása',5,A.Finish),queue=text(A.LMQueueSummary,6),note=text('Táskás loot: húzd a tárgyat az LM ablakra. A kereskedés utáni tényleges átadást a Kiosztás gombnál igazold vissza.',7)})}
+ local controls={actions=frame('Loot és licit',1,{open=exe(__m('Loot manager ablak'),1,A.OpenRL),countdown=exe(__m('Visszaszámlálás indítása / újraindítása'),2,A.BeginLMCountdown),cancel=exe(__m('Cancel'),3,A.CancelLMAuction),restart=exe(__m('Restart'),4,A.RestartLMAuction),finish=exe(__m('Kör lezárása'),5,A.Finish),queue=text(A.LMQueueSummary,6),note=text(__m('Táskás loot: húzd a tárgyat az LM ablakra. A kereskedés utáni tényleges átadást a Kiosztás gombnál igazold vissza.'),7)})}
  local account={authority=frame('DKP-könyvelő · automatikus Loot Master',1,{
   current=text(function() return 'Aktuális Loot Master: '..(A.Authority() or 'nincs kijelölve') end,1),
   permission=text(function() return A.CanWrite() and 'Ezen a karakteren az officer-note könyvelés engedélyezett.' or 'Írni az aktuális Loot Master tud, officer-note írási joggal.' end,2),
-  info=text('A Loot Mastert a kliens lootbeállítása határozza meg. Külön könyvelőnevet nem kell megadni. Loot Master-váltáskor a korábbi kezelő könyvelése leáll; a futó raid nem kerül át automatikusan.',3)}),ledger=frame('Elszámolás és bónuszadatok',2,{status=text(A.RewardStatus,1),bonus=text(A.RaidBonusStatus,2)})}
- local recovery={pending=choose('Függő jóváírás',1,function() local t={};for key,item in pairs(A.PendingRewardRows()) do t[key]=item.row.bank..' · '..item.batch.reason..' · +'..item.batch.amount end;return t end,function() return pendingReward end,function(v) pendingReward=v end),
+  info=text(__m('A Loot Mastert a kliens lootbeállítása határozza meg. Külön könyvelőnevet nem kell megadni. Loot Master-váltáskor a korábbi kezelő könyvelése leáll; a futó raid nem kerül át automatikusan.'),3)}),ledger=frame('Elszámolás és bónuszadatok',2,{status=text(A.RewardStatus,1),bonus=text(A.RaidBonusStatus,2)})}
+ local recovery={pending=choose(__m('Függő jóváírás'),1,function() local t={};for key,item in pairs(A.PendingRewardRows()) do t[key]=item.row.bank..' · '..item.batch.reason..' · +'..item.batch.amount end;return t end,function() return pendingReward end,function(v) pendingReward=v end),
  details=text(function() local i=pendingReward and A.PendingRewardRows()[pendingReward];if not i then return '' end;local row=A.OfficerRow(i.row.bank);return 'Előtte: '..i.row.note.before..'\nVárt: '..i.row.note.after..'\nAktuális: '..(row and row.raw or '?') end,2)}
  local function noRecovery() return not pendingReward or not A.PendingRewardRows()[pendingReward] end
- recovery.credited=exe('Már jóváírtam · csak naplózom',3,function() A.ResolveRewardConflict(pendingReward,true);notify() end,noRecovery);recovery.credited.confirm=function() return 'Ellenőriztem: ezt a jutalmat már jóváírták.' end
- recovery.retry=exe('Biztosan elmaradt · újra jóváírom',4,function() A.ResolveRewardConflict(pendingReward,false);notify() end,noRecovery);recovery.retry.confirm=function() return 'Ellenőriztem: ezt a jutalmat még nem írták jóvá.' end
+ recovery.credited=exe(__m('Már jóváírtam · csak naplózom'),3,function() A.ResolveRewardConflict(pendingReward,true);notify() end,noRecovery);recovery.credited.confirm=function() return 'Ellenőriztem: ezt a jutalmat már jóváírták.' end
+ recovery.retry=exe(__m('Biztosan elmaradt · újra jóváírom'),4,function() A.ResolveRewardConflict(pendingReward,false);notify() end,noRecovery);recovery.retry.confirm=function() return 'Ellenőriztem: ezt a jutalmat még nem írták jóvá.' end
  account.recovery=frame('Elakadt jóváírás kézi rendezése',3,recovery)
- account.boss=frame('Boss kézi igazolása',4,{boss=choose('Boss',1,bosses,function() return selectedBoss end,function(v) selectedBoss=v end),confirm=exe('A kijelölt boss legyőzve',2,function() if selectedBoss then A.OnLMBossDefeated(selectedBoss,'LM_CONFIRM');notify() end end,function() return not active() end)})
+ account.boss=frame('Boss kézi igazolása',4,{boss=choose(__m('Boss'),1,bosses,function() return selectedBoss end,function(v) selectedBoss=v end),confirm=exe(__m('A kijelölt boss legyőzve'),2,function() if selectedBoss then A.OnLMBossDefeated(selectedBoss,'LM_CONFIRM');notify() end end,function() return not active() end)})
  for key,section in pairs(rewards) do if key~='selection' then section.disabled=noTemplate end end
- return {type='group',name='RL / Loot Master',order=2,childGroups='tree',args={current={type='group',name='Raid indítása',order=1,args=start},controls={type='group',name='Loot és licit',order=2,args=controls},reserves={type='group',name='Reserve',order=3,args=res},rewards={type='group',name='Raid sablonok',order=4,args=rewards},account={type='group',name='DKP elszámolás',order=5,args=account},help=A.LMHelpOptions()}}
+ return {type='group',name=function() return __m('RL / Loot Master') end,order=2,childGroups='tree',args={current={type='group',name=function() return __m('Raid indítása') end,order=1,args=start},controls={type='group',name=function() return __m('Loot és licit') end,order=2,args=controls},reserves={type='group',name=function() return __m('Reserve') end,order=3,args=res},rewards={type='group',name=function() return __m('Raid sablonok') end,order=4,args=rewards},account={type='group',name=function() return __m('DKP elszámolás') end,order=5,args=account},help=A.LMHelpOptions()}}
 end
 
 local hu=[=[A Raid sablonok oldalon válassz a mentett listából, vagy készíts Új sablont. A sablon elnevezhető, mentett változata másolható, törölhető; a név legyen egyedi. Az űrlap külön vázlatot szerkeszt. A Sablon mentése rögzíti, a Mentett változat visszatöltése elveti a vázlat módosításait. A módosításjelzés mindig látható; nem mentett vázlattal a raidindítás megáll. Másik sablon kiválasztása megőrzi a vázlatot, /reload után is visszatölthető. A sablon tartalmazza a raidet, 10/25 fős létszámot, azonnali/táskás lootfolyamatot, licit/roll alapokat és a jutalmazást. A Raid indítása oldalon már csak a sablont választod és indítod. RW/G/RA és tárgyminőség közös raidbeállítás, nem sablonadat. Indításkor ezekből és a sablonból külön pillanatkép készül; későbbi szerkesztés vagy sablontörlés nem módosítja a futó raid összegeit. A régebbi beállított jutalmazási stratégiák egyszer névvel átkerülnek a listába. Ha még nincs ilyen, egy nullapontos ICC 25 alapsablon indul; minden sablon törlése után Új sablonnal lehet folytatni. Raidinstance-be lépve megfelelő aktív addon-raid nélkül helyi RW jelenik meg, belépésenként egyszer. Ez külön figyelmeztetés a licitáló konfigurációs jelzésétől. A raidvezető automatikusan Master Lootot és zöld (2) lootküszöböt állít; meglévő Loot Mastert megtart. A Játékbeli raidloot szekcióban az LM átadható a raidtagoknak, az addon-raid lezárása és elszámolása után. A DKP-könyvelő továbbra is az aktuális LM, officer-note írási joggal. A natív lootsetup nem indít magától DKP-jutalmazást. Raid BoE tárgyak a sablon külön szekciójában állíthatók: LM táskája -> guild bank számára foglalva, vagy Licitálható / rollolható. Ezt is a Sablon mentése rögzíti, a Visszatöltés visszaállítja; a futó raid saját pillanatképe nem változik. A szabály minden élő raidlootból igazolt BoE-re érvényes, a minőségi kapcsoló előtt is. Guild bank módban megelőzi a személyes item/profil/upgrade reserve-et és a DE-útvonalat. Az LM kapja a tárgyat, de nem nyereményként, és nem történik DKP-levonás. A célmegjelölés a mentett őrzött lootban megmarad, a Lootnaplóban 0 DKP-s guild bank / LM átvétel látszik; tényleges bankbetétet nem állítunk és nem automatizálunk. Későbbi másik sablon sem teszi a már bank számára őrzött példányt személyes licitté. Licit módban a BoE a minőségi DE-beállítás ellenére is licitre/rollra kerülhet; itt az explicit személyes reserve és a nyertes nélküli lezárás DE-szabálya továbbra is él. A felismerés a kliens lokalizált Bind on Equip tooltipjelzése, nem egy új itemlista; hiányzó adat betöltésére várunk.
@@ -249,8 +250,8 @@ end
 function A.LMHelpOptions()
  local function language() return A.Prefs().lmHelpLanguage or 'HU' end
  local function chapter() return chapters[language()][A.lmHelpChapter or 1] end
- return {type='group',name='LM súgó / Help',order=8,args={
- language={type='select',name='Nyelv / Language',order=1,values={HU='Magyar',EN='English'},get=language,set=function(_,v) A.Prefs().lmHelpLanguage=v end},
- chapter={type='select',name='Fejezet / Chapter',order=2,sorting={1,2,3,4,5,6,7},values=function() local t={};for i,c in ipairs(chapters[language()]) do t[i]=c.title end;return t end,get=function() return A.lmHelpChapter or 1 end,set=function(_,v) A.lmHelpChapter=v end},
+ return {type='group',name=function() return __m('LM súgó / Help') end,order=8,args={
+ language={type='select',name=function() return __m('Nyelv / Language') end,order=1,values={HU='Magyar',EN='English'},get=language,set=function(_,v) A.Prefs().lmHelpLanguage=v end},
+ chapter={type='select',name=function() return __m('Fejezet / Chapter') end,order=2,sorting={1,2,3,4,5,6,7},values=function() local t={};for i,c in ipairs(chapters[language()]) do t[i]=c.title end;return t end,get=function() return A.lmHelpChapter or 1 end,set=function(_,v) A.lmHelpChapter=v end},
  title={type='header',order=3,name=function() return chapter().title end},body={type='description',order=4,fontSize='medium',name=function() return chapter().body end}}}
 end

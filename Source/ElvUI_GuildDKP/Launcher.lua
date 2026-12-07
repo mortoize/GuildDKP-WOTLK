@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local T=A.Text
 function A.GuildDKPIcon(key)return 'Interface\\AddOns\\ElvUI_GuildDKP\\Textures\\'..key..'.tga'end
@@ -18,7 +19,7 @@ function A.LauncherClick(key)
  if key=='LeftButton'then return A.TogglePlayer()end
 end
 function A.LauncherTooltip(self)
- GameTooltip:SetOwner(self,'ANCHOR_LEFT');GameTooltip:SetText("|cff76b8e7Mortoize's|r |cffd7b56dGuildDKP|r · v"..(A.version or ''),215/255,181/255,109/255)
+ GameTooltip:SetOwner(self,'ANCHOR_LEFT');GameTooltip:SetText(__m("|cff76b8e7Mortoize's|r |cffd7b56dGuildDKP|r · v")..(A.version or ''),215/255,181/255,109/255)
  local buttons={LeftButton=T('Bal katt','Left click'),RightButton=T('Jobb katt','Right click'),MiddleButton=T('Középső katt','Middle click')}
  for _,row in ipairs(gestures)do local key=(row[2]and row[2]..' + 'or '')..buttons[row[1]];GameTooltip:AddLine(key..' · '..T(row[3],row[4]),.85,.85,.85)end
  GameTooltip:AddLine(A.LauncherDocked()and T('A helyzetét a gombgyűjtő kezeli.','The button dock owns its position.')or T('Pozíció: ElvUI mozgatás vagy húzás.','Position: ElvUI movers or drag.'),118/255,184/255,231/255);GameTooltip:Show()

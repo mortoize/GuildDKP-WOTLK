@@ -1,6 +1,6 @@
 # ElvUI_GuildDKP — Español (España)
 
-> Documentación de la versión de desarrollo local `0.16.0-RC3`. El instalador publicado sigue siendo `0.15.2-RC2`; las nuevas funciones de idioma y ayuda descritas aquí aún no están incluidas en esa descarga.
+> Documentación de la versión `0.16.0-RC4` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Funciones y comienzos](management-roles.md)

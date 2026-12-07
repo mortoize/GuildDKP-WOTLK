@@ -1,3 +1,4 @@
+local function __m(value)local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local function blank() return {enabled=false,timing='BOSS',boss=0,finish=0,bossValues={},onlineOnly=true} end
 function A.RewardRaidTemplates(raid)
@@ -170,8 +171,8 @@ watcher:SetScript('OnEvent',function(_,event,...)
   end
  elseif event=='CHAT_MSG_MONSTER_YELL' then
   local text=tostring((...)):lower()
-  if text:find('the alliance falter',1,true) or text:find("don't say i didn't warn ya",1,true) then A.OnLMBossDefeated('Gunship Battle','YELL')
-  elseif text:find('i am renewed',1,true) then A.OnLMBossDefeated('Valithria Dreamwalker','YELL') end
+  if text:find('the alliance falter',1,true) or text:find("don't say i didn't warn ya",1,true) then A.OnLMBossDefeated(__m('Gunship Battle'),'YELL')
+  elseif text:find('i am renewed',1,true) then A.OnLMBossDefeated(__m('Valithria Dreamwalker'),'YELL') end
  end
 end)
 A.InstallLMDBM()

@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _, A = ...
 local E = ElvUI[1]
 local green, gold, grey, red = "|cff79d49e","|cffd7b56d","|cffb5b5b5","|cffff7e79"
@@ -117,7 +118,7 @@ local function window(key, title, width, height)
     f.title=label(titleBar,6,-7,width-62,A.title.." · "..title,"GameFontNormal")
     A.StyleSection(f,f.title)
     f.heading=A.title.." · "..title
-    f.close=button(f,width-34,-5,26,"×",function() f:Hide() end)
+    f.close=button(f,width-34,-5,26,__m("×"),function() f:Hide() end)
     f.close:ClearAllPoints();f.close:SetPoint('TOPRIGHT',f,'TOPRIGHT',-8,-5)
     if UISpecialFrames then UISpecialFrames[#UISpecialFrames+1]=f:GetName() end
     f:Hide()
@@ -218,12 +219,12 @@ local function menu(title, fields, callback)
             f.fields[i]={caption=caption,entry=entry}
         end
         f.help=label(f,16,-350,405)
-        button(f,16,-385,102,"Mentés",function()
+        button(f,16,-385,102,__m("Mentés"),function()
             local values={}
             for i=1,f.count do values[i]=A.Trim(f.fields[i].entry:GetText()) end
             if f.callback(values) then f:Hide();A.Refresh() end
         end)
-        button(f,126,-385,104,"Mégse",function() f:Hide() end)
+        button(f,126,-385,104,__m("Mégse"),function() f:Hide() end)
     end
     f.heading=A.title.." · "..title
     f.count,f.callback=#fields,callback
@@ -352,11 +353,11 @@ function A.OpenCatalog()
         end)
         f.raidButton=button(f,149,-36,85,"",function() f.raid=nextValue(A.Raids,f.raid);catalogLoad(f) end)
         f.diffButton=button(f,240,-36,66,"",function() f.difficulty=nextValue(A.Difficulties,f.difficulty);catalogLoad(f) end)
-        label(f,315,-42,60,"Keresés")
+        label(f,315,-42,60,__m("Keresés"))
         f.search=edit(f,375,-36,245,"",function() f.list.page=1;A.Refresh() end)
         f.list=rows(f,16,-68,578,10,function(entry) f.selected=entry;A.Refresh() end)
         f.item=edit(f,18,-340,195,"")
-        button(f,219,-340,118,"Kijelölés linkből",function()
+        button(f,219,-340,118,__m("Kijelölés linkből"),function()
             local item=A.ItemID(f.item:GetText())
             if not item then return A.Message("Adj meg itemlinket vagy azonosítót.") end
             f.selected={item=item}
@@ -364,14 +365,14 @@ function A.OpenCatalog()
             A.Refresh()
         end)
         f.selection=label(f,16,-375,575)
-        button(f,16,-396,91,"Wishlist",function() if f.selected then A.WishMenu(f.selected.item) end end)
-        button(f,114,-396,101,"Foglalás",function() reserveMenu(f) end)
-        button(f,222,-396,105,"Raid alapár",function() ruleMenu(f,"RAID") end)
-        button(f,334,-396,116,"Kategória ára",function() ruleMenu(f,"CATEGORY") end)
-        button(f,457,-396,126,"Item ára",function() ruleMenu(f,"ITEM") end)
-        button(f,16,-424,150,"Wishlist csatlakoztatása",function() A.OpenLists(f.provider) end)
+        button(f,16,-396,91,__m("Wishlist"),function() if f.selected then A.WishMenu(f.selected.item) end end)
+        button(f,114,-396,101,__m("Foglalás"),function() reserveMenu(f) end)
+        button(f,222,-396,105,__m("Raid alapár"),function() ruleMenu(f,"RAID") end)
+        button(f,334,-396,116,__m("Kategória ára"),function() ruleMenu(f,"CATEGORY") end)
+        button(f,457,-396,126,__m("Item ára"),function() ruleMenu(f,"ITEM") end)
+        button(f,16,-424,150,__m("Wishlist csatlakoztatása"),function() A.OpenLists(f.provider) end)
         f.spec="MS"
-        f.specButton=button(f,180,-424,120,"MS upgrades",function() f.spec=f.spec=="MS" and "OS" or "MS";f.specButton.caption:SetText(f.spec.." upgrades");f.list.page=1;A.Refresh() end)
+        f.specButton=button(f,180,-424,120,__m("MS upgrades"),function() f.spec=f.spec=="MS" and "OS" or "MS";f.specButton.caption:SetText(f.spec..__m(" upgrades"));f.list.page=1;A.Refresh() end)
         catalogLoad(f)
     end
     present(f)
@@ -559,7 +560,7 @@ end
 
 local function rlWindow()
     local f=window("rl","Loot Manager",428,231)
-    f.dropZone=button(f,14,-39,400,"Húzd ide a lootot",acceptDrag)
+    f.dropZone=button(f,14,-39,400,__m("Húzd ide a lootot"),acceptDrag)
     f.dropZone:SetHeight(48)
     f.dropZone:SetScript("OnReceiveDrag",acceptDrag)
     f.dropZone:SetScript("OnMouseUp",function()
@@ -570,27 +571,27 @@ local function rlWindow()
     f.rule=label(f,16,-96,398)
     f.minLabel=label(f,17,-124,31,"MIN")
     f.minimum=label(f,53,-124,55,"10")
-    f.action=button(f,116,-118,220,"Indítás",function() primaryRL(f) end)
+    f.action=button(f,116,-118,220,__m("Indítás"),function() primaryRL(f) end)
     f.maxLabel=label(f,120,-124,31,'MAX');f.maximum=edit(f,158,-118,55,'0')
     f.stepLabel=label(f,229,-124,36,'STEP');f.increment=edit(f,270,-118,55,'10')
     f.action:ClearAllPoints();f.action:SetPoint('TOPLEFT',f,14,-151);f.action:SetWidth(196)
-    f.clear=button(f,218,-151,92,"Ürítés",function()
+    f.clear=button(f,218,-151,92,__m("Ürítés"),function()
         if A.Active() and A.Active().round then return end
         local drop=rlDrop(f,A.Active())
         if drop and drop.pending then return end
         f.selected,f.draft,f.selectedItem=nil,nil,nil
         A.Refresh()
     end)
-    f.cancel=button(f,14,-181,96,"Cancel",function() A.CancelLMAuction() end)
-    f.restart=button(f,114,-181,96,"Restart",function() A.RestartLMAuction() end)
-    f.countdown=button(f,214,-181,96,"Számláló",function() A.BeginLMCountdown() end)
-    f.settings=button(f,314,-151,100,"Beállítások",function() A.OpenLMSettings() end)
-    f.queuePrevious=button(f,14,-211,96,"< Loot",function() A.SelectLMDrop(-1) end)
-    f.queueNext=button(f,114,-211,96,"Loot >",function() A.SelectLMDrop(1) end)
+    f.cancel=button(f,14,-181,96,__m("Cancel"),function() A.CancelLMAuction() end)
+    f.restart=button(f,114,-181,96,__m("Restart"),function() A.RestartLMAuction() end)
+    f.countdown=button(f,214,-181,96,__m("Számláló"),function() A.BeginLMCountdown() end)
+    f.settings=button(f,314,-151,100,__m("Beállítások"),function() A.OpenLMSettings() end)
+    f.queuePrevious=button(f,14,-211,96,__m("< Loot"),function() A.SelectLMDrop(-1) end)
+    f.queueNext=button(f,114,-211,96,__m("Loot >"),function() A.SelectLMDrop(1) end)
     f.queueText=label(f,218,-215,194)
     f.lines={}
     for i=1,4 do f.lines[i]=label(f,16,-241-(i-1)*17,398) end
-    f.demo=button(f,14,-152,177,"Próba-item · húzd fel",function() if A.sim then selectItem(A.Label(A.sim.demoItem)) end end)
+    f.demo=button(f,14,-152,177,__m("Próba-item · húzd fel"),function() if A.sim then selectItem(A.Label(A.sim.demoItem)) end end)
     f.demo:RegisterForDrag("LeftButton")
     f.demo:SetScript("OnDragStart",function()
         if A.sim then A.dragLoot={link=A.Label(A.sim.demoItem)} end
@@ -598,7 +599,7 @@ local function rlWindow()
     f.demo:SetScript("OnDragStop",function()
         if A.dragLoot and MouseIsOver(f.dropZone) then acceptDrag() else A.dragLoot=nil end
     end)
-    f.rival=button(f,199,-152,132,"Próba-ellenlicit",function() A.SimBid("chat") end)
+    f.rival=button(f,199,-152,132,__m("Próba-ellenlicit"),function() A.SimBid("chat") end)
     f.hint=label(f,16,-153,396)
     return f
 end
@@ -669,13 +670,13 @@ function A.OpenHistory(mode,query)
         f=window("history","Napló",610,456)
         f.tab="LOOT"
         f.switch=function(tab)if A.CloseSidekick then A.CloseSidekick()end;f.tab=tab;f.attendanceRaid=nil;f.list.page=1;A.Refresh()end
-        button(f,16,-37,92,"Lootnapló",function()f.switch('LOOT')end)
-        button(f,112,-37,92,"Saját DKP",function()f.switch('DKP')end)
+        button(f,16,-37,92,__m("Lootnapló"),function()f.switch('LOOT')end)
+        button(f,112,-37,92,__m("Saját DKP"),function()f.switch('DKP')end)
         button(f,208,-37,92,A.Text('Részvétel','Attendance'),function()f.switch('ATTENDANCE')end)
         f.toggle=button(f,480,-94,101,A.Text('Csoportosítás','Group players'),function()if f.tab=='ATTENDANCE'then f.attendanceRaid=nil;f.list.page=1 else f.group=not f.group end;A.Refresh() end)
-        button(f,304,-37,92,"Guild DKP",function()f.switch('GUILD')end)
+        button(f,304,-37,92,__m("Guild DKP"),function()f.switch('GUILD')end)
         button(f,400,-37,92,A.Text('Karakterek','Characters'),function()f.switch('CHARACTERS')end)
-        button(f,496,-37,92,"Frissítés",function() f.historyModel=nil;A.InvalidateDKPView();if GuildRoster then GuildRoster() end;if A.sim then A.SimReconnect() else A.RequestState();A.RequestHistory() end;A.Refresh() end)
+        button(f,496,-37,92,__m("Frissítés"),function() f.historyModel=nil;A.InvalidateDKPView();if GuildRoster then GuildRoster() end;if A.sim then A.SimReconnect() else A.RequestState();A.RequestHistory() end;A.Refresh() end)
         f.filterHeading=label(f,21,-75,565,A.Text('Szűrők','Filters'));f.filterSection=A.RuntimeSection(f,8,-86,594,80,f.filterHeading)
         f.search=edit(f,18,-94,280,"",function() f.list.page=1;A.Refresh() end)
         f.summary=label(f,306,-100,166)
@@ -688,7 +689,7 @@ function A.OpenHistory(mode,query)
             A.OpenSelectionSidekick(f,{values=function()return f.tab=='BOSSES'and f.filterNames.result or f.filterNames.method end,get=function()return f.tab=='BOSSES'and f.resultFilter or f.methodFilter end,set=function(v)if f.tab=='BOSSES'then f.resultFilter=v else f.methodFilter=v end;f.list.page=1;A.Refresh()end})
         end)
         f.bosses=button(f,400,-130,180,A.Text('Bosspróbálkozások','Boss attempts'),function()f.switch('BOSSES')end)
-        f.headers={label(f,21,-179,340,'Név'),label(f,386,-179,95,'Bruttó'),label(f,486,-179,95,'Nettó')}
+        f.headers={label(f,21,-179,340,__m('Név')),label(f,386,-179,95,__m('Bruttó')),label(f,486,-179,95,__m('Nettó'))}
         f.headers[2]:SetJustifyH('RIGHT');f.headers[3]:SetJustifyH('RIGHT')
         f.historyHeading=label(f,21,-179,565)
         f.historySection=A.RuntimeSection(f,8,-190,594,254,f.historyHeading)
@@ -784,10 +785,10 @@ local function playerWindow()
     f.maxLabel=label(f.details,78,-6,52,"MAX");f.max=edit(f.details,78,-24,52,"100")
     f.stepLabel=label(f.details,148,-6,52,"STEP");f.step=edit(f.details,148,-24,52,"10")
     for _,field in ipairs({f.min,f.max,f.step}) do field:SetScript("OnEnterPressed",function(self) self:ClearFocus();arm(f) end) end
-    f.applyRules=button(f.details,218,-24,98,"Alkalmaz",function() arm(f) end)
+    f.applyRules=button(f.details,218,-24,98,__m("Alkalmaz"),function() arm(f) end)
     f.details:Hide()
-    f.auto=button(f,366,-2,52,"Indítás",function() arm(f,true) end)
-    f.bid=button(f,366,-2,52,"Licit",function()
+    f.auto=button(f,366,-2,52,__m("Indítás"),function() arm(f,true) end)
+    f.bid=button(f,366,-2,52,__m("Licit"),function()
         if f.preview then
             if f.previewMode=='ROLL' and not f.previewRolled and not f.previewPassed and not f.previewExpired then f.previewRolled=true;f.previewStatus='TESZT · egyszeri dobás: 73';A.Refresh() end
             return
@@ -799,7 +800,7 @@ local function playerWindow()
             A.RequestPlayerRoll()
         else arm(f) end
     end)
-    f.quick=button(f,422,-2,48,'+STEP',function()
+    f.quick=button(f,422,-2,48,__m('+STEP'),function()
         if f.preview then
             previewRaise(f)
         else
@@ -808,7 +809,7 @@ local function playerWindow()
         end
         A.Refresh()
     end)
-    f.pass=button(f,474,-2,40,'Passz',function()
+    f.pass=button(f,474,-2,40,__m('Passz'),function()
         if f.preview then f.previewPassed=true;f.previewAuto=false;f.previewStatus='TESZT · passz';A.Refresh() else A.SubmitPlayer('PASS') end
     end)
     f.more=button(f,518,-2,24,"…",function() if f.details:IsShown() then f.details:Hide() else f.details:Show() end end)
@@ -855,11 +856,11 @@ local function playerWindow()
         if A.BidCountdownActive(s) then self:SetValue(math.max(0,r.ends-GetTime())) end
     end)
     f.testControls=CreateFrame('Frame',nil,f);f.testControls:SetSize(328,58);f.testControls:SetPoint('TOPLEFT',f.bar,'BOTTOMLEFT',0,-5)
-    f.testMode=button(f.testControls,0,-29,112,'DKP / Roll',function()
+    f.testMode=button(f.testControls,0,-29,112,__m('DKP / Roll'),function()
         if f.preview then f.previewMode=f.previewMode=='ROLL' and 'DKP' or 'ROLL';f.previewRolled=false;f.previewPassed=false;f.previewAuto=false;f.previewEnds=nil;f.previewExpired=nil;A.Refresh() end
     end)
-    f.testCountdown=button(f.testControls,0,0,108,'LM számláló',function() if f.preview then f.previewEnds=GetTime()+25;f.previewExpired=nil;f.previewStatus=nil;A.Refresh() end end)
-    f.testRival=button(f.testControls,112,0,100,'Rivális +STEP',function()
+    f.testCountdown=button(f.testControls,0,0,108,__m('LM számláló'),function() if f.preview then f.previewEnds=GetTime()+25;f.previewExpired=nil;f.previewStatus=nil;A.Refresh() end end)
+    f.testRival=button(f.testControls,112,0,100,__m('Rivális +STEP'),function()
         if not f.preview then return end
         if f.previewEnds and GetTime()>=f.previewEnds then return end
         f.previewLeader=(f.previewLeader or 0)+f.previewRule.step
@@ -867,8 +868,8 @@ local function playerWindow()
         if f.previewAuto then previewRaise(f) end
         A.Refresh()
     end)
-    f.testReset=button(f.testControls,220,0,108,'Új teszt',function() if f.preview then A.ShowBidBarTest() end end)
-    f.testHide=button(f.testControls,116,-29,104,'Bezárás',function() A.HideBidBarTest() end)
+    f.testReset=button(f.testControls,220,0,108,__m('Új teszt'),function() if f.preview then A.ShowBidBarTest() end end)
+    f.testHide=button(f.testControls,116,-29,104,__m('Bezárás'),function() A.HideBidBarTest() end)
     f.testControls:Hide()
     if UISpecialFrames then UISpecialFrames[#UISpecialFrames+1]=f:GetName() end
     if A.LayoutBidBar then A.LayoutBidBar(f)end
@@ -982,7 +983,7 @@ local function refreshRL(f,s)
     local prefs=A.Prefs()
     local reserve=drop and draftReserve(raidContext(),drop)
     if drop and f.selectedItem~=drop.item then setPrice(f,drop) end
-    f.dropZone.caption:SetText(drop and dropName(drop) or "Húzd ide a lootot")
+    f.dropZone.caption:SetText(drop and dropName(drop) or __m("Húzd ide a lootot"))
     local award,cost
     if drop and not drop.draft and s then award,cost=A.AwardTarget(s,drop) end
     if not award and reserve then award,cost=reserve.character,reserve.cost end
@@ -992,13 +993,13 @@ local function refreshRL(f,s)
     f.rule:SetText(award and (reserve and "FOGLALT · " or "Nyertes · ")..award.." · "..cost.." DKP"
         or r and (r.spec.." · "..r.mode.." · "..(r.ends and math.max(0,math.ceil(r.ends-GetTime())).." mp" or "LM számlálóra vár"))
         or price and ((prefs.defaultSpec or "MS").." · "..(prefs.defaultMode or "DKP").." · +"..price.step.." lépcső")
-        or "A beállítások az /ec alatt érhetők el.")
+        or __m("A beállítások az /ec alatt érhetők el."))
     local dkp=not (r and r.mode=='ROLL') and (A.sim or A.LMPolicy().mode=='DKP')
     setShown(f.minimum,editable and dkp);setShown(f.minLabel,editable and dkp)
     for _,widget in ipairs({f.maxLabel,f.maximum,f.stepLabel,f.increment}) do setShown(widget,editable and dkp) end
     enabled(f.clear,drop and not r and not drop.pending)
     f.action.caption:SetText(drop and drop.custodyPending and "Begyűjtés ellenőrzése" or drop and drop.pending and (drop.pending.received and "Elszámolás ellenőrzése" or "Átadásra vár")
-        or award and "Kiosztás "..award.."nak" or phase and "Lezárás" or "Indítás")
+        or award and "Kiosztás "..award.."nak" or phase and "Lezárás" or __m("Indítás"))
     enabled(f.action,drop and (A.sim or not s or A.IsHost() or not s.active) and
         (not drop.pending or drop.pending.received))
     local lines={}
@@ -1045,20 +1046,20 @@ local function refreshPlayer(f,s)
     if f.preview and s and s.round then f.preview=nil;f:SetFrameStrata('DIALOG');if A.UpdateMoverLayer then A.UpdateMoverLayer(f)end end
     if f.preview then
         local rule=f.previewRule
-        f.item:SetText('TESZT · GuildDKP raidloot')
-        f.info:SetText('MS · licit '..f.previewLeader..' · saját '..f.previewBid..' · MAX '..rule.max)
+        f.item:SetText(__m('TESZT · GuildDKP raidloot'))
+        f.info:SetText(__m('MS · licit ')..f.previewLeader..__m(' · saját ')..f.previewBid..__m(' · MAX ')..rule.max)
         f.icon:SetTexture('Interface\\Icons\\INV_Misc_QuestionMark')
         f.status:ClearAllPoints();f.status:SetPoint('TOPLEFT',f,34,-95)
-        f.status:SetText(f.previewStatus or (A.Prefs().bidBarLocked and 'TESZT · zárolva' or 'TESZT · húzható · csak helyi gombműveletek'));f.status:Show()
+        f.status:SetText(f.previewStatus or (A.Prefs().bidBarLocked and __m('TESZT · zárolva') or __m('TESZT · húzható · csak helyi gombműveletek')));f.status:Show()
         local previewHeight=math.max(18,math.min(120,tonumber(f.status.GetStringHeight and f.status:GetStringHeight())or 44));f.status:SetHeight(previewHeight)
         if f.previewEnds then
             local remaining=math.max(0,f.previewEnds-GetTime());f.time:SetText(math.ceil(remaining)..A.Text(' mp',' s'))
             f.timer:SetMinMaxValues(0,25);f.timer:SetValue(remaining);f.timer:Show()
-        else f.time:SetText('LM-re vár');f.timer:SetMinMaxValues(0,25);f.timer:SetValue(25);f.timer:Show() end
-        f.auto.caption:SetText(f.previewAuto and 'Auto BE' or 'Auto KI');setShown(f.auto.on,f.previewAuto);f.quick.caption:SetText('+'..rule.step)
+        else f.time:SetText(__m('LM-re vár'));f.timer:SetMinMaxValues(0,25);f.timer:SetValue(25);f.timer:Show() end
+        f.auto.caption:SetText(f.previewAuto and __m('Auto BE') or __m('Auto KI'));setShown(f.auto.on,f.previewAuto);f.quick.caption:SetText('+'..rule.step)
         local rolling=f.previewMode=='ROLL'
         f.auto:Show();setShown(f.quick,not rolling);setShown(f.more,not rolling);setShown(f.bid,rolling);f.pass:Show();f.testControls:Show()
-        if rolling then f.details:Hide();f.info:SetText('MS · /roll 1–100 · '..(f.previewRolled and 'már dobtál' or 'egyszeri dobás')) end
+        if rolling then f.details:Hide();f.info:SetText(__m('MS · /roll 1–100 · ')..(f.previewRolled and __m('már dobtál') or __m('egyszeri dobás'))) end
         enabled(f.bid,rolling and not f.previewRolled and not f.previewPassed and not f.previewExpired)
         enabled(f.testRival,not rolling)
         local can=not f.previewPassed and not f.previewExpired
@@ -1090,7 +1091,7 @@ local function refreshPlayer(f,s)
     end
     local leader=visible and (not s.legacy and A.IsHost() and A.BidRows(r)[1] or r.leader)
     f.leader=leader
-    f.item:SetText(visible and dropName(drop) or "Nincs megjeleníthető licit")
+    f.item:SetText(visible and dropName(drop) or __m("Nincs megjeleníthető licit"))
     f.icon:SetTexture(visible and (select(10,GetItemInfo(r.item)) or "Interface\\Icons\\INV_Misc_QuestionMark") or nil)
     local nextBid=active and r.mode=="DKP" and A.NextBid(r,leader)
     local info=visible and (r.spec.." · "..(r.mode=="ROLL" and "roll" or (leader and leader.amount or 0).." DKP · következő "..(nextBid or r.opening or 0))..
@@ -1134,19 +1135,19 @@ local function refreshPlayer(f,s)
         f.timer:SetMinMaxValues(0,r.timerDuration or (r.phase=='TIE'and 20 or r.seconds or 25));f.timer:SetValue(r.paused and r.remaining or math.max(0,r.ends-GetTime()));f.timer:Show()
     else f.timer:Hide() end
     local live=A.roundAuto
-    f.auto.caption:SetText(live and visible and live.id==r.id and live.auto and "Auto BE" or "Auto KI")
+    f.auto.caption:SetText(live and visible and live.id==r.id and live.auto and __m("Auto BE") or __m("Auto KI"))
     setShown(f.minLabel,auto);setShown(f.min,auto);setShown(f.maxLabel,auto);setShown(f.max,auto);setShown(f.stepLabel,auto);setShown(f.step,auto);setShown(f.auto,auto or rollMode)
     local online=not A.sim or not A.sim.offline
     local tie=visible and r.phase=="TIE" and (
         r.finalists and r.finalists[A.Name(A.Viewer())]==true or A.IsHost() and r.tie[A.RoundParticipantKey(r,A.Viewer(),A.Bank(A.Viewer()))] and not r.tie[A.RoundParticipantKey(r,A.Viewer(),A.Bank(A.Viewer()))].roll)
-    f.bid.caption:SetText(visible and (r.mode=="ROLL" or tie) and "Dobás" or "Licit")
+    f.bid.caption:SetText(visible and (r.mode=="ROLL" or tie) and __m("Dobás") or __m("Licit"))
     setShown(f.auto.on,(auto or rollMode) and live and live.id==r.id and live.auto)
     f.auto.iconTip=live and visible and live.id==r.id and live.auto and 'Automatikus DKP licit · BE · kattintás: kikapcsolás' or 'Automatikus DKP licit · KI · kattintás: bekapcsolás'
     if rollMode then f.auto.iconTip='Automatikus egyszeri dobás · '..(live and live.id==r.id and live.auto and 'BE' or 'KI') end
     f.quick.iconTip='Kézi licit +'..(tonumber(f.step:GetText()) or 10)..' · MAX / nettó korláttal'
     f.bid.iconTip=r and A.PlayerRolled(r) and 'Már dobtál · új dobás csak új LM-döntőben' or 'Egyszeri /roll 1–100'
     if visible and (r.mode=='ROLL' or r.phase=='TIE') then
-        f.info:SetText(r.spec..' · /roll 1–100 · '..(A.PlayerRolled(r) and 'már dobtál' or passed and 'passzoltál' or 'egyszeri dobás'))
+        f.info:SetText(r.spec..__m(' · /roll 1–100 · ')..(A.PlayerRolled(r) and 'már dobtál' or passed and 'passzoltál' or __m('egyszeri dobás')))
     end
     enabled(f.bid,visible and A.CanPlayerRoll())
     enabled(f.pass,online and active and not passed and not (r and r.mode=="ROLL" and A.PlayerRolled(r)))
@@ -1175,7 +1176,7 @@ end
 
 
 local function refreshCatalog(f)
-    f.source.caption:SetText(f.provider=="Merfin" and "MerfinAtlasLoot" or "AtlasLoot")
+    f.source.caption:SetText(f.provider=="Merfin" and __m("MerfinAtlasLoot") or __m("AtlasLoot"))
     f.raidButton.caption:SetText(f.raid);f.diffButton.caption:SetText(f.difficulty)
     local entries,filter={},A.Trim(f.search:GetText()):lower()
     for _, entry in ipairs(f.data or {}) do
@@ -1188,12 +1189,12 @@ local function refreshCatalog(f)
     display(f.list,entries)
     local selected=f.selected
     if not selected then
-        f.selection:SetText(#entries==0 and "Nincs igazolt upgrade / adatfeldolgozás folyamatban. OS-hez válassz GLS-profilt." or "Válassz itemet a wishlisthez, foglaláshoz vagy árszabályhoz.")
+        f.selection:SetText(#entries==0 and __m("Nincs igazolt upgrade / adatfeldolgozás folyamatban. OS-hez válassz GLS-profilt.") or __m("Válassz itemet a wishlisthez, foglaláshoz vagy árszabályhoz."))
     else
         local session={name=f.raid,difficulty=f.difficulty}
         selected.category=selected.category or A.Category(selected.item)
         local price=A.Price(A.Prefs(),session,selected)
-        f.selection:SetText(A.Label(selected.item).." · "..(selected.boss or "").." · "..price.opening.." DKP · +"..price.step)
+        f.selection:SetText(A.Label(selected.item).." · "..(selected.boss or "").." · "..price.opening..__m(" DKP · +")..price.step)
     end
 end
 
@@ -1202,7 +1203,7 @@ local function renderFrames()
     local session=A.Active()
     for key,f in pairs(frames) do
         if f:IsShown() then
-            f.title:SetText(f.heading..(A.sim and " · "..gold.."SZIMULÁCIÓ|r" or ""))
+            f.title:SetText(f.heading..(A.sim and " · "..gold..__m("SZIMULÁCIÓ|r") or ""))
             if key=="rl" then refreshRL(f,session)
             elseif key=="player" then refreshPlayer(f,A.PlayerSession())
             elseif key=="history" then
@@ -1216,7 +1217,7 @@ local function renderFrames()
                 enabled(f.quality,f.tab=='LOOT');enabled(f.method,f.tab=='LOOT'or f.tab=='BOSSES')
                 f.historyHeading:SetText(f.tab=='BOSSES'and A.Text('Bosspróbálkozások · kattints a névsorért','Boss attempts · click for participants')or f.tab=='CHARACTERS'and A.Text('Karakterenkénti részvétel és loot','Character attendance and loot')or f.tab=='ATTENDANCE'and(f.attendanceRaid and A.Text('A raid résztvevői','Raid members')or A.Text('Rögzített raidek','Recorded raids'))or A.Text('Lootelőzmények','Loot history'))
                 if history then f.historyHeading:Show()else f.historyHeading:Hide()end
-                f.summary:SetText(f.tab=='BOSSES'and A.Text('Raid / boss / karakter','Raid / boss / character')or f.tab=='CHARACTERS'and A.Text('Rögzített raidnévsorok','Recorded raid rosters')or f.tab=='ATTENDANCE'and A.Text('Helyben rögzített raidek','Locally recorded raids')or f.tab=='LOOT'and A.Text('Karakter / boss / item','Character / boss / item')or 'Officer note · N / B')
+                f.summary:SetText(f.tab=='BOSSES'and A.Text('Raid / boss / karakter','Raid / boss / character')or f.tab=='CHARACTERS'and A.Text('Rögzített raidnévsorok','Recorded raid rosters')or f.tab=='ATTENDANCE'and A.Text('Helyben rögzített raidek','Locally recorded raids')or f.tab=='LOOT'and A.Text('Karakter / boss / item','Character / boss / item')or __m('Officer note · N / B'))
                 for _,h in ipairs(f.headers) do if history then h:Hide() else h:Show() end end
                 local entries
                 local stamp=history and A.HistoryViewStamp and A.HistoryViewStamp()
@@ -1237,7 +1238,7 @@ local function renderFrames()
                 else f.empty:Hide()end
             elseif key=="catalog" then refreshCatalog(f)
             elseif key=="lists" then
-                f.source.caption:SetText(f.provider=="Merfin" and "MerfinAtlasLoot" or "AtlasLoot")
+                f.source.caption:SetText(f.provider=="Merfin" and __m("MerfinAtlasLoot") or __m("AtlasLoot"))
                 local entries={}
                 for id,name in pairs(A.Lists(f.provider)) do entries[#entries+1]={id=id,text=name} end
                 table.sort(entries,function(l,r) return l.text<r.text end)
@@ -1283,16 +1284,16 @@ function A.InitializeUI(addon)
             sharing=A.ConfigSharingOptions and A.ConfigSharingOptions() or nil,
             bidder=A.BidderConfiguration(),
             help=A.BidderHelpOptions(),
-            tools={type="group",name="Napló és próba",order=4,args={
-                loot=execute("Lootnapló",1,function() A.OpenHistory("LOOT") end),
-                dkp=execute("Saját DKP",2,function() A.OpenHistory("DKP") end),
-                guild=execute("Guild DKP",2.5,function() A.OpenHistory("GUILD") end),
-                positions=execute("Ablakhelyzetek visszaállítása",3,A.ResetWindows),
-                simulation=execute("Szimuláció indítása",4,function() A.StartSimulation() end),
-                stop=execute("Szimuláció leállítása",5,function() A.StopSimulation() end),
-                roll=execute("Próba · döntő roll",6,function() if A.sim then A.SimRound("ROLL") end end),
-                reserved=execute("Próba · foglalt loot",7,function() if A.sim then A.SimReserved() end end),
-                reconnect=execute("Próba · olvasó ki / vissza",8,function() if A.sim then A.SimToggleReader() end end),
+            tools={type="group",name=function() return __m("Napló és próba") end,order=4,args={
+                loot=execute(__m("Lootnapló"),1,function() A.OpenHistory("LOOT") end),
+                dkp=execute(__m("Saját DKP"),2,function() A.OpenHistory("DKP") end),
+                guild=execute(__m("Guild DKP"),2.5,function() A.OpenHistory("GUILD") end),
+                positions=execute(__m("Ablakhelyzetek visszaállítása"),3,A.ResetWindows),
+                simulation=execute(__m("Szimuláció indítása"),4,function() A.StartSimulation() end),
+                stop=execute(__m("Szimuláció leállítása"),5,function() A.StopSimulation() end),
+                roll=execute(__m("Próba · döntő roll"),6,function() if A.sim then A.SimRound("ROLL") end end),
+                reserved=execute(__m("Próba · foglalt loot"),7,function() if A.sim then A.SimReserved() end end),
+                reconnect=execute(__m("Próba · olvasó ki / vissza"),8,function() if A.sim then A.SimToggleReader() end end),
             }},
         }}
         A.FrameConfiguration(E.Options.args.mortoizeGuildDKP)

@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local E=ElvUI[1];local T=A.Text;local W=A.ManagementWidgets
 local panel
@@ -151,7 +152,7 @@ end
 function A.RefreshCommandCenter()
  local f=panel;if not f or not f:IsShown()then return end
  local s=session();local d=drop();local r=s and s.round
- f.status:SetText(s and (s.name..' '..s.difficulty..' · '..(s.phase or '')..' · RL: '..(s.roles and s.roles.rl or s.host)..' / LM: '..(s.roles and s.roles.lm or s.host))or T('Nincs futó addon-raid. Raid indítása / sablon: válassz mentett sablont. Automatikus DKP-hoz indíts addon-raidet.','No addon raid running. Start raid / profile: choose a saved profile. Automatic DKP requires a running addon raid.'))
+ f.status:SetText(s and (s.name..' '..s.difficulty..' · '..(s.phase or '')..__m(' · RL: ')..(s.roles and s.roles.rl or s.host)..__m(' / LM: ')..(s.roles and s.roles.lm or s.host))or T('Nincs futó addon-raid. Raid indítása / sablon: válassz mentett sablont. Automatikus DKP-hoz indíts addon-raidet.','No addon raid running. Start raid / profile: choose a saved profile. Automatic DKP requires a running addon raid.'))
  if s and s.recoveryRequired then f.status:SetText(T('Az LM helyi licitadata hiányzik. Az RL ellenőrzött helyreállítása szükséges az RL beállításokban.','LM local auction data is missing. RL must review recovery in RL settings.'))end
  local rows,details={},{};f.bidTargets={}
  f.listHeading:SetText(T('Epic loot · példány / átvevő / állapot / ár','Epic loot · copy / recipient / status / price'))
@@ -223,10 +224,10 @@ function A.RefreshCommandCenter()
   local loot=entry and entry.loot
   if loot then
    row.caption:Hide();row.item:Show();row.status:Show();row.recipient:Show();row.price:Show()
-   row.item:SetText((loot.label or 'item:'..loot.item)..((loot.quantity or 1)>1 and ' x'..loot.quantity or ''))
+   row.item:SetText((loot.label or __m('item:')..loot.item)..((loot.quantity or 1)>1 and __m(' x')..loot.quantity or ''))
    row.status:SetText(({WAIT=T('Vár','Waiting'),OPEN=T('Licit','Bidding'),WON=T('Nyertes','Winner'),AWARDED=T('Átadva','Delivered'),RESERVED=T('Foglalt','Reserved')})[loot.status]or loot.status)
    row.recipient:SetText(loot.winner or loot.custodian or '-')
-   row.price:SetText((loot.heldCost>0 and '~'..loot.heldCost or tostring(loot.chargedCost))..' DKP')
+   row.price:SetText((loot.heldCost>0 and '~'..loot.heldCost or tostring(loot.chargedCost))..__m(' DKP'))
   else row.caption:Show();row.item:Hide();row.status:Hide();row.recipient:Hide();row.price:Hide()end
   local surface=row.backdrop or row;local selected=entry and (entry.id==f.selected or entry.name and f.participants[A.Name(entry.name)])
   if surface.SetBackdropColor then if selected then surface:SetBackdropColor(.08,.18,.26,.98)else local shade=i%2==0 and .075 or .055;surface:SetBackdropColor(shade,shade,shade+.008,.98)end end

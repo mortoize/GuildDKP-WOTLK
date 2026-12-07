@@ -1,0 +1,65 @@
+{
+  "addon": "ElvUI_GuildDKP",
+  "locales": [
+    "enUS",
+    "huHU",
+    "deDE",
+    "frFR",
+    "esES",
+    "esMX",
+    "ruRU",
+    "koKR",
+    "zhCN",
+    "zhTW"
+  ],
+  "chapters": [
+    {
+      "id": "installation"
+    },
+    {
+      "id": "management-roles"
+    },
+    {
+      "id": "management-rewards"
+    },
+    {
+      "id": "management-consumables"
+    },
+    {
+      "id": "management-auction"
+    },
+    {
+      "id": "management-ledger"
+    },
+    {
+      "id": "management-queries"
+    },
+    {
+      "id": "management-finance"
+    },
+    {
+      "id": "management-test"
+    },
+    {
+      "id": "management-profiles"
+    },
+    {
+      "id": "management-sharing"
+    },
+    {
+      "id": "management-lootvariants"
+    },
+    {
+      "id": "management-navigation"
+    },
+    {
+      "id": "bidder"
+    },
+    {
+      "id": "loot-master"
+    },
+    {
+      "id": "localization"
+    }
+  ]
+}

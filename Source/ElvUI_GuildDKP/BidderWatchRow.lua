@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 function A.RegisterWatchRowWidget()
  local gui=LibStub and LibStub('AceGUI-3.0',true)
@@ -7,7 +8,7 @@ function A.RegisterWatchRowWidget()
    local root=CreateFrame('Frame',nil,UIParent);local w={type='MortoizeGuildDKPWatchHeader',frame=root,texts={}}
    for i=1,3 do local text=root:CreateFontString(nil,'OVERLAY','GameFontNormalSmall');A.StyleFont(text,'gold');text:SetJustifyH('LEFT');w.texts[i]=text end
    local function layout(self,width)width=math.max(300,width or root:GetWidth()or 600);local item=(width-28)*.36;local col=(width-28-item)/2;self.texts[1]:SetPoint('TOPLEFT',root,'TOPLEFT',4,-4);self.texts[1]:SetWidth(item-8);for i=2,3 do self.texts[i]:SetPoint('TOPLEFT',root,'TOPLEFT',item+(i-2)*col+4,-4);self.texts[i]:SetWidth(col-8)end;for _,text in ipairs(self.texts)do text:SetHeight(34)end;self:SetHeight(40)end
-   w.OnAcquire=function(self)self.texts[1]:SetText('Item');self.texts[2]:SetText(A.Text('MS automata\nMIN/MAX/STEP','MS auto\nMIN/MAX/STEP'));self.texts[3]:SetText(A.Text('OS automata\nMIN/MAX/STEP','OS auto\nMIN/MAX/STEP'));layout(self)end
+   w.OnAcquire=function(self)self.texts[1]:SetText(__m('Item'));self.texts[2]:SetText(A.Text('MS automata\nMIN/MAX/STEP','MS auto\nMIN/MAX/STEP'));self.texts[3]:SetText(A.Text('OS automata\nMIN/MAX/STEP','OS auto\nMIN/MAX/STEP'));layout(self)end
    w.SetText=function()end;w.OnWidthSet=layout;w.OnRelease=function()end;w.SetFont=function()end;w.SetFontObject=function()end
    return gui:RegisterAsWidget(w)
   end,1)
@@ -110,7 +111,7 @@ function A.RegisterWatchRowWidget()
    end
    local state=A.watchInlineEditor
    if state and state.id==self.bidItem then
-    A.watchEditorWidget=self;self.filling=true;self.editor.title:SetText('Figyelés · '..state.spec..' · Enter: mentés · Esc: mégse')
+    A.watchEditorWidget=self;self.filling=true;self.editor.title:SetText(__m('Figyelés · ')..state.spec..__m(' · Enter: mentés · Esc: mégse'))
     for key,field in pairs(self.editor.fields) do local value=tostring(state.rule[key] or '');if field:GetText()~=value then field:SetText(value) end end
     self.filling=nil
    end

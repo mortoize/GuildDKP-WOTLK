@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 function A.BidWinPending(id)
  for _,pending in pairs(A.provisionalBidWins or {})do if pending.item==id then return true end end
@@ -86,20 +87,20 @@ function A.BidBarOptions()
  local function position() return A.BidBarPosition() end
  local function live() local s=A.PlayerSession();return s and s.round~=nil end
  local points={TOPLEFT='Bal felső',TOP='Fent',TOPRIGHT='Jobb felső',LEFT='Bal',CENTER='Közép',RIGHT='Jobb',BOTTOMLEFT='Bal alsó',BOTTOM='Lent',BOTTOMRIGHT='Jobb alsó'}
- return {type='group',name='Licitcsík · teszt és pozíció',order=4,args={
-  help={type='description',order=1,width='full',name='Az ElvUI lootcsík méretű licitcsík tesztje különálló megjelenítés: nem indít licitet, rollt vagy chatüzenetet. A tesztgombok csak helyi állapotot módosítanak. Számlálás kizárólag az LM számláló gombbal indul. A csík húzható, helyzete karakterenként mentődik.'},
-  show={type='execute',name='Tesztcsík megjelenítése',order=2,disabled=live,func=function() A.ShowBidBarTest() end},
-  hide={type='execute',name='Teszt elrejtése',order=3,func=function() A.HideBidBarTest() end},
-  move={type='execute',name='Pozíció állítása · húzás',order=4,disabled=live,func=function() A.Prefs().bidBarLocked=false;A.ShowBidBarTest() end},
-  lock={type='toggle',name='Pozíció zárolása',order=5,width='full',get=function() return A.Prefs().bidBarLocked==true end,set=function(_,v) A.Prefs().bidBarLocked=v end},
-  anchor={type='select',name='Képernyőhorgony',order=6,values=points,
+ return {type='group',name=function() return __m('Licitcsík · teszt és pozíció') end,order=4,args={
+  help={type='description',order=1,width='full',name=function() return __m('Az ElvUI lootcsík méretű licitcsík tesztje különálló megjelenítés: nem indít licitet, rollt vagy chatüzenetet. A tesztgombok csak helyi állapotot módosítanak. Számlálás kizárólag az LM számláló gombbal indul. A csík húzható, helyzete karakterenként mentődik.') end},
+  show={type='execute',name=function() return __m('Tesztcsík megjelenítése') end,order=2,disabled=live,func=function() A.ShowBidBarTest() end},
+  hide={type='execute',name=function() return __m('Teszt elrejtése') end,order=3,func=function() A.HideBidBarTest() end},
+  move={type='execute',name=function() return __m('Pozíció állítása · húzás') end,order=4,disabled=live,func=function() A.Prefs().bidBarLocked=false;A.ShowBidBarTest() end},
+  lock={type='toggle',name=function() return __m('Pozíció zárolása') end,order=5,width='full',get=function() return A.Prefs().bidBarLocked==true end,set=function(_,v) A.Prefs().bidBarLocked=v end},
+  anchor={type='select',name=function() return __m('Képernyőhorgony') end,order=6,values=points,
    get=function() return position().point end,
    set=function(_,v) local p=position();A.SetBidBarPosition(v,p.x,p.y,v) end},
-  reset={type='execute',name='Csak a licitcsík helyzetének visszaállítása',order=9,width='full',func=function() A.ResetBidBarPosition() end},
-  x={type='input',name='Vízszintes eltolás (X)',order=7,
+  reset={type='execute',name=function() return __m('Csak a licitcsík helyzetének visszaállítása') end,order=9,width='full',func=function() A.ResetBidBarPosition() end},
+  x={type='input',name=function() return __m('Vízszintes eltolás (X)') end,order=7,
    get=function() return tostring(position().x) end,
    set=function(_,v) local p=position();A.SetBidBarPosition(p.point,v,p.y,p.relative) end},
-  y={type='input',name='Függőleges eltolás (Y)',order=8,
+  y={type='input',name=function() return __m('Függőleges eltolás (Y)') end,order=8,
    get=function() return tostring(position().y) end,
    set=function(_,v) local p=position();A.SetBidBarPosition(p.point,p.x,v,p.relative) end},
  }}

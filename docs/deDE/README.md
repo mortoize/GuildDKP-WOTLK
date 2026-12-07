@@ -1,6 +1,6 @@
 # ElvUI_GuildDKP — Deutsch
 
-> Dokumentation des lokalen Entwicklungskandidaten `0.16.0-RC3`. Das veröffentlichte Installationspaket bleibt `0.15.2-RC2`; die hier beschriebenen neuen Sprach- und Hilfefunktionen sind darin noch nicht enthalten.
+> Dokumentation für Version `0.16.0-RC4` (RC-Vorabversion).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Rollen und Start](management-roles.md)

@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local T=A.Text
 local labels={raid={'Raid','Raid'},loot={'Loot','Loot'},consumables={'Consumable','Consumable'},roles={'Szerepbónusz','Role bonus'},dkp={'DKP','DKP'}}
@@ -142,5 +143,5 @@ function A.ConfigSharingOptions()
  return {type='group',name=title('Sablonok megosztása','Share profiles'),order=3.5,childGroups='tree',args={
   overview=description(1,function()return T('Közös megosztás mind az öt sablontípushoz. Az Export faágon másolható kód készül. A Guild faágon közvetlenül választhatsz mentett sablont megosztáshoz. Az Import faágon előnézet és kézi jóváhagyás után alkalmazható; a fogadás önmagában nem változtat beállítást.','Shared tools for all five profile types. Export produces a copyable code. Guild lets you select a saved profile directly for sharing. Import requires a preview and explicit approval; receiving alone never changes settings.')end),
   status=status,
-  export={type='group',name='Export',order=1,args=export},import={type='group',name='Import',order=2,args=import},guild={type='group',name='Guild',order=3,args=guild}}}
+  export={type='group',name=function() return __m('Export') end,order=1,args=export},import={type='group',name=function() return __m('Import') end,order=2,args=import},guild={type='group',name=function() return __m('Guild') end,order=3,args=guild}}}
 end

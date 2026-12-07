@@ -19,4 +19,4 @@ Original 3.3.5 FrameXML [TradeFrame.lua](https://github.com/tekkub/wow-ui-source
 The root MIT grant covers original Mortoize work only. Existing component headers, author credits and supplied license texts remain authoritative for their files. Separate runtime dependencies are not claimed as Mortoize code.
 
 Component notice files:
-- [Source/ElvUI_GuildDKP/Libs/LibMortoizeWhisper-1.0/LICENSE.txt](Source/ElvUI_GuildDKP/Libs/LibMortoizeWhisper-1.0/LICENSE.txt)
+- [Source/ElvUI_GuildDKP/Libs/LibMortoizeWhisper-1.0/LICENSE.txt](https://github.com/mortoize/GuildDKP-WOTLK/blob/main/Source/ElvUI_GuildDKP/Libs/LibMortoizeWhisper-1.0/LICENSE.txt)

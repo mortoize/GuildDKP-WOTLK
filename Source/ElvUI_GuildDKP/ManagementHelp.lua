@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local T=A.Text
 local oldHelp=A.BidderHelpOptions
@@ -62,7 +63,7 @@ local function current()
 end
 function A.BidderHelpOptions()
  local controls={
-  language={type='select',order=1,name='Nyelv / Language',values={HU='Magyar',EN='English'},get=language,set=function(_,v)A.Prefs().helpLanguage=v end},
+  language={type='select',order=1,name=function() return __m('Nyelv / Language') end,values={HU='Magyar',EN='English'},get=language,set=function(_,v)A.Prefs().helpLanguage=v end},
   search={type='input',order=2,width='full',name=function()return T('Keresés a súgóban','Search help')end,get=function()return search end,set=function(_,v)search=A.Trim(v);current()end},
   chapter={type='select',order=3,width='full',name=function()return T('Fejezet','Chapter')end,values=function()local out={};for i,row in ipairs(topics)do if matches(row)then out[i]=language()=='EN'and row.en or row.hu end end;return out end,
    get=function()current();return selectedTopic end,set=function(_,v)selectedTopic=v end},
@@ -82,8 +83,8 @@ function A.BidderHelpOptions()
   reader={type='group',order=1,name=function()return T('Raid / LM / DKP súgó','Raid / LM / DKP help')end,args=controls},
   bidder=detailed,
   display={type='group',order=3,name=function()return T('Nyelvek és minimap','Languages and minimap')end,args={
-   language={type='select',order=1,name='UI language / Felület nyelve',values={HU='Magyar',EN='English'},get=function()return A.Language()end,set=function(_,v)A.Prefs().uiLanguage=v;A.RefreshLocaleFonts();if A.RebuildOptions then A.RebuildOptions()end;if A.NotifyBidderConfiguration then A.NotifyBidderConfiguration(true)end end},
-   announcements={type='select',order=2,name='Announcements / Üzenetek nyelve',values={HU='Magyar',EN='English'},get=function()return A.Prefs().announcementLanguage or A.Language()end,set=function(_,v)A.Prefs().announcementLanguage=v end},
+   language={type='select',order=1,name=function() return __m('UI language / Felület nyelve') end,values={HU='Magyar',EN='English'},get=function()return A.Language()end,set=function(_,v)A.Prefs().uiLanguage=v;A.RefreshLocaleFonts();if A.RebuildOptions then A.RebuildOptions()end;if A.NotifyBidderConfiguration then A.NotifyBidderConfiguration(true)end end},
+   announcements={type='select',order=2,name=function() return __m('Announcements / Üzenetek nyelve') end,values={HU='Magyar',EN='English'},get=function()return A.Prefs().announcementLanguage or A.Language()end,set=function(_,v)A.Prefs().announcementLanguage=v end},
    move={type='execute',order=4,name=function()return T('GuildDKP ablakok mozgatása ElvUI-val','Move GuildDKP windows with ElvUI')end,func=function()A.MoveGuildDKPWindows()end},
    reset={type='execute',order=5,name=function()return T('GuildDKP ablakok alaphelyzete','Reset GuildDKP window positions')end,func=function()A.ResetWindows()end},
    minimap={type='toggle',order=3,name=function()return T('Minimap gomb','Minimap button')end,get=function()return A.Prefs().minimapEnabled~=false end,set=function(_,v)A.Prefs().minimapEnabled=v end},
@@ -91,8 +92,8 @@ function A.BidderHelpOptions()
   tests={type='group',order=4,name=function()return T('Virtuális raid','Virtual raid')end,args={
    preset={type='select',order=.5,width='full',name=function()return T('Scenario','Scenario')end,values=function()return {SEPARATE='RL + LM',SAME='RL = LM',EXTERNAL=T('Külsős -> bank','External -> bank'),DEBT=T('Tartozás','Debt'),DELAY=T('Késleltetett olvasó (5 mp)','Delayed reader (5 s)')}end,get=function()return simulationPreset end,set=function(_,v)simulationPreset=v end},
    deliver={type='execute',order=2.5,name=function()return T('Függő virtuális frissítések kézbesítése','Deliver queued virtual updates')end,func=function()A.SimMirror(true)end},
-   simulator10={type='execute',order=1,name='Simulation 10',func=function()A.StartModernSimulation(10,simulationPreset)end},
-   simulator25={type='execute',order=2,name='Simulation 25',func=function()A.StartModernSimulation(25,simulationPreset)end},
+   simulator10={type='execute',order=1,name=function() return __m('Simulation 10') end,func=function()A.StartModernSimulation(10,simulationPreset)end},
+   simulator25={type='execute',order=2,name=function() return __m('Simulation 25') end,func=function()A.StartModernSimulation(25,simulationPreset)end},
    stop={type='execute',order=3,name=function()return T('Szimuláció leállítása','Stop simulation')end,func=A.StopSimulation},
   }},
  }}

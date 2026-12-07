@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local E=ElvUI[1]
 local draft,selection
@@ -144,7 +145,7 @@ local function ensureScan()
  if scan and scan.key==scanKey() then return end
  if A.CancelCatalogBidJobs then A.CancelCatalogBidJobs() end
  local f=progressBar();f:SetMinMaxValues(0,1);f:SetValue(0)
- f.text:SetText('Lootlista betöltése…');f:Show();f:Raise()
+ f.text:SetText(__m('Lootlista betöltése…'));f:Show();f:Raise()
  local ok,rows=pcall(catalogRows)
  A.catalogSourceError=not ok and tostring(rows) or nil
  scan={key=scanKey(),spec=scope(),rows=ok and type(rows)=='table' and rows or {},pending={},next=1,done=0,ready=0,values={},otherValues={},otherCount=0,upgrades={},reasons={},started=GetTime()}
@@ -204,7 +205,7 @@ function A.StepCatalogScan()
   end
   if #state.rows==0 then
    local f=progressBar();f:SetMinMaxValues(0,1);f:SetValue(0)
-   f.text:SetText(A.catalogSourceError and 'Lootforrás-hiba · részletek a panelen' or 'Lootforrás betöltése · '..(prefs().catalog or 'Merfin'));f:Show();return
+   f.text:SetText(A.catalogSourceError and __m('Lootforrás-hiba · részletek a panelen') or __m('Lootforrás betöltése · ')..(prefs().catalog or __m('Merfin')));f:Show();return
   end
  end
  if state.done==#state.rows and #state.rows>0 and not state.finished then state.finished=now end
@@ -212,7 +213,7 @@ function A.StepCatalogScan()
   finishSelection(state)
   A.bidderListReady,A.bidderListPending,A.bidderListTotal=state.ready,0,#state.rows
   local f=progressBar();f:SetMinMaxValues(0,math.max(1,#state.rows));f:SetValue(state.done)
-  f.text:SetText('Kész · '..state.done..' / '..#state.rows..' · 100% · '..state.ready..' upgrade · '..state.otherCount..' egyéb');f:Show()
+  f.text:SetText(__m('Kész · ')..state.done..' / '..#state.rows..' · 100% · '..state.ready..__m(' upgrade · ')..state.otherCount..__m(' egyéb'));f:Show()
   return
  end
  local active=0;for _ in pairs(state.pending) do active=active+1 end
@@ -237,8 +238,8 @@ function A.StepCatalogScan()
  A.bidderListReasons=state.reasons
  local f=progressBar();f:SetMinMaxValues(0,math.max(1,#state.rows));f:SetValue(state.done)
  if state.done==#state.rows then state.finished=now;finishSelection(state) end
- f.text:SetText((state.finished and 'Kész · ' or 'Loot / GLS · ')..state.done..' / '..#state.rows..' · '..math.floor(100*state.done/math.max(1,#state.rows))..'% · '..state.ready..' upgrade · '..state.otherCount..' egyéb')
- if #state.rows==0 then f.text:SetText('Nincs lootadat ehhez a raidhez / nehézséghez.') end
+ f.text:SetText((state.finished and __m('Kész · ') or __m('Loot / GLS · '))..state.done..' / '..#state.rows..' · '..math.floor(100*state.done/math.max(1,#state.rows))..'% · '..state.ready..__m(' upgrade · ')..state.otherCount..__m(' egyéb'))
+ if #state.rows==0 then f.text:SetText(__m('Nincs lootadat ehhez a raidhez / nehézséghez.')) end
  f:Show()
 end
 local function upgradeList()
@@ -259,78 +260,78 @@ end
 function A.BidderConfiguration()
  A.RegisterCatalogProgressWidget()
  local defaults=A.BidderSettingsOptions()
- defaults.args.recommendation={type='range',name='A nettó DKP 80%-a ennél az upgrade %-nál',order=20,
+ defaults.args.recommendation={type='range',name=function() return __m('A nettó DKP 80%-a ennél az upgrade %-nál') end,order=20,
   min=1,max=100,step=1,get=function() return prefs().bidRecommendationPct or 20 end,
   set=function(_,v) prefs().bidRecommendationPct=v end,
-  desc='MAX-javaslat alapja a nettó DKP, nem az alap MAX. Nem BiS: arányos upgrade, legfeljebb 80% nettó. Alap: 5% upgrade = 20% nettó, 20% = 80% nettó. GearLens BiS: 100%, ALL-IN. Külön alkalmazandó.'}
+  desc=function() return __m('MAX-javaslat alapja a nettó DKP, nem az alap MAX. Nem BiS: arányos upgrade, legfeljebb 80% nettó. Alap: 5% upgrade = 20% nettó, 20% = 80% nettó. GearLens BiS: 100%, ALL-IN. Külön alkalmazandó.') end}
  defaults.inline=nil;defaults.name='Alapértékek és profil';defaults.order=1
  local args={
   defaults=defaults,
   bar=A.BidBarOptions(),
-  loot={type='group',name='Raid és upgrade-lista',order=2,args={
-   provider={type='select',name='Lootforrás',order=1,values={Merfin='Merfin AtlasLoot',Atlas='AtlasLoot'},
+  loot={type='group',name=function() return __m('Raid és upgrade-lista') end,order=2,args={
+   provider={type='select',name=function() return __m('Lootforrás') end,order=1,values={Merfin='Merfin AtlasLoot',Atlas='AtlasLoot'},
     get=function() return prefs().catalog end,set=function(_,v) prefs().catalog=v;scans={};notify() end},
-   tiers={type='multiselect',name='Engedélyezett raid tierek',order=2,
+   tiers={type='multiselect',name=function() return __m('Engedélyezett raid tierek') end,order=2,
     values={[7]='T7',[8]='T8',[9]='T9',[10]='T10'},
     get=function(_,k) return prefs().tiers[k] end,
     set=function(_,k,v) prefs().tiers[k]=v;A.InvalidateBidder();notify() end},
-   raid={type='select',name='Raid',order=3,values=raidNames,sorting=A.Raids,
+   raid={type='select',name=function() return __m('Raid') end,order=3,values=raidNames,sorting=A.Raids,
     get=function() A.StartCatalogScan();return prefs().bidderRaid or 'ICC' end,
     set=function(_,v) prefs().bidderRaid=v;scans={};notify() end},
-   spec={type='select',name='Értékelt felszerelés',order=5,values={MS='MS – jelenlegi GearLens profil',OS='OS – választott profil és táskás alternatívák'},
+   spec={type='select',name=function() return __m('Értékelt felszerelés') end,order=5,values={MS='MS – jelenlegi GearLens profil',OS='OS – választott profil és táskás alternatívák'},
     get=scope,set=function(_,v) prefs().bidderEditSpec=v;draft=nil;notify() end},
-   progress={type='description',name='Loot / GLS feldolgozás',order=6,width='full',dialogControl='MortoizeGuildDKPProgress'},
-   kind={type='select',name='Loot típusa',order=4.5,width='full',values={GEAR='Felszerelés – csak GLS upgrade',OTHER='Token, alapanyag, vér és egyéb raidloot'},get=function() return prefs().bidderLootKind or 'GEAR' end,set=function(_,v) prefs().bidderLootKind=v;A.bidderSelectedItem=nil;draft=nil;selection=nil;A.bidderWatchEditing=false;notify() end},
+   progress={type='description',name=function() return __m('Loot / GLS feldolgozás') end,order=6,width='full',dialogControl='MortoizeGuildDKPProgress'},
+   kind={type='select',name=function() return __m('Loot típusa') end,order=4.5,width='full',values={GEAR='Felszerelés – csak GLS upgrade',OTHER='Token, alapanyag, vér és egyéb raidloot'},get=function() return prefs().bidderLootKind or 'GEAR' end,set=function(_,v) prefs().bidderLootKind=v;A.bidderSelectedItem=nil;draft=nil;selection=nil;A.bidderWatchEditing=false;notify() end},
    item={type='select',sorting=upgradeOrder,name=function() return prefs().bidderLootKind=='OTHER' and 'Egyéb raidloot – válassz tárgyat' or 'Upgrade-ek – legnagyobb javulás elöl' end,order=7,width='full',values=upgradeList,dialogControl='MortoizeGuildDKPItemSelect',itemControl='MortoizeGuildDKPItem',
     get=function() return item() end,set=function(_,v) selectItem(v) end},
-   refresh={type='execute',name='Lootforrás újraolvasása',order=8,func=function()
+   refresh={type='execute',name=function() return __m('Lootforrás újraolvasása') end,order=8,func=function()
     if A.InvalidateRaidCatalog then A.InvalidateRaidCatalog(prefs().catalog,prefs().bidderRaid or 'ICC') end
     scans={};scan=nil;upgradeList();notify()
    end},
-   hint={type='description',order=9,name='Felszerelésnél csak a még nem birtokolt GLS upgrade-ek. A Loot típusa választóban külön token, vér, alapanyag és más raidloot is beállítható GLS nélkül, ismételt példányokra is. Minden 10/25 NM/HC loot együtt. Válassz tárgyat -> MAX -> Mentés. MIN/STEP alapból 10/10; az ajánlás külön gombbal alkalmazható.'},
+   hint={type='description',order=9,name=function() return __m('Felszerelésnél csak a még nem birtokolt GLS upgrade-ek. A Loot típusa választóban külön token, vér, alapanyag és más raidloot is beállítható GLS nélkül, ismételt példányokra is. Minden 10/25 NM/HC loot együtt. Válassz tárgyat -> MAX -> Mentés. MIN/STEP alapból 10/10; az ajánlás külön gombbal alkalmazható.') end},
    sourceError={type='description',order=9.1,
     hidden=function() return not A.catalogSourceError end,
     name=function() return 'Lootforrás-hiba: '..tostring(A.catalogSourceError or '') end},
   }},
-  rules={type='group',name='Itemszabályok',order=3,args={
-   spec={type='select',name='Szabály típusa',order=1,values={MS='MS',OS='OS'},get=scope,
+  rules={type='group',name=function() return __m('Itemszabályok') end,order=3,args={
+   spec={type='select',name=function() return __m('Szabály típusa') end,order=1,values={MS='MS',OS='OS'},get=scope,
     set=function(_,v) prefs().bidderEditSpec=v;draft=nil;selection=nil;notify() end},
-   saved={type='select',hidden=true,name='Korábban beállított tárgy',order=2,width='full',values=function()
+   saved={type='select',hidden=true,name=function() return __m('Korábban beállított tárgy') end,order=2,width='full',values=function()
     local values={}
     for id,rules in pairs(prefs().wishlist) do if rules[scope()] then values[id]=A.Label(id)..' · '..scope() end end
     return values
    end,get=function() return item() end,set=function(_,v) selectItem(v) end},
-   id={type='input',hidden=true,name='Itemlink vagy item ID',order=3,width='full',
-    desc='A raidlistából is kijelölhető. Ismeretlen ID-re mentett terv nem kerüli meg a raid/GLS/birtoklás ellenőrzését.',
+   id={type='input',hidden=true,name=function() return __m('Itemlink vagy item ID') end,order=3,width='full',
+    desc=function() return __m('A raidlistából is kijelölhető. Ismeretlen ID-re mentett terv nem kerüli meg a raid/GLS/birtoklás ellenőrzését.') end,
     get=function() return item() and tostring(item()) or '' end,
     set=function(_,v) local id=A.ItemID(v);if id then selectItem(id) else A.Message('Érvényes itemlink vagy ID szükséges.') end end},
    title={type='description',dialogControl='MortoizeGuildDKPItemLink',order=4,name=function() return item() and A.Label(item())..' · '..scope() or 'Válassz egy tárgyat a raidlistából vagy adj meg item ID-t.' end},
-   auto={type='toggle',name='Automatikus licit erre a tárgyra',order=8,width='full',
+   auto={type='toggle',name=function() return __m('Automatikus licit erre a tárgyra') end,order=8,width='full',
     disabled=function() return not item() end,
     get=function() local r=current();return r and r.auto or false end,
     set=function(_,v) current().auto=v end},
-   save={type='execute',name='Figyelés mentése',order=9,disabled=function() return not item() end,func=save},
-   remove={type='execute',name='Az adott MS/OS szabály törlése',order=10,disabled=function() return not item() end,
+   save={type='execute',name=function() return __m('Figyelés mentése') end,order=9,disabled=function() return not item() end,func=save},
+   remove={type='execute',name=function() return __m('Az adott MS/OS szabály törlése') end,order=10,disabled=function() return not item() end,
     func=function()
      local id,spec=item(),scope();A.RemoveBidWatch(id,spec)
      draft=nil;selection=nil;notify()
     end},
-   summary={type='description',order=11,hidden=true,name='Az Automatikus indulás külön MS és OS engedély. Kikapcsolva a mentett összegek betöltődnek a lootcsíkba, de csak az Indítás küld licitet. Minden ajánlatot korlátoz a nettó DKP-egyenleg is.'},
+   summary={type='description',order=11,hidden=true,name=function() return __m('Az Automatikus indulás külön MS és OS engedély. Kikapcsolva a mentett összegek betöltődnek a lootcsíkba, de csak az Indítás küld licitet. Minden ajánlatot korlátoz a nettó DKP-egyenleg is.') end},
   }},
-  controls={type='group',name='Licit és saját napló',order=4,args={
-   open={type='execute',name='Licitcsík megnyitása',order=1,func=function() A.OpenPlayer() end},
-   lists={type='execute',name='AtlasLoot / Merfin kedvenclista csatlakoztatása',order=2,func=function() A.OpenLists() end},
-   dkp={type='execute',name='Saját DKP-levonások',order=3,func=function() A.OpenHistory('DKP') end},
-   help={type='description',order=4,name='Szabály nélkül 10/100/10 és kézi Indítás. Plafonnál megállás után emelhető a MAX. Szünet után folytatható; a Passz az eredeti GuildDKP-ban végleges. Raidbelépéskor helyi RW jelez hiányzó itemkonfigurációnál.'},
+  controls={type='group',name=function() return __m('Licit és saját napló') end,order=4,args={
+   open={type='execute',name=function() return __m('Licitcsík megnyitása') end,order=1,func=function() A.OpenPlayer() end},
+   lists={type='execute',name=function() return __m('AtlasLoot / Merfin kedvenclista csatlakoztatása') end,order=2,func=function() A.OpenLists() end},
+   dkp={type='execute',name=function() return __m('Saját DKP-levonások') end,order=3,func=function() A.OpenHistory('DKP') end},
+   help={type='description',order=4,name=function() return __m('Szabály nélkül 10/100/10 és kézi Indítás. Plafonnál megállás után emelhető a MAX. Szünet után folytatható; a Passz az eredeti GuildDKP-ban végleges. Raidbelépéskor helyi RW jelez hiányzó itemkonfigurációnál.') end},
   }},
  }
 
- args.watches={type='group',name='Mentett figyelések (MS/OS)',order=3,args={
-  legend={type='description',order=1.5,width='full',name='Egy sor = egy tárgy. MS és OS: MIN / MAX / STEP. Jelölőnégyzet: automatikus licit; Szerk.: az adott spec szabálya.'},
-  visible={type='toggle',name='Figyelési adatpanel mutatása',order=1,width='full',
+ args.watches={type='group',name=function() return __m('Mentett figyelések (MS/OS)') end,order=3,args={
+  legend={type='description',order=1.5,width='full',name=function() return __m('Egy sor = egy tárgy. MS és OS: MIN / MAX / STEP. Jelölőnégyzet: automatikus licit; Szerk.: az adott spec szabálya.') end},
+  visible={type='toggle',name=function() return __m('Figyelési adatpanel mutatása') end,order=1,width='full',
    get=function() return prefs().showBidWatches~=false end,
    set=function(_,v) prefs().showBidWatches=v;notify() end},
-  rows={type='group',name='Mentett szabályok',order=2,inline=true,
+  rows={type='group',name=function() return __m('Mentett szabályok') end,order=2,inline=true,
    hidden=function() return prefs().showBidWatches==false end,args=A.BidWatchOptions(function(id,spec)
     A.OpenInlineWatch(id,spec)
    end)}
@@ -340,7 +341,7 @@ function A.BidderConfiguration()
   local amount,why=A.SuggestBidMax(item(),scope(),current())
   return amount and ('Ajánlott MAX: '..amount..' DKP · '..why) or ('MAX-javaslat: '..why)
  end}
- args.rules.args.apply={type='execute',name='Ajánlott MAX használata',order=6.2,
+ args.rules.args.apply={type='execute',name=function() return __m('Ajánlott MAX használata') end,order=6.2,
   disabled=function() return not item() or not A.SuggestBidMax(item(),scope(),current()) end,
   func=function() local amount=A.SuggestBidMax(item(),scope(),current());if amount then current().max=math.max(current().min,amount);notify() end end}
  args.loot.name='Raid és itemszabályok'
@@ -368,22 +369,22 @@ function A.BidderConfiguration()
  local editor=loot.editor.args
  editor.title.width='full';editor.title.order=1
  editor.title.name=function() return item() and A.Label(item())..' · '..scope() or 'Válassz egy upgrade-et a fenti listából vagy nyiss meg egy mentett figyelést.' end
- editor.amounts={type='group',name='DKP összegek',order=2,inline=true,args={}}
+ editor.amounts={type='group',name=function() return __m('DKP összegek') end,order=2,inline=true,args={}}
  for i,key in ipairs({'min','max','step'}) do
   local field=editor[key];field.order=i;field.width=1
   editor.amounts.args[key]=field;editor[key]=nil
  end
- editor.recommendation={type='group',name='MAX-javaslat',order=3,inline=true,
+ editor.recommendation={type='group',name=function() return __m('MAX-javaslat') end,order=3,inline=true,
   args={value=editor.recommend,apply=editor.apply}}
  editor.recommend.order=1;editor.apply.order=2;editor.apply.width=1.3
  editor.recommend=nil;editor.apply=nil
  editor.auto.order=4
- editor.actions={type='group',name='Figyelés kezelése',order=5,inline=true,
+ editor.actions={type='group',name=function() return __m('Figyelés kezelése') end,order=5,inline=true,
   args={save=editor.save,remove=editor.remove}}
  editor.save.order=1;editor.save.width=1.3
  editor.remove.order=2;editor.remove.width=1.3;editor.remove.name='MS/OS figyelés törlése'
  editor.save=nil;editor.remove=nil
- return {type='group',name='Licitáló',order=1,childGroups='tree',args=args}
+ return {type='group',name=function() return __m('Licitáló') end,order=1,childGroups='tree',args=args}
 end
 function A.OpenBidderOptions()
  if E.ToggleOptionsUI then E:ToggleOptionsUI('mortoizeGuildDKP,bidder,loot')

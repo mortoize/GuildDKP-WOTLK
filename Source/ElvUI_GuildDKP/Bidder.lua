@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local E=ElvUI[1]
 local cache,bagLinks,owned={},nil,{}
@@ -431,7 +432,7 @@ events:SetScript('OnEvent',function(_,event)
  else A.InvalidateBidder() end
 end)
 function A.BidderSettingsOptions()
- local groups={type='group',name='Licitbeállítások',order=0.5,inline=true,args={}}
+ local groups={type='group',name=function() return __m('Licitbeállítások') end,order=0.5,inline=true,args={}}
  for i,spec in ipairs({'MS','OS'}) do
   local scope=spec
   local args={}
@@ -446,7 +447,7 @@ function A.BidderSettingsOptions()
   end
   groups.args[scope]={type='group',name=scope,order=i,inline=true,args=args}
  end
- groups.args.profile={type='select',name='OS GearLens-profil',order=3,
+ groups.args.profile={type='select',name=function() return __m('OS GearLens-profil') end,order=3,
   values=function()
    local list={NONE='Válassz OS profilt'};local gl=E.GearLens
    local _,class=UnitClass('player')
@@ -457,9 +458,9 @@ function A.BidderSettingsOptions()
   end,
   get=function() return A.Prefs().osProfile end,
   set=function(_,v) A.Prefs().osProfile=v;A.InvalidateBidder() end}
- groups.args.explain={type='description',order=4,name='Alap: 10 / 100 / 10. Szabály nélkül csak az Indítás gomb engedélyezi a licitet. MS és OS szabályok külön élnek. A Passz végleges; a Szünet és a plafon miatti megállás után újraindítható.'}
- groups.args.host={type='input',order=5,name='GuildDKP licitvezető (opcionális)',
-  desc='Üresen raidvezető/asszisztens indíthat kört. Ha a guild lootosztója ezek nélkül licitáltat, add meg a pontos karakternevét.',
+ groups.args.explain={type='description',order=4,name=function() return __m('Alap: 10 / 100 / 10. Szabály nélkül csak az Indítás gomb engedélyezi a licitet. MS és OS szabályok külön élnek. A Passz végleges; a Szünet és a plafon miatti megállás után újraindítható.') end}
+ groups.args.host={type='input',order=5,name=function() return __m('GuildDKP licitvezető (opcionális)') end,
+  desc=function() return __m('Üresen raidvezető/asszisztens indíthat kört. Ha a guild lootosztója ezek nélkül licitáltat, add meg a pontos karakternevét.') end,
   get=function() return A.Prefs().legacyHost or '' end,
   set=function(_,v) A.Prefs().legacyHost=A.Trim(v) end}
  return groups

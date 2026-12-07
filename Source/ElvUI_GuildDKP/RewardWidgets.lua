@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local T=A.Text
 local function label(parent,value)
@@ -65,7 +66,7 @@ function A.RegisterRewardWidgets()
  if not gui:GetWidgetVersion('MortoizeGuildDKPRewardMatrix')then
   gui:RegisterWidgetType('MortoizeGuildDKPRewardMatrix',function()
    local root=CreateFrame('Frame',nil,UIParent);root:Hide();local w={type='MortoizeGuildDKPRewardMatrix',frame=root,rows={},headers={}}
-   w.headers[1]=label(root,T('Boss / jutalom','Boss / reward'));w.headers[2]=label(root,'Normal');w.headers[3]=label(root,'Heroic')
+   w.headers[1]=label(root,T('Boss / jutalom','Boss / reward'));w.headers[2]=label(root,__m('Normal'));w.headers[3]=label(root,__m('Heroic'))
    w.enabled={};local update,layout
    for _,kind in ipairs({'NM','HC'})do local key=kind;local c=CreateFrame('CheckButton',nil,root);c:SetSize(22,22);A.StyleControl(c,'check');w.enabled[key]=c
     c:SetScript('OnClick',function(self)local ok,err=w:Commit();if not ok then return A.Message(A.FinanceError(err))end;local t=A.RaidTemplateEditor();if key=='HC'and not A.EncounterDefs[t.raid].heroic then self:SetChecked(false);return end;t.modes[key].enabled=not not self:GetChecked();t.common.enabled=t.modes.NM.enabled or t.modes.HC.enabled;changed()end)
@@ -84,7 +85,7 @@ function A.RegisterRewardWidgets()
     local t=A.RaidTemplateEditor();self.context=t;if not t.common.enabled then t.modes.NM.enabled=false;t.modes.HC.enabled=false end;local defs={{key='boss',name=T('Alap bossjutalom','Default boss reward')},{key='finish',name=T('Raid záróbónusz','Completion bonus')}}
     for _,boss in ipairs(A.EncounterDefs[t.raid].bosses)do defs[#defs+1]={boss=boss,name=boss}end
     local allowHC=A.EncounterDefs[t.raid].heroic;if allowHC then self.enabled.HC:Enable();self.enabled.HC:SetAlpha(1)else self.enabled.HC:Disable();self.enabled.HC:SetAlpha(.35)end
-    self.headers[3]:SetText(A.EncounterDefs[t.raid].heroic and 'Heroic'or T('Nincs Heroic','No Heroic'))
+    self.headers[3]:SetText(A.EncounterDefs[t.raid].heroic and __m('Heroic')or T('Nincs Heroic','No Heroic'))
     for _,key in ipairs({'NM','HC'})do self.enabled[key]:SetChecked(t.common.enabled and t.modes[key].enabled==true or false)end
     for i,def in ipairs(defs)do
      local row=self.rows[i]
@@ -172,7 +173,7 @@ function A.RegisterRewardWidgets()
    end
    w.OnAcquire=function(self)self.item=nil;self.mode=nil;A.activeConsumableWidget=self;A.activeConsumableGrids[self]=true;update(self)end
    w.OnRelease=function(self)A.activeConsumableGrids[self]=nil;if A.activeConsumableWidget==self then A.activeConsumableWidget=nil end;for _,row in ipairs(self.rows)do for _,key in ipairs({'count','dkp'})do row[key].filling=true;row[key]:ClearFocus();row[key].filling=nil end end end
-   w.SetText=function(self,text)local item,mode=tostring(text):match('^(%d+)/(%u+)$');if item and (mode=='NM'or mode=='HC')then self.item=tonumber(item);self.mode=mode end;A.activeConsumableWidget=self;self.headers[3]:SetText('DKP · '..(self.mode=='HC'and 'Heroic'or 'Normal'));update(self)end;w.OnWidthSet=layout;w.SetFont=function()end;w.SetFontObject=function()end
+   w.SetText=function(self,text)local item,mode=tostring(text):match('^(%d+)/(%u+)$');if item and (mode=='NM'or mode=='HC')then self.item=tonumber(item);self.mode=mode end;A.activeConsumableWidget=self;self.headers[3]:SetText(__m('DKP · ')..(self.mode=='HC'and __m('Heroic')or __m('Normal')));update(self)end;w.OnWidthSet=layout;w.SetFont=function()end;w.SetFontObject=function()end
    root:SetScript('OnShow',function()widgetLevels(root)end)
    return gui:RegisterAsWidget(w)
   end,1)

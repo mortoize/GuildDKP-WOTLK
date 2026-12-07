@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local E=ElvUI[1]
 local T=A.Text
@@ -67,7 +68,7 @@ local function templateArgs()
  args.offer=toggle('Sablon felajánlása raidbelépéskor','Offer matching template on raid entry',10.1,function()return A.Prefs().offerRaidStart~=false end,function(v)A.Prefs().offerRaidStart=v end)
  args.posting=select('Bossjutalmak könyvelése','Post boss rewards',14,{BOSS=T('Boss után','After each boss'),END=T('Raid végén','When raid ends'),MIXED=T('Korábban eltérő módok szerint','Preserve previous mode-specific timing')},function()return selected().modes.NM.timing==selected().modes.HC.timing and (selected().modes.NM.timing or 'BOSS')or 'MIXED'end,function(v)if v~='MIXED'then selected().modes.NM.timing=v;selected().modes.HC.timing=v end end)
  args.enabled=nil
- args.matrix={type='description',dialogControl='MortoizeGuildDKPRewardMatrix',name='Reward matrix',order=20,width='full'}
+ args.matrix={type='description',dialogControl='MortoizeGuildDKPRewardMatrix',name=function() return __m('Reward matrix') end,order=20,width='full'}
  args.matrixHint=desc('Üres bossmező: az alap bossjutalom érvényes. Normal és Heroic külön oszlop. A két fejléc-kapcsoló az adott mód jutalmazását engedélyezi.','Blank boss fields use the default boss reward. Normal and Heroic have separate columns. Header checkboxes enable rewards for their mode.',19)
  args.minimumHC.disabled=function()return not A.EncounterDefs[selected().raid].heroic end
  return args

@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local watchRows,editWatch={},nil
 function A.BidItemIsBiS(id,profile)
@@ -113,7 +114,7 @@ function A.EditBidWatch(id,spec) if editWatch then editWatch(id,spec) end end
 function A.RefreshBidWatchOptions()
  A.NormalizeBidWatches()
  for k in pairs(watchRows) do watchRows[k]=nil end
- watchRows.columns={type='description',dialogControl='MortoizeGuildDKPWatchHeader',name='Columns',order=0,width='full'}
+ watchRows.columns={type='description',dialogControl='MortoizeGuildDKPWatchHeader',name=function() return __m('Columns') end,order=0,width='full'}
  local ids={};for id,rules in pairs(A.Prefs().wishlist or {}) do
   if rules.MS or rules.OS then ids[#ids+1]=id end
  end
@@ -122,7 +123,7 @@ function A.RefreshBidWatchOptions()
   watchRows[tostring(id)]={type='description',dialogControl='MortoizeGuildDKPWatchRow',
    name=tostring(id),order=n,width='full'}
  end
- if #ids==0 then watchRows.empty={type='description',name='Még nincs mentett figyelés. Válassz upgrade-et, állítsd a MAX-ot és mentsd.',order=1} end
+ if #ids==0 then watchRows.empty={type='description',name=function() return __m('Még nincs mentett figyelés. Válassz upgrade-et, állítsd a MAX-ot és mentsd.') end,order=1} end
 end
 function A.BidWatchOptions(edit)
  editWatch=edit;A.RefreshBidWatchOptions();return watchRows

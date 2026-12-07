@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local chapters={}
 chapters.HU={
@@ -59,10 +60,10 @@ Your own win confirmed by the trusted loot master removes the entire item watch 
 function A.BidderHelpOptions()
  local function language() return A.Prefs().helpLanguage or (A.Language and A.Language()) or 'HU' end
  local function chapter() return chapters[language()][A.helpChapter or 1] end
- return {type='group',name='Licitáló súgó / Help',order=4,args={
-  language={type='select',name='Nyelv / Language',order=1,values={HU='Magyar',EN='English'},
+ return {type='group',name=function() return __m('Licitáló súgó / Help') end,order=4,args={
+  language={type='select',name=function() return __m('Nyelv / Language') end,order=1,values={HU='Magyar',EN='English'},
    get=language,set=function(_,value) A.Prefs().helpLanguage=value end},
-  chapter={type='select',name='Fejezet / Chapter',order=2,
+  chapter={type='select',name=function() return __m('Fejezet / Chapter') end,order=2,
    values=function() local t={};for i,v in ipairs(chapters[language()]) do t[i]=v.title end;return t end,
    sorting={1,2,3,4,5,6,7},get=function() return A.helpChapter or 1 end,
    set=function(_,value) A.helpChapter=value end},
