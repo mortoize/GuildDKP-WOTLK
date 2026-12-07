@@ -3,7 +3,7 @@
 ## SavedVariablesPerCharacter:, MortoizeLocale_ElvUI_GuildDKP
 ## Title: |cff1784d1ElvUI|r Mortoize's |cffd7b56dGuild|r|cff76b8e7DKP|r
 ## Notes: Raid loot, DKP, licit, foglalas es jatekbeli szimulacio.
-## Version: 0.16.0-RC4
+## Version: 0.16.0-RC5
 ## Dependencies: ElvUI, ElvUI_GearLens
 ## OptionalDeps: ElvUI_GRM, ElvUI_InspectData, AtlasLoot, MerfinAtlasLoot, DBM-Core, Skada
 ## SavedVariables: ElvUI_MortoizeGuildDKPDB

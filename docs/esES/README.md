@@ -1,6 +1,6 @@
 # ElvUI_GuildDKP — Español (España)
 
-> Documentación de la versión `0.16.0-RC4` (versión preliminar RC).
+> Documentación de la versión `0.16.0-RC5` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Funciones y comienzos](management-roles.md)

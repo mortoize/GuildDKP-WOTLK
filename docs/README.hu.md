@@ -1,6 +1,6 @@
 # GuildDKP-WOTLK
 
-> A `0.16.0-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.16.0-RC5` verzió dokumentációja (RC előkiadás).
 
 Guild DKP, raid loot operations and explicit permission-controlled workflows.
 
