@@ -1,0 +1,3 @@
+# Flüstern und Bankverbindungen
+
+?dkp und ?dkp Name geben private Salden zurück. ?dkp zeigt auch Ihre Bank an; ?dkp link MainName sendet eine überprüfte DKP-Bankanfrage. ?main klärt nur. Hilfe: ?help dkp. Im gildenchat antwortet der einzelne designierte schriftsteller privat. Negatives Netto sind Schulden mit null ausgebbaren Mitteln. Externe Zeichen erfordern eine RL-zugelassene Gildenbankbindung. GRM bleibt der Identitätsinhaber; Menschen werden nie automatisch zusammengeführt. Das Zusammenführen numerischer DKP-Banken erfordert eine separate Vorschau, niemals ein automatisches Hinzufügen einer alten Altnote. Der G-Bankmarker unterscheidet sich von der Aufbewahrung von Gegenständen für die Gildenbank.

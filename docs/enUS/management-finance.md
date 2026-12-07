@@ -1,0 +1,3 @@
+# Maintenance and recovery
+
+Positive rewards increase net and gross; penalties decrease net only and may create debt. Both require reasons. The net cap limits growth while gross receives the full reward. Manual decay affects positive net above a minimum, rounds to nearest integer and preserves gross. Reset requires GM plus note rights and a preview; /mgdkp reset still resets window positions. Compensation retains original events and does not return physical loot. At least three snapshots remain; restore posts differences. Own and legacy imports are explicitly selected, validated and previewed; missing banks are never deleted. Legacy policies and history remain archives. Diagnostics never repairs automatically.

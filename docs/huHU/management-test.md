@@ -1,0 +1,3 @@
+# Teszt és gyors elérés
+
+A 10/25 fős virtuális raid saját könyvet használ: nincs valódi note-, chat- vagy comm-írás. /mgdkp rl az RL panel, /mgdkp lm az LM panel; /mgdkp requests és diagnostics a megfelelő külön kezelőlapok. Minimap bal katt a licitcsík megnyitása/elrejtése (üres panelnél is), jobb katt LM, középső vagy Shift+bal RL, Shift+jobb kérelmek, Ctrl+bal raidloot, Ctrl+jobb pénzügy, Alt+bal beállítások; a helyzetet ElvUI mozgató vagy a begyűjtő dock kezeli. A kézi raid-, kérelem- és DKP-műveletek külön kezelőablakban vannak; az EC a tartós beállításoké. Az offline mocktesztek nem jelentenek natív kliensben igazolt renderelést vagy szerveres combatlog-lefedettséget.

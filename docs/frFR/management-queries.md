@@ -1,0 +1,3 @@
+# Whispers et liens bancaires
+
+?dkp et ?dkp Nom retourner les soldes privés. ?dkp affiche également votre banque; ?dkp link MainName soumet une demande de banque DKP révisée. ?main clarifie seulement.  Aide : ?help dkp.  Dans guild chat, l'auteur unique désigné répond en privé. Le montant net négatif est la dette avec zéro fonds dépensables. Les caractères externes exigent une comptabilisation de la guilde approuvée par RL. GRM reste le propriétaire de l'identité ; les gens ne sont jamais fusionnés automatiquement. La fusion numérique des banques DKP nécessite un prévisualisation séparé, jamais l'ajout automatique d'une vieille note alt. Le marqueur de la banque G diffère du stock des articles pour la banque de la guilde.

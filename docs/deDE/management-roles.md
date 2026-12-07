@@ -1,0 +1,3 @@
+# Rollen und Start
+
+Ein Addon, drei Konfigurationsgruppen: Bidder, RL und Loot Master. RL und LM können unterschiedliche Personen sein. RL schreibt die DKP Bank Officer Note; Rang allein ist unzureichend. Raid Formation öffnet Start für den RL. Der Instanzeintrag startet automatisch den konfigurierten raid/size-Standard, wenn kein Addon-Raid ausgeführt wird. Wählen Sie eine gespeicherte raid/size-Vorlage, weisen Sie beide Rollen zu und starten Sie dann als RL. Ein Raid-Controller kann eine bestimmte RL vergeben. Konfigurieren Sie separate 10/25-Standards unter RL / Raid Start; Keine erfordert einen manuellen Start. Außerhalb Razzien der GM mit tatsächlichen Notizenzugriff kann einen Gildenfinanz Schriftsteller benennen.

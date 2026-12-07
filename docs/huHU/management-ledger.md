@@ -1,0 +1,3 @@
+# Loot, táska és átadás
+
+A közös raidnapló csak epic / lila tárgyakat tartalmaz, azonos itemek külön példányok. Minden raidtag olvashatja; szerepük szerint RL/LM módosíthatja. Begyűjtés nem kiosztás. Group Loot automatikus Need az LM-nél és saját Pass külön opt-in; a tényleges átvétel számít. A nyertes ára előbb foglalás, igazolt átadás és note-ack után tényleges költés. Táskából a pontos dropot válaszd, készíts trade-et, majd a natív ablakban tedd be a tárgyat. Helyes átvevő, item/darabszám, két elfogadás és Trade complete kell; bezárás vagy táskaváltozás nem elég. A raid jutalmazásának lezárása nem törli a függő lootot. A régi raid a Raidloot lapon kiválasztható.

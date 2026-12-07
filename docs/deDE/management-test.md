@@ -1,0 +1,3 @@
+# Testen und Schnellzugriff
+
+Der virtuelle 10/25-Raid verwendet ein eigenes Buch ohne echte Notizen, Chats oder Comm-Schreiben. /mgdkp rl öffnet RL-Steuerelemente; /mgdkp lm öffnet LM-Steuerelemente. /mgdkp requests und Diagnose öffnen ihre separaten Operationsseiten. Minimap Linksklick schaltet den Gebotsstreifen um, einschließlich eines leeren Panels; Rechtsklick öffnet LM, Mitte oder Shift-left öffnet RL, Shift-right Requests, Ctrl-left Raid Loot, Ctrl-right Finance, Alt-left Settings; Position gehört ElvUI Movern oder dem Sammeldock. Manuelle Raid-, Request- und DKP-Operationen sind in einem separaten Fenster verfügbar; EC enthält persistente Einstellungen. Offline-Mocktests belegen keine native Client-Rendering- oder Server-Kampfprotokollabdeckung.

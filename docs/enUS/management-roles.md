@@ -1,0 +1,3 @@
+# Roles and starting
+
+One addon, three configuration groups: Bidder, RL and Loot Master. RL and LM may be different people. RL writes the DKP bank Officer Note; rank alone is insufficient. Raid formation opens Start for the RL. Instance entry automatically starts the configured raid/size default if no addon raid is running. Choose a saved raid/size template, assign both roles, then start as RL. A raid controller may grant a designated RL. Configure separate 10/25 defaults under RL / Raid start; None requires a manual start. Outside raids the GM with actual note access can designate one guild finance writer.

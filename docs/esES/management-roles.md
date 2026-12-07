@@ -1,0 +1,3 @@
+# Funciones y comienzos
+
+Un addon, tres grupos de configuración: Bidder, RL y Loot Master. RL y LM pueden ser personas diferentes. RL escribe el DKP bank Officer Note; rank alone is insufficient. Se abre la formación de raid Start for the RL. La entrada de la instalación comienza automáticamente el sistema configurado por defecto/size si no se está ejecutando ninguna redada addon. Elija una plantilla de raid/size, asigne ambos roles, y luego comience como RL. Un controlador de redada puede otorgar un RL designado. Configurar 10/25 predeterminados separados bajo el inicio RL / Raid; Ninguno requiere un comienzo manual. Fuera de las redadas el GM con acceso real a la nota puede designar un guild financiar escritor.

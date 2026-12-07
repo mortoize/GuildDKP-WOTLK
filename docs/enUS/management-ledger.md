@@ -1,0 +1,3 @@
+# Loot, bags and delivery
+
+The shared raid ledger contains only epic/purple items, with identical items recorded as separate copies. Every raid member can read; RL/LM can edit according to role. Collection is not an award. Automatic Group Loot Need by LM and own Pass are separate opt-ins; actual receipt determines custody. The winner price is held before delivery and becomes spending after confirmed delivery and note acknowledgement. For bag delivery select the exact drop, prepare trade, and place the item in the native window. Matching recipient, item/count, both accepts and Trade complete are required; window close or bag change is insufficient. Closing raid rewards preserves pending loot. Previous raids are selectable on the Raid loot page.

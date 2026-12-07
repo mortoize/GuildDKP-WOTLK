@@ -1,0 +1,3 @@
+# Rôles et démarrage
+
+Un addon, trois groupes de configuration : Bidder, RL et Loot Master. RL et LM peuvent être des personnes différentes. RL écrit la note de l'officier de banque DKP; seul le grade est insuffisant. La formation de raid ouvre le départ pour la RL. L'entrée Instance démarre automatiquement la valeur par défaut de raid/size configurée si aucun raid addon n'est exécuté.  Choisissez un modèle de raid/size enregistré, assignez les deux rôles, puis commencez comme RL. Un contrôleur de raid peut accorder un LR désigné. Configurez les valeurs par défaut de 10/25 sous le démarrage RL / Raid; Aucun ne nécessite un démarrage manuel. Des raids à l'extérieur du GM avec un accès réel aux notes peuvent désigner une guilde écrivain de finance.

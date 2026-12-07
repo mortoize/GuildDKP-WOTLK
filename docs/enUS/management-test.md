@@ -1,0 +1,3 @@
+# Testing and quick access
+
+The 10/25 virtual raid uses its own book with no real note, chat or comm writes. /mgdkp rl opens RL controls; /mgdkp lm opens LM controls. /mgdkp requests and diagnostics open their separate operations pages. Minimap left click toggles the bid strip, including an empty panel; right click opens LM, middle or Shift-left opens RL, Shift-right requests, Ctrl-left raid loot, Ctrl-right finance, Alt-left settings; position is owned by ElvUI movers or the collecting dock. Manual raid, request and DKP operations live in a separate window; EC contains persistent settings. Offline mock tests do not prove native client rendering or server combat log coverage.

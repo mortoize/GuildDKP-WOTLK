@@ -1,0 +1,3 @@
+# Whispers and bank links
+
+?dkp and ?dkp Name return private balances. ?dkp also displays your bank; ?dkp link MainName submits a reviewed DKP-bank request. ?main only clarifies. Help: ?help dkp. In guild chat the single designated writer replies privately. Negative net is debt with zero spendable funds. External characters require an RL-approved guild bank binding. GRM remains the identity owner; people are never merged automatically. Merging numeric DKP banks requires a separate preview, never automatic addition of an old alt note. The G bank marker differs from storing items for the guild bank.

@@ -1,0 +1,3 @@
+# Szerepek és indítás
+
+Egy addon, három beállításcsoport: Licitáló, RL és Loot Master. Az RL és LM lehet külön személy. Az RL írja a DKP-bank Officer Note-ját; a rang önmagában nem jogosultság. Raid alakulásakor az RL indítópanelt kap. Raidbelépéskor a raid/létszám szerint beállított alapértelmezett sablon automatikusan indul, ha még nincs addon-raid. Mentett raid/létszám sablont válassz, rendeld hozzá a két szerepet, majd az RL indítson. A raid controller jóváhagyhat kijelölt RL-t. Az RL / Raidindítás alatt raidenként külön 10/25 fős alapértelmezett választható; üresen kézi indítás szükséges. Raid nélkül a GM valódi notejoggal kijelölhet egy guild pénzügyi írót.
