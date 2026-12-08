@@ -12,9 +12,7 @@ local function state()
 end
 local function member(sender)
  if not IsInGuild()or not A.CharacterName(sender)then return false end
- local key=A.Name(sender)
- for i=1,GetNumGuildMembers(true)do local name=GetGuildRosterInfo(i);if name and A.Name(name)==key then return true end end
- return false
+ return A.IsGuildMember(sender) and true or false
 end
 local function validKey(v)return type(v)=='string'and #v>0 and #v<=100 and v:match('^[%w:_%.%-]+$')end
 local function send(data,target)

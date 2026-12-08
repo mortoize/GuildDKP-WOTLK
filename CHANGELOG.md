@@ -1,3 +1,13 @@
+# 0.16.0-RC7 — 2026-12-08, local only
+
+Native original-client guild membership checks replace detailed roster walks for boolean questions. Shared Whisper library minor3 keeps group/friend paths and local-realm guards; no new mandatory addon dependency. Rank, level and note authorization paths retain their existing checks.
+
+## 0.16.0-RC6 - 2026-12-07 (local, unpublished)
+
+
+
+Cold startup retains help chapter metadata; complete help bodies load on first read from an optional addon. All ten languages, saved choices, search and EC help remain supported. Message tables instantiate only on first access per locale. Keep all installer folders together.
+
 ## 0.16.0-RC3 — local locale display fix
 
 ## 0.16.0-RC5 — 2026-12-07

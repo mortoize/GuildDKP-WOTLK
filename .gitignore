@@ -371,3 +371,16 @@
 !/publication-manifest.json
 !/release-manifest.json
 !/requirements-ci.txt
+
+# Explicit public inputs for the local performance RC.
+!/Development/
+!/Development/lazy_localization.py
+!/Development/test_lazy_documentation.py
+!/Source/
+!/Source/ElvUI_GuildDKP_Documentation/
+!/Source/ElvUI_GuildDKP_Documentation/ElvUI_GuildDKP_Documentation.toc
+!/Source/ElvUI_GuildDKP_Documentation/GuideData.lua
+
+# Explicit portable guild-query regression tests.
+!/Development/test_native_guild_query.py
+!/Development/test_native_membership.py

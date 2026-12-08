@@ -1,6 +1,11 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["ElvUI_GuildDKP_DocumentationLocale"]
-L.catalogs["enUS"]={
+local factories={}
+setmetatable(L.catalogs,{__index=function(t,code)
+ local build=factories[code];if not build then return end
+ local value=build();factories[code]=nil;rawset(t,code,value);return value
+end})
+factories["enUS"]=function()return {
  ["ABORT_RAID_633EC05E"]="Abort raid",
  ["ABSENT_RECIPIENTS_ARE_SKIPPED_THE_DKP_COST_IS_CHARGE_4E08D789"]="Absent recipients are skipped. The DKP cost is charged once after delivery; the note is retained in history.",
  ["ACCOUNTING_AND_BONUS_DATA_E7671CB6"]="Accounting and bonus data",
@@ -1063,8 +1068,8 @@ L.catalogs["enUS"]={
  ["YOU_PASSED_CE189EAE"]="you passed",
  ["YOU_PASSED_DE20991D"]=" · You passed",
  ["Z_LD_K_K_ALAPB_L_DE_EPIC_LEGENDARY_ALAPB_L_LICIT_ROL_5FDB4C62"]="Green/blue items default to DE; epic/legendary items default to bidding or rolls. Completed rounds without a winner also follow the DE route. A missing or ineligible disenchanter, a non-equipment item or a legendary goes to the Loot Master's bags. Disenchanting is manual. DE and collection incur no DKP cost.",
-}
-L.catalogs["huHU"]={
+} end
+factories["huHU"]=function()return {
  ["ABORT_RAID_633EC05E"]="Raid megszakítása",
  ["ABSENT_RECIPIENTS_ARE_SKIPPED_THE_DKP_COST_IS_CHARGE_4E08D789"]="Hiányzó átvevő foglalása kimarad. A DKP-költség egyszer vonódik le átadás után; a megjegyzés a naplóban is megmarad.",
  ["ACCOUNTING_AND_BONUS_DATA_E7671CB6"]="Elszámolás és bónuszadatok",
@@ -2127,8 +2132,8 @@ L.catalogs["huHU"]={
  ["YOU_PASSED_CE189EAE"]="passzoltál",
  ["YOU_PASSED_DE20991D"]=" · Passzoltál",
  ["Z_LD_K_K_ALAPB_L_DE_EPIC_LEGENDARY_ALAPB_L_LICIT_ROL_5FDB4C62"]="Zöld/kék alapból DE, epic/legendary alapból licit/roll. Nyertes nélküli lezárt kör is DE-re kerül. Hiányzó/nem jogosult DE vagy nem felszerelés / legendary tárgy -> LM-táska. Szétszedést a DE végzi kézzel. Nincs DKP-költség a DE/gyűjtés miatt.",
-}
-L.catalogs["deDE"]={
+} end
+factories["deDE"]=function()return {
  ["ABORT_RAID_633EC05E"]="Abort Raid",
  ["ABSENT_RECIPIENTS_ARE_SKIPPED_THE_DKP_COST_IS_CHARGE_4E08D789"]="Abwesende Empfänger werden übersprungen. Die DKP Kosten werden einmal nach der Lieferung berechnet; die Notiz wird in der Geschichte beibehalten.",
  ["ACCOUNTING_AND_BONUS_DATA_E7671CB6"]="Buchhaltungs- und Bonusdaten",
@@ -3191,8 +3196,8 @@ L.catalogs["deDE"]={
  ["YOU_PASSED_CE189EAE"]="Du bist vorbei",
  ["YOU_PASSED_DE20991D"]=" · Sie haben bestanden",
  ["Z_LD_K_K_ALAPB_L_DE_EPIC_LEGENDARY_ALAPB_L_LICIT_ROL_5FDB4C62"]="Green/blue-Elemente sind standardmäßig DE; epic/legendary-Elemente sind standardmäßig Gebote oder Rollen. Abgeschlossene Runden ohne Sieger folgen ebenfalls der DE-Route. Ein fehlender oder nicht förderfähiger Entzauberer, ein Nicht-Ausrüstungsgegenstand oder ein Legendärer geht in die Taschen des Beutemeisters. Ernüchtern ist manuell. DE und Sammlung entstehen keine DKP Kosten.",
-}
-L.catalogs["frFR"]={
+} end
+factories["frFR"]=function()return {
  ["ABORT_RAID_633EC05E"]="Abandon du raid",
  ["ABSENT_RECIPIENTS_ARE_SKIPPED_THE_DKP_COST_IS_CHARGE_4E08D789"]="Les récipiendaires absents sont exclus. Le coût de DKP est facturé une fois après la livraison; le billet est conservé dans l'historique.",
  ["ACCOUNTING_AND_BONUS_DATA_E7671CB6"]="Comptabilité et données de bonus",
@@ -4255,8 +4260,8 @@ L.catalogs["frFR"]={
  ["YOU_PASSED_CE189EAE"]="vous avez réussi",
  ["YOU_PASSED_DE20991D"]=" · Vous avez réussi",
  ["Z_LD_K_K_ALAPB_L_DE_EPIC_LEGENDARY_ALAPB_L_LICIT_ROL_5FDB4C62"]="Green/blue items par défaut pour DE; epic/legendary items par défaut pour soumissionner ou rouler. Les rounds complétés sans vainqueur suivent également la route DE. Un désenchanteur manquant ou non admissible, un article non équipé ou un légendaire va aux sacs du maître de l'ouvrage. Le désenchantement est manuel. DE et la collecte n'entraînent aucun coût DKP.",
-}
-L.catalogs["esES"]={
+} end
+factories["esES"]=function()return {
  ["ABORT_RAID_633EC05E"]="Robo de aborto",
  ["ABSENT_RECIPIENTS_ARE_SKIPPED_THE_DKP_COST_IS_CHARGE_4E08D789"]="Los receptores ausentes son saltados. El costo DKP se carga una vez después de la entrega; la nota se mantiene en la historia.",
  ["ACCOUNTING_AND_BONUS_DATA_E7671CB6"]="Datos de contabilidad y bonificación",
@@ -5319,8 +5324,8 @@ L.catalogs["esES"]={
  ["YOU_PASSED_CE189EAE"]="Has pasado.",
  ["YOU_PASSED_DE20991D"]=" · Has pasado",
  ["Z_LD_K_K_ALAPB_L_DE_EPIC_LEGENDARY_ALAPB_L_LICIT_ROL_5FDB4C62"]="Green/blue ítems predeterminados a DE; epic/legendary ítems predeterminados para la subasta o rollos. Las rondas completadas sin un ganador también siguen la ruta DE. Un desencantador perdido o ineligible, un artículo no-equipment o un legendario va a las bolsas del Maestro de la Bota. Desencantar es manual. DE y la colección incurre sin costo DKP.",
-}
-L.catalogs["esMX"]={
+} end
+factories["esMX"]=function()return {
  ["ABORT_RAID_633EC05E"]="Robo de aborto",
  ["ABSENT_RECIPIENTS_ARE_SKIPPED_THE_DKP_COST_IS_CHARGE_4E08D789"]="Los receptores ausentes son saltados. El costo DKP se carga una vez después de la entrega; la nota se mantiene en la historia.",
  ["ACCOUNTING_AND_BONUS_DATA_E7671CB6"]="Datos de contabilidad y bonificación",
@@ -6383,8 +6388,8 @@ L.catalogs["esMX"]={
  ["YOU_PASSED_CE189EAE"]="Has pasado.",
  ["YOU_PASSED_DE20991D"]=" · Has pasado",
  ["Z_LD_K_K_ALAPB_L_DE_EPIC_LEGENDARY_ALAPB_L_LICIT_ROL_5FDB4C62"]="Green/blue ítems predeterminados a DE; epic/legendary ítems predeterminados para la subasta o rollos. Las rondas completadas sin un ganador también siguen la ruta DE. Un desencantador perdido o ineligible, un artículo no-equipment o un legendario va a las bolsas del Maestro de la Bota. Desencantar es manual. DE y la colección incurre sin costo DKP.",
-}
-L.catalogs["ruRU"]={
+} end
+factories["ruRU"]=function()return {
  ["ABORT_RAID_633EC05E"]="Налет на аборт",
  ["ABSENT_RECIPIENTS_ARE_SKIPPED_THE_DKP_COST_IS_CHARGE_4E08D789"]="Отсутствующие получатели пропущены. Стоимость DKP взимается один раз после доставки; примечание сохраняется в истории.",
  ["ACCOUNTING_AND_BONUS_DATA_E7671CB6"]="Бухгалтерский учет и бонусные данные",
@@ -7447,8 +7452,8 @@ L.catalogs["ruRU"]={
  ["YOU_PASSED_CE189EAE"]="Ты прошел мимо",
  ["YOU_PASSED_DE20991D"]=" • Вы прошли",
  ["Z_LD_K_K_ALAPB_L_DE_EPIC_LEGENDARY_ALAPB_L_LICIT_ROL_5FDB4C62"]="Предметы Green/blue по умолчанию для DE; эпические элементы /legendary по умолчанию для торгов или рулонов. Завершенные раунды без победителя также следуют по маршруту DE. Недостающий или не имеющий права разочароваться, предмет без оборудования или легендарный идет в сумки Мастера Лута. Разочарование - ручное. DE и сбор не несут никакой стоимости DKP.",
-}
-L.catalogs["koKR"]={
+} end
+factories["koKR"]=function()return {
  ["ABORT_RAID_633EC05E"]="아비루스 레이디",
  ["ABSENT_RECIPIENTS_ARE_SKIPPED_THE_DKP_COST_IS_CHARGE_4E08D789"]="학점은 건너뛰고 있습니다. DKP 비용은 납품 후에 한 번 위탁됩니다; 주는 역사에서 유지됩니다.",
  ["ACCOUNTING_AND_BONUS_DATA_E7671CB6"]="회계 및 보너스 데이터",
@@ -8511,8 +8516,8 @@ L.catalogs["koKR"]={
  ["YOU_PASSED_CE189EAE"]="당신은 통과",
  ["YOU_PASSED_DE20991D"]=" · 당신은 통과했습니다",
  ["Z_LD_K_K_ALAPB_L_DE_EPIC_LEGENDARY_ALAPB_L_LICIT_ROL_5FDB4C62"]="Green/blue 항목 기본적으로 DE; epic/legendary 항목 기본값은 입찰 또는 롤. 승자가없는 라운드를 완료하면 DE 노선을 따릅니다. 누락되거나 무해한 disenchanter, 비 장비 품목 또는 전설적인 Loot Master의 부대에 간다. Disenchanting는 설명서입니다. DE 및 수집은 DKP 비용으로 저장합니다.",
-}
-L.catalogs["zhCN"]={
+} end
+factories["zhCN"]=function()return {
  ["ABORT_RAID_633EC05E"]="中止突袭",
  ["ABSENT_RECIPIENTS_ARE_SKIPPED_THE_DKP_COST_IS_CHARGE_4E08D789"]="缺席的收件人被跳过。 DKP 成本在交付后收取一次;该附注被保留在历史中。",
  ["ACCOUNTING_AND_BONUS_DATA_E7671CB6"]="会计和奖金数据",
@@ -9575,8 +9580,8 @@ L.catalogs["zhCN"]={
  ["YOU_PASSED_CE189EAE"]="你过世了",
  ["YOU_PASSED_DE20991D"]=" - 你通过了",
  ["Z_LD_K_K_ALAPB_L_DE_EPIC_LEGENDARY_ALAPB_L_LICIT_ROL_5FDB4C62"]="绿色/blue 默认项目为 DE;史诗/legendary 。没有赢家的已完成回合也遵循DE路径。丢失或不符合资格的失明者、非设备物品或传奇人物会到Loot Master的包中。失明是手动的。DE和收藏不会发生。 DKP 成本。 成本。",
-}
-L.catalogs["zhTW"]={
+} end
+factories["zhTW"]=function()return {
  ["ABORT_RAID_633EC05E"]="中止突襲",
  ["ABSENT_RECIPIENTS_ARE_SKIPPED_THE_DKP_COST_IS_CHARGE_4E08D789"]="缺席的收件人被跳過。 DKP 成本在交付後收取一次;該附註被保留在歷史中。",
  ["ACCOUNTING_AND_BONUS_DATA_E7671CB6"]="會計和獎金資料",
@@ -10639,7 +10644,7 @@ L.catalogs["zhTW"]={
  ["YOU_PASSED_CE189EAE"]="你過世了",
  ["YOU_PASSED_DE20991D"]=" - 你透過了",
  ["Z_LD_K_K_ALAPB_L_DE_EPIC_LEGENDARY_ALAPB_L_LICIT_ROL_5FDB4C62"]="綠色/blue 預設專案為 DE;史詩/legendary 。沒有贏家的已完成回合也遵循DE路徑。丟失或不符合資格的失明者、非裝置物品或傳奇人物會到Loot Master的包中。失明是手動的。DE和收藏不會發生。 DKP 成本。 成本。",
-}
+} end
 L.englishIndex={
  ["\nCurrent: "]="CURRENT_1874C49C",
  ["\nExpected: "]="EXPECTED_BCA3A11B",

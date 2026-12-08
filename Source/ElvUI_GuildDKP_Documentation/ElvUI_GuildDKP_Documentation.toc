@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: ElvUI_GuildDKP - Documentation
+## Version: 0.16.0-RC7
+## Dependencies: ElvUI_GuildDKP
+## LoadOnDemand: 1
+GuideData.lua

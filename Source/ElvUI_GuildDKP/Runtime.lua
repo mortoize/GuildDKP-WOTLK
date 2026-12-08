@@ -194,9 +194,9 @@ end
 
 function A.IsGuildMember(name)
     local key = A.Name(name)
-    for i=1,GetNumGuildMembers(true) do
-        if A.Name(GetGuildRosterInfo(i))==key then return true end
-    end
+    if key=="" or type(UnitIsInMyGuild)~="function" then return end
+    -- Retain the true/nil result contract; native success is numeric 1.
+    return UnitIsInMyGuild(key) and true or nil
 end
 
 function A.HistoryAllowed(name)
