@@ -224,3 +224,9 @@ Moved existing development tests and helpers beside Source, retained compatibili
 ## 0.12.0-beta5 — 2026-11-30
 
 Collection audit repairs and install-only runtime packaging. Data ownership and prior archives preserved; see the collection repair report for exact behavior and verification.
+
+## Additional release context moved from the README
+
+## Local 0.16.0-RC7 — guild performance (unpublished)
+
+Native original-client guild membership checks replace detailed roster walks for boolean questions. Shared Whisper library minor3 keeps group/friend paths and local-realm guards; no new mandatory addon dependency. Rank, level and note authorization paths retain their existing checks. Native startup/FPS/disconnect acceptance remains separate.

@@ -1,7 +1,3 @@
-## Local 0.16.0-RC7 — guild performance (unpublished)
-
-Native original-client guild membership checks replace detailed roster walks for boolean questions. Shared Whisper library minor3 keeps group/friend paths and local-realm guards; no new mandatory addon dependency. Rank, level and note authorization paths retain their existing checks. Native startup/FPS/disconnect acceptance remains separate.
-
 <div align="center">
 
 # Mortoize's GuildDKP
