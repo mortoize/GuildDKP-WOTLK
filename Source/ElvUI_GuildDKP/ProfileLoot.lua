@@ -10,10 +10,11 @@ function A.ProfileTrackQuality(s,q)
 end
 function A.LMProcessingRows(s)
  if not configured(s)or not(A.RaidLootAuthority(s,'lm')or A.RaidLootAuthority(s,'rl'))then return end
- local rows={};for _,d in ipairs(s.drops)do rows[#rows+1]=A.PublicEpicDrop(d)end
+ local rows={};for _,d in ipairs(s.drops)do if not A.IsCurrencyItem(d.item)then rows[#rows+1]=A.PublicEpicDrop(d)end end
  table.sort(rows,function(a,b)return a.id<b.id end);return rows
 end
 function A.ProfileLootAction(s,d)
+ if A.IsCurrencyItem(d.item)then return 'IGNORE'end
  if d.reserve then return 'RESERVE'end
  if s.lm.boeMode=='GUILD_BANK'then local b=A.RaidBoEAction(d,s.lm);if b==nil then return nil end;if b=='GUILD_BANK'then return b end end
  if d.noWinner then return s.lm.noWinner=='DE'and 'DE'or 'MANUAL'end
@@ -31,6 +32,7 @@ function A.SetManualLootRoute(drop,action,reason)
 end
 local transfer=A.Transfer
 function A.Transfer(drop,automatic)
+ if drop and A.IsCurrencyItem(drop.item)then return nil,'CURRENCY'end
  local s=A.Active()
  if configured(s)and drop and drop.reserve and not A.LMReservePresent(drop.reserve)then return nil,'NO_RECIPIENT'end
  return transfer(drop,automatic)

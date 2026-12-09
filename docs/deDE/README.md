@@ -1,6 +1,6 @@
 # ElvUI_GuildDKP — Deutsch
 
-> Dokumentation für Version `0.16.0-RC5` (RC-Vorabversion).
+> Dokumentation für Version `0.16.1` (stabile Veröffentlichung).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Rollen und Start](management-roles.md)

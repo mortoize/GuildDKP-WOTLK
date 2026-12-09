@@ -1,6 +1,6 @@
 # ElvUI_GuildDKP — 繁體中文
 
-> 版本 `0.16.0-RC5` 文件（RC 預先發佈版本）。
+> 版本 `0.16.1` 文件（穩定版本）。
 
 - [安裝和更新](installation.md)
 - [角色和開始](management-roles.md)

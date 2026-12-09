@@ -215,6 +215,10 @@ function A.RefreshCommandCenter()
    details[#details+1]=T('Példány: ','Copy: ')..d.id:match('([^:]+)$')
    details[#details+1]=T('Őrző: ','Custodian: ')..(d.custodian or d.custody or '-')
    details[#details+1]=T('Átvevő: ','Recipient: ')..(d.winner or (A.AwardTarget(s,d))or '-')
+   local progress=A.LootProgress(d)
+   details[#details+1]=T('Átvétel: ','Receipt: ')..(progress.receipt=='CONFIRMED'and T('igazolt','confirmed')or T('nem igazolt','unconfirmed'))
+   details[#details+1]=T('Kiosztás: ','Allocation: ')..({DELIVERED=T('átadva','delivered'),CLOSED=T('lezárva','closed'),SELECTED=T('átvevő kiválasztva','recipient selected'),PENDING=T('döntésre vár','awaiting decision')})[progress.allocation]
+   details[#details+1]=T('DKP: ','DKP: ')..(progress.finance=='POSTED'and T('könyvelve: ','posted: ')..progress.cost or progress.finance=='HELD'and T('foglalt, még nincs könyvelve: ','held, not posted: ')..progress.cost or T('nincs könyvelve','not posted'))
    if d.pending then details[#details+1]=d.pending.received and T('Átvétel igazolt, könyvelés függő','Receipt confirmed; finance pending')or T('Átadásra vár','Awaiting delivery')end
   end
  end
@@ -225,7 +229,7 @@ function A.RefreshCommandCenter()
   if loot then
    row.caption:Hide();row.item:Show();row.status:Show();row.recipient:Show();row.price:Show()
    row.item:SetText((loot.label or __m('item:')..loot.item)..((loot.quantity or 1)>1 and __m(' x')..loot.quantity or ''))
-   row.status:SetText(({WAIT=T('Vár','Waiting'),OPEN=T('Licit','Bidding'),WON=T('Nyertes','Winner'),AWARDED=T('Átadva','Delivered'),RESERVED=T('Foglalt','Reserved')})[loot.status]or loot.status)
+   row.status:SetText(loot.status=='WAIT'and A.LootProgress(loot).receipt=='CONFIRMED'and T('Átvéve','Received')or({WAIT=T('Vár','Waiting'),OPEN=T('Licit','Bidding'),WON=T('Nyertes','Winner'),AWARDED=T('Átadva','Delivered'),RESERVED=T('Foglalt','Reserved')})[loot.status]or loot.status)
    row.recipient:SetText(loot.winner or loot.custodian or '-')
    row.price:SetText((loot.heldCost>0 and '~'..loot.heldCost or tostring(loot.chargedCost))..__m(' DKP'))
   else row.caption:Show();row.item:Hide();row.status:Hide();row.recipient:Hide();row.price:Hide()end

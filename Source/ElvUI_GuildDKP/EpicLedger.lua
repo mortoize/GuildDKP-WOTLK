@@ -46,9 +46,18 @@ function A.PublicEpicDrop(d)
  out.chargedCost=d.status=='AWARDED' and (d.cost or 0) or 0
  return out
 end
+function A.LootProgress(d)
+ local hold=A.ActiveBook().fundReservations and A.ActiveBook().fundReservations[d.id]
+ return {
+  receipt=(d.receiptProof=='CHAT_MSG_LOOT'or d.receiptProof=='GROUP_RECEIPT'or d.deliveryProof=='CHAT_MSG_LOOT'or d.deliveryProof=='NATIVE_TRADE_COMPLETE'or d.pending and d.pending.received==true)and'CONFIRMED'or'UNCONFIRMED',
+  allocation=d.status=='AWARDED'and'DELIVERED'or d.status=='CLOSED'and'CLOSED'or(d.winner or d.reserve)and'SELECTED'or'PENDING',
+  finance=d.status=='AWARDED'and'POSTED'or(hold and hold.state=='HELD'or(d.heldCost or 0)>0)and'HELD'or'UNPOSTED',
+  cost=d.status=='AWARDED'and(d.cost or d.chargedCost or 0)or hold and hold.state=='HELD'and hold.cost or d.heldCost or 0,
+ }
+end
 function A.EpicRows(id,includeProjected)
  local s=id and A.StoredRaid(id) or A.Active();local rows={}
- for _,d in ipairs(s and s.drops or {}) do if d.quality==4 and (includeProjected or not d.raidSession or d.raidSession==s.id) then rows[#rows+1]=A.PublicEpicDrop(d) end end
+ for _,d in ipairs(s and s.drops or {}) do if d.quality==4 and not A.IsCurrencyItem(d.item)and (includeProjected or not d.raidSession or d.raidSession==s.id) then rows[#rows+1]=A.PublicEpicDrop(d) end end
  table.sort(rows,function(a,b) return a.id<b.id end);return rows
 end
 function A.ReconcileProjectedLoot(session)
@@ -106,6 +115,7 @@ function A.SendLedgerPage(s,target,after)
   name=s.name,difficulty=s.difficulty,roles=s.roles},target and 'WHISPER' or 'RAID',target)
 end
 function A.FindHeldLoot(id,dropID)
+ if A.IsCurrencyItem(id)then return nil end
  if not modern(A.Active()) then return held(id) end
  local found,key
  for k,d in pairs(A.ActiveBook().heldLoot or {}) do
@@ -114,6 +124,7 @@ function A.FindHeldLoot(id,dropID)
  return found,key
 end
 function A.NewDrop(value,boss,slot,window,source)
+ if A.IsCurrencyItem(value)then return nil,'CURRENCY'end
  local s=A.Active();if not modern(s) then return newDrop(value,boss,slot,window,source) end
  if not A.IsHost() then return nil,'NO_AUTHORITY' end
  local item=A.ItemID(value);local quality=item and select(3,GetItemInfo(item))
@@ -138,7 +149,7 @@ function A.CaptureEpicLoot()
  local used={};for _,d in pairs(w.slots) do used[d.id]=true end
  for slot=1,GetNumLootItems() do
   local link=GetLootSlotLink(slot);local item=A.ItemID(link);local quality=item and select(3,GetItemInfo(item))
-  if (quality==4 or s.policy and quality and A.ProfileTrackQuality(s,quality))and not w.slots[slot]then
+  if not A.IsCurrencyItem(item)and(quality==4 or s.policy and quality and A.ProfileTrackQuality(s,quality))and not w.slots[slot]then
    local match
    if w.guid then
     for _,d in ipairs(s.drops) do
@@ -160,6 +171,7 @@ function A.CaptureEpicLoot()
  end
 end
 function A.RouteModernDrop(s,d)
+ if A.IsCurrencyItem(d.item)then return false end
  if s.policy and s.policy.schema==4 then return A.ProfileCollectDrop(s,d)end
  if not A.IsHost() or d.quality~=4 or d.custody or d.pending or d.custodyPending or d.status=='AWARDED' then return false end
  if d.reserve then
@@ -228,6 +240,7 @@ function A.ConfirmLMCustody(id,name,dropID,proof)
  return ok
 end
 function A.ObserveEpicReceipt(id,name,text,quantity)
+ if A.IsCurrencyItem(id)then return false end -- History.lua retains the native receipt.
  local s=A.Active();local quality=select(3,GetItemInfo(id))
  if not modern(s)or not A.IsHost()or quality~=4 and not(s.policy and quality and A.ProfileTrackQuality(s,quality))then return false end
  if not A.GetRoster()[A.Name(name)] then return false end
@@ -262,6 +275,7 @@ function A.ObserveEpicReceipt(id,name,text,quantity)
  return false
 end
 function A.Commit(drop,quiet)
+ if drop and A.IsCurrencyItem(drop.item)then return nil,'CURRENCY'end
  local s=A.Active()
  if modern(s) and not A.sim and not (drop.pending and drop.pending.received) and not drop.deliveryProof then return nil,'RECEIPT_REQUIRED' end
  local entry,err=commit(drop,quiet)
@@ -274,6 +288,7 @@ function A.Commit(drop,quiet)
  return entry,err
 end
 function A.Transfer(drop,automatic)
+ if drop and A.IsCurrencyItem(drop.item)then return nil,'CURRENCY'end
  local s=A.Active();if modern(s)then local ok,err=A.CheckDeliveryFunds(s,drop);if not ok then return nil,err end end
  return transfer(drop,automatic)
 end
@@ -322,6 +337,7 @@ frame:SetScript('OnEvent',function(_,event,rollID)
  local s=A.Active();if not modern(s) or not s.active or not A.LMContextValid(s) or GetLootMethod()~='group' then return end
  local link=GetLootRollItemLink and GetLootRollItemLink(rollID);local id=A.ItemID(link)
  if not id then return end
+ if A.IsCurrencyItem(id)then return end
  local quality=select(3,GetItemInfo(id));if quality~=4 and not(s.policy and quality and A.ProfileTrackQuality(s,quality))then return end
  if s.policy then local d={item=id,quality=quality};if A.ProfileLootAction(s,d)=='IGNORE'then return end end
  if A.IsHost() and s.lm.autoCollect then

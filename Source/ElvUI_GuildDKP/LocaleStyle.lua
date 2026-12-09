@@ -153,7 +153,7 @@ function A.StyleControl(frame,kind,focusSurface)
    skin[method](skin,frame,true);frame.mgdkpNativeSkin=true
   end
  end
- if frame.GetFontString then A.StyleFont(frame:GetFontString()) end
+ if frame.GetFontString then A.StyleFont(frame:GetFontString());local L=_G["ElvUI_GuildDKP_DocumentationLocale"];if kind=='button' and L then L:FitButton(frame)end end
  if kind=='edit'then
   if A.RegisterConfigurationInput then A.RegisterConfigurationInput(frame)end
   if frame.SetFontObject then frame:SetFontObject(ChatFontNormal or GameFontHighlight or 'ChatFontNormal')end

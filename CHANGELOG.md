@@ -1,4 +1,30 @@
+## 0.16.1 - 2026-12-09
+
+Stable release of the latest maintained 0.16.0-RC12 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.
+
+# 0.16.0-RC12 - Whisper help and bridge repair, 2026-12-09
+
+Expanded read-only whisper help, canonical GRM spec/profession input and lossless GS; bounded outcome send completion and recoverable diagnostics. ABI1 minor5 optional capabilities. Local candidate; native client/server acceptance pending.
+
+# 0.16.0-RC10 - remaining raid audit repairs, 2026-12-09
+
+## 0.16.0-RC11 (local candidate)
+
+Unified product display colors in configuration, runtime headings and addon labels; preserve original names, locales and profile fonts.
+
+Validation: portable Lua 5.1 and product CI; native-client rendering remains separate.
+
+Exclude native currency from actionable loot while preserving receipt history. Display receipt, allocation and DKP posting independently.
+
+# 0.16.0-RC9 — local raid integration repair, 2026-12-09
+
+Ignore residual post-kill combat events and preserve uncertain quiet endings as INTERRUPTED. Upgrade shared Whisper capability/error handling.
+
 # 0.16.0-RC7 — 2026-12-08, local only
+
+## 0.16.0-RC8 — 2026-12-09 (local RC)
+
+Hungarian terminology and help corrections; preserve English WoW terms and multilingual aliases. Bound addon-owned button captions without changing the profile font. Existing gameplay/data/protocol contracts remain unchanged. Offline checks and native-client acceptance are separate.
 
 Native original-client guild membership checks replace detailed roster walks for boolean questions. Shared Whisper library minor3 keeps group/friend paths and local-realm guards; no new mandatory addon dependency. Rank, level and note authorization paths retain their existing checks.
 

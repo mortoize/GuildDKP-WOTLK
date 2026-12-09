@@ -1,6 +1,6 @@
 local _, A = ...
-A.title = "Mortoize's |cffd7b56dGuild|r|cff76b8e7DKP|r"
-A.version = "0.16.0-RC7"
+A.title = "|cff76b8e7Mortoize's|r |cffd7b56dGuildDKP|r"
+A.version = "0.16.1"
 
 function A.Number(value, minimum, maximum)
     local n = tonumber(value)
@@ -102,6 +102,7 @@ function A.ReserveDrop(settings, session, drop)
 end
 
 function A.StartRound(session, drop, mode, spec, price, now)
+    if A.IsCurrencyItem and A.IsCurrencyItem(drop.item)then return nil,"Az Emblem és a currency nem licitálható."end
     if session.round or drop.status ~= "WAIT" then return nil, "Már van futó kör vagy a loot nem indítható." end
     if mode ~= "DKP" and mode ~= "ROLL" or spec ~= "MS" and spec ~= "OS" then return nil, "Érvénytelen licitkör." end
     local opening,step=mode=='ROLL'and 0 or A.Number(price.opening,1),mode=='ROLL'and 0 or A.Number(price.step,1)

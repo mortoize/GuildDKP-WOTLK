@@ -32,10 +32,19 @@ end
 local function context()
  local r=A.ObserveRaidHistory();return r and A.ObservedHistory(),r
 end
+local function lastResult(raid,boss)
+ for index=#(raid.attempts or {}),1,-1 do
+  local entry=raid.attempts[index]
+  if entry.boss==boss then return entry.result,entry.endedAt end
+ end
+end
 function A.StartObservedBoss(boss,source,delay)
  if A.sim then return end
  local db,r=context();if not r then return end
  boss=A.HistoryBoss(r.name,boss);if not boss then return end
+ -- Residual boss auras/damage after a confirmed kill cannot open another pull.
+ -- An explicit DBM pull may still identify a real new encounter/instance reset.
+ if source=='COMBAT_LOG' and lastResult(r,boss)=='KILL' then return end
  if active.entry and active.raid==r and active.entry.boss==boss and not active.entry.result then
   if source=='DBM_Pull'then active.entry.dbm=true end;capture(active.entry);return active.entry
  end
@@ -54,12 +63,13 @@ function A.EndObservedBoss(boss,result,source)
  if not e then
   db,r=context();if not r or result~='KILL'then return end
   local key=r.id..'/'..boss;local last=recent[key]
-  if last and time()-last<30 then return end
+  if lastResult(r,boss)=='KILL' then return end
+  if last and time()-last.at<30 then return end
   e=A.StartObservedBoss(boss,source);if not e then return end
   e.pullUnknown=true;db,r=active.db,active.raid
  end
  capture(e);e.result=result;e.endedAt=time();e.duration=e.pullUnknown and nil or math.max(0,e.endedAt-e.startedAt);e.endSource=source;e.guidOwners=nil
- r.currentAttempt=nil;recent[r.id..'/'..boss]=time();active={};combatAt={};db.revision=(db.revision or 0)+1
+ r.currentAttempt=nil;recent[r.id..'/'..boss]={at=time(),result=result};active={};combatAt={};db.revision=(db.revision or 0)+1
  return e
 end
 function A.CurrentObservedBoss()return active.entry end
@@ -113,7 +123,7 @@ function A.ObservedBossTick()
  local fighting=false
  for _,m in pairs(A.GetRoster())do if m.unit and connected(m.unit)and UnitAffectingCombat(m.unit)then fighting=true;break end end
  if fighting then combatAt.quiet=nil
- else combatAt.quiet=combatAt.quiet or GetTime();if GetTime()-combatAt.quiet>=10 then A.EndObservedBoss(e.boss,'WIPE','RAID_COMBAT_ENDED')end end
+ else combatAt.quiet=combatAt.quiet or GetTime();if GetTime()-combatAt.quiet>=10 then A.EndObservedBoss(e.boss,'INTERRUPTED','RAID_COMBAT_ENDED')end end
 end
 function A.BossHistoryRows(filter,raidID,result)
  local db=A.ObservedHistory();local rows={};filter=(filter or ''):lower()

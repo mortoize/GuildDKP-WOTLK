@@ -3,6 +3,12 @@ local E = ElvUI[1]
 
 A.Difficulties = {"10 NM", "25 NM", "10 HC", "25 HC"}
 
+-- Original-client currency item IDs, also catalogued by our DataStore_Currencies.
+-- These are native receipt history, never auctionable raid equipment or tokens.
+local currencyItems={29434,45624,40752,47241,40753,49426,43228,20560,20559,43016,41596,29024,47395,42425,20558,43589,43307,44990,43308,37836}
+local currencies={};for _,id in ipairs(currencyItems)do currencies[id]=true end
+function A.IsCurrencyItem(value)return currencies[A.ItemID(value)]==true end
+
 function A.Label(item)
     local name, link = GetItemInfo(item)
     return link or name or "item:"..item
