@@ -29,7 +29,7 @@ UnitFactionGroup=function() return 'Alliance' end
 ''')
 a=l.table();l.globals().A=a
 for name in (SOURCE/'ElvUI_GuildDKP.toc').read_text().splitlines():
- if name.endswith('.lua'):load((SOURCE/name).read_text(encoding='utf-8-sig'),name,a)
+ if name.endswith('.lua'):load((SOURCE/name.replace('\\','/')).read_text(encoding='utf-8-sig'),name,a)
 l.execute('''
 checks=0
 function check(value,message) checks=checks+1;assert(value,message or ('check '..checks)) end
