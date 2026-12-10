@@ -1,3 +1,13 @@
 # Variaciones de elementos y sin disencantador
 
 La matriz de botín divide las rutas Normal/Heroic sólo para los elementos épicos por defecto. Poor/CommonX/UncommonX/RareX/Legendary utilizan una regla común; las rutas distintas anteriores siguen siendo visibles hasta que usted los reemplaza explícitamente con una regla común. La variante del artículo importa, no el jefe actual o la dificultad de instancia. Las variantes épicas desconocidas con diferentes rutas requieren clasificación manual. El desencantador no incluye ninguno. Sin desencantador disponible o elegible, DE loot se queda con la LM para una decisión manual posterior, en cero DKP. Esto no es desencantante ni una nueva subasta automática; la próxima subasta elegible puede continuar. La custodia se requiere un recibo real. Los artículos que no pueden ser desencantados no se transfieren como DE. El libro de botas común sigue siendo épico solo.
+
+## Loot distribution and original-item history
+
+Choose one of three distributions on Loot method and collection. Group Loot - free BOP Need: the LM Needs Epic BOE for the guild bank; members choose freely on Epic BOP, while the LM chooses Disenchant or Greed, without an addon auction. Group Loot - collect at LM: the LM Needs Epic BOE and BOP for a later addon ROLL. Master Loot - collect at LM: Epic BOE goes to the guild bank through the LM; Epic BOP is collected for later ROLL/DKP according to the item's Normal/Heroic route.
+
+In all three modes, disenchantable Uncommon/Rare equipment takes the DE route first. Group Loot uses native Disenchant when available, otherwise Greed at the LM. Master Loot sends it to the available eligible disenchanter, otherwise holds it at the LM. Materials belong to the guild bank; the addon neither casts Disenchant nor tracks materials or deposits. These modes use an Uncommon threshold. Automatic Pass is a separate personal opt-in and never applies to BOP in free BOP Need mode. Ambiguous legacy Group Loot profiles require an explicit distribution choice.
+
+The optional personal Loot log uses a configurable quality minimum and records only original disenchantable items. ROLL/DKP winner updates enrich the same original row. LM receipt creates no second winner row. Materials, currency and non-disenchantable items are excluded from this log; archived storage and financial audit remain intact. Ambiguous receipts for simultaneous identical copies require manual reconciliation.
+
+The updated ElvUI roll handler yields automation to DKP and reports manual clicks first. Older ElvUI autoRoll leaves affected green BOE rolls manual. BoP confirmation is accepted only for the matching locally submitted choice.

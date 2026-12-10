@@ -16,7 +16,7 @@ local function map(value,fn)
  for key,v in pairs(value)do if not fn(key,v)then return false end end;return true
 end
 local commonKeys='enabled onlineOnly splitPosting autoStart autoClose autoSuccess reviewBoss successBoss minHeroicBosses completionEnabled completionModes'
-local lootKeys='nativeMethod threshold autoCollect autoAward auctionStart seconds initialDelay noWinner earlyClose gearWarnings boeMode matrix mode spec countdown channels'
+local lootKeys='lootPolicyABI groupDistribution nativeMethod threshold autoCollect autoAward auctionStart seconds initialDelay noWinner earlyClose gearWarnings boeMode matrix mode spec countdown channels'
 function A.ConfigProfile(kind,value,strict)
  if not kinds[kind]or type(value)~='table'or not A.ConfigSafeTree(value)then return nil,'INVALID_CONFIG'end
  if value.needsReview then return nil,'PROFILE_REVIEW_REQUIRED'end

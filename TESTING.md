@@ -31,3 +31,13 @@ Shared InspectData snapshots/metrics reach GRM without a second inspect or forei
 
 
 Whisper help/bridge regressions: `python -B -X utf8 Development/test_whisper_outcomes.py`. `WHISPER_TEST_ARCHIVE` selects the exact candidate installer for these checks. These tests run isolated Lua5.1 and never send game/network messages.
+
+## Raid Loot / Premade release regressions (2026-12-10)
+
+`python Development/publication.py ci` runs these required checks, alongside all existing product and pinned-peer integration gates. Empty, skipped or failed mandatory checks block release.
+
+- `python -m unittest discover -s Development -p test_group_loot_policy.py`
+- `python -m unittest discover -s Development -p test_group_loot_runtime.py`
+- `python -m unittest discover -s Development -p test_loot_original_history.py`
+- `python -m unittest discover -s Development -p test_raid_loot_contract.py`
+- `python -m unittest discover -s Development -p test_elvui_loot_owner.py`

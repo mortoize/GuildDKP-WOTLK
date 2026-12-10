@@ -212,8 +212,12 @@ local function dkpBody(p)
  return group('DKP működési szabályok','DKP behavior policies',10,args)
 end
 local function lootBody(p)
- local args={method=select('Játék lootmódja','Native loot method',1,{KEEP=T('Meglévő megtartása','Keep existing'),group='Group Loot',master='Master Loot'},function()return p().nativeMethod end,function(v)p().nativeMethod=v end),
- threshold=select('Lootküszöb','Loot threshold',2,{[2]='Uncommon',[3]='Rare',[4]='Epic'},function()return p().threshold end,function(v)p().threshold=v end),
+ local args={method=select('Játék lootmódja','Native loot method',1,{KEEP=T('Meglévő megtartása','Keep existing'),group='Group Loot',master='Master Loot'},function()return p().nativeMethod end,function(v)p().nativeMethod=v;if v=='master'then p().lootPolicyABI=1 end end),
+ distribution=select('Loot elosztása','Loot distribution',1.5,{NATIVE_NEED=T('Group Loot - szabad BOP Need','Group Loot - free BOP Need'),COLLECT_LM=T('Group Loot - LM begyűjtés','Group Loot - collect at LM'),MASTER=T('Master Loot - LM begyűjtés','Master Loot - collect at LM')},function()return p().nativeMethod=='master'and p().lootPolicyABI==1 and 'MASTER'or p().groupDistribution end,function(v)
+  p().lootPolicyABI=1;p().nativeMethod=v=='MASTER'and 'master'or'group';p().groupDistribution=v~='MASTER'and v or nil;p().threshold=2;p().autoCollect=true
+  p().matrix[2]={NM='DE',HC='DE'};p().matrix[3]={NM='DE',HC='DE'};p().boeMode=v=='COLLECT_LM'and'AUCTION'or'GUILD_BANK'
+ end),
+ threshold=select('Lootküszöb','Loot threshold',2,{[2]='Uncommon',[3]='Rare',[4]='Epic'},function()return p().lootPolicyABI==1 and 2 or p().threshold end,function(v)p().threshold=v end),
  collect=toggle('Loot automatikus begyűjtése az LM-hez','Automatically collect loot for the LM',3,function()return p().autoCollect end,function(v)p().autoCollect=v end),
  award=toggle('Natív kiosztás automatikusan, ha jogosult és lehetséges','Automatically distribute native loot when eligible and possible',4,function()return p().autoAward end,function(v)p().autoAward=v end),
  pass=toggle('Saját Group Loot automatikus Pass (opt-in)','Automatically Pass own Group Loot (opt in)',5,function()return A.Prefs().autoPassToLM==true end,function(v)A.Prefs().autoPassToLM=v end),
@@ -229,7 +233,7 @@ local function lootBody(p)
  }
  for i,mode in ipairs({'DKP','MIXED','ROLL'})do local m=mode
   args['preset'..m]=run(m=='MIXED'and 'Normal ROLL / Heroic DKP'or 'Minden '..m,m=='MIXED'and 'Normal ROLL / Heroic DKP'or 'All '..m,14+i,function()
-   for q,row in pairs(p().matrix)do if q==4 or row.NM=='ROLL'or row.NM=='DKP'or row.HC=='ROLL'or row.HC=='DKP'then p().matrix[q]={NM=m=='DKP'and 'DKP'or 'ROLL',HC=m=='ROLL'and 'ROLL'or 'DKP'}end end;p().mode=m
+   for q,row in pairs(p().matrix)do if p().lootPolicyABI==1 and(q==2 or q==3)then p().matrix[q]={NM='DE',HC='DE'}elseif q==4 or row.NM=='ROLL'or row.NM=='DKP'or row.HC=='ROLL'or row.HC=='DKP'then p().matrix[q]={NM=m=='DKP'and 'DKP'or 'ROLL',HC=m=='ROLL'and 'ROLL'or 'DKP'}end end;p().mode=m
   end)
  end
  local qualities={[0]='Poor',[1]='Common',[2]='Uncommon',[3]='Rare',[4]='Epic',[5]='Legendary'}
@@ -247,14 +251,19 @@ local function lootBody(p)
   end
   if q~=4 then row.common=select('Minden itemváltozat','All item variants',4,choices,function()local r=p().matrix[quality];return r.NM==r.HC and r.NM or nil end,function(v)p().matrix[quality]={NM=v,HC=v};refresh()end)end
   args['quality'..q]=group(qualities[q],qualities[q],20+q,row,true)
+  if q==2 or q==3 then args['quality'..q].disabled=function()return p().lootPolicyABI==1 end end
+  if q==4 then args['quality'..q].disabled=function()return p().nativeMethod=='group'and p().groupDistribution=='NATIVE_NEED'and p().lootPolicyABI==1 end end
  end
- args.info=description('Ismeretlen itemmód kézi döntésre vár. A közös raidloot-napló továbbra is csak epic. Táskából a trade kézi játékosművelet.','Unknown item modes wait for manual classification. The shared raid loot log remains epic-only. Bag trades require a native player action.',30)
+ args.info=description('Az új módokban a disenchantolható Uncommon/Rare felszerelés mindig DE. Group LM begyűjtésnél az Epic BOE későbbi ROLL; a BOP az Epic mátrixot követi. Master Lootnál az Epic BOE guild bank. Szabad BOP Need esetén BOP-ra nincs addon aukció. A személyes Loot napló minőségi küszöbe külön állítható. Táskából a trade kézi játékosművelet.','New modes always route disenchantable Uncommon/Rare equipment to DE. Group collection uses later ROLL for Epic BOE and the Epic matrix for BOP. Master Loot sends Epic BOE to the guild bank. Free BOP Need has no addon auction for BOP. The personal Loot log has its own quality minimum. Bag trades require a native player action.',30)
  local pages={}
  local function page(key,hu,en,order,keys)
   local fields={};for _,name in ipairs(keys)do fields[name]=args[name];args[name]=nil end
   pages[key]=group(hu,en,order,fields);return fields
  end
- page('collection','Lootmód és begyűjtés','Loot method and collection',1,{'method','threshold','collect','award','pass'})
+ args.threshold.disabled=function()return p().lootPolicyABI==1 end
+ args.method.hidden=function()return p().lootPolicyABI==1 end
+ args.boe.disabled=function()return p().lootPolicyABI==1 end
+ page('collection','Lootmód és begyűjtés','Loot method and collection',1,{'distribution','method','threshold','collect','award','pass'})
  local routing=page('routing','Itemek útvonalai','Item routing',2,{'boe','presetDKP','presetMIXED','presetROLL','info'})
  for q=0,5 do local key='quality'..q;routing[key]=args[key];args[key]=nil end
  page('bidding','Licit és időzítés','Auctions and timing',3,{'start','delay','seconds','early','warnings'})

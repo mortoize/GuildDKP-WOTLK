@@ -196,9 +196,18 @@ function A.ValidateComponentProfile(kind,value)
   if not number('opening',1)or not number('step',1)or not number('decayPercent',0,100)or p.maximum>0 and p.maximum<p.opening then return nil,'INVALID_AMOUNT'end
  elseif kind=='loot'then
   if not({KEEP=true,group=true,master=true})[p.nativeMethod]or not({MANUAL=true,AFTER_BOSS=true,QUEUE=true})[p.auctionStart]then return nil,'INVALID_MODE'end
+  if p.groupDistribution~=nil and p.groupDistribution~='NATIVE_NEED'and p.groupDistribution~='COLLECT_LM'then return nil,'INVALID_MODE'end
+  if p.lootPolicyABI==1 then
+   if p.nativeMethod~='group'and p.nativeMethod~='master'then return nil,'SELECT_MODE'end
+   if p.nativeMethod=='group'and not p.groupDistribution then return nil,'SELECT_MODE'end
+   if p.threshold~=2 then return nil,'INVALID_AMOUNT'end
+  end
+  if p.groupDistribution~=nil and p.lootPolicyABI~=1 then return nil,'SELECT_MODE'end
+  if p.lootPolicyABI~=nil and p.lootPolicyABI~=1 then return nil,'INVALID_MODE'end
   if not number('threshold',2,4)or not number('seconds',5,300)or not number('initialDelay',0,120)then return nil,'INVALID_AMOUNT'end
   if type(p.matrix)~='table'then return nil,'INVALID_MODE'end
   for q=0,5 do if type(p.matrix[q])~='table'then return nil,'INVALID_MODE'end;for _,mode in ipairs({'NM','HC'})do if not A.ProfileActions[p.matrix[q][mode]]then return nil,'INVALID_MODE'end end end
+  if p.lootPolicyABI==1 then p.matrix[2]={NM='DE',HC='DE'};p.matrix[3]={NM='DE',HC='DE'}end
   p.autoCollect=p.autoCollect==true;p.autoAward=p.autoAward==true
  end
  return p

@@ -3,7 +3,7 @@
 ## SavedVariablesPerCharacter:, MortoizeLocale_ElvUI_GuildDKP
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dGuildDKP|r
 ## Notes: Raid loot, DKP, licit, foglalas es jatekbeli szimulacio.
-## Version: 0.16.1
+## Version: 0.16.2
 ## Dependencies: ElvUI, ElvUI_GearLens
 ## OptionalDeps: ElvUI_GRM, ElvUI_InspectData, AtlasLoot, MerfinAtlasLoot, DBM-Core, Skada
 ## SavedVariables: ElvUI_MortoizeGuildDKPDB
@@ -45,6 +45,7 @@ RaidLifecycle.lua
 RaidLootSetup.lua
 RaidBoE.lua
 LootRouting.lua
+GroupLootPolicy.lua
 EpicLedger.lua
 Administration.lua
 Backup.lua
@@ -72,10 +73,13 @@ Operations.lua
 ProfileSessions.lua
 ProfileLoot.lua
 ProfileOperations.lua
+GroupLoot.lua
+RaidLootAPI.lua
 ManagementHelp.lua
 UIGeometry.lua
 Sidekick.lua
 History.lua
+HistoryCanonical.lua
 EncounterHistory.lua
 RaidAutomation.lua
 FinanceAnnouncements.lua

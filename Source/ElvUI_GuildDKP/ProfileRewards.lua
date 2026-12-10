@@ -59,12 +59,14 @@ function A.ProfileNeedsFinance(bundle)
  if r.common.completionEnabled and((tonumber(r.modes.NM.finish)or 0)>0 or(tonumber(r.modes.HC.finish)or 0)>0)then return true end
  local c=bundle.consumables;if c and c.enabled then for _,g in pairs(c.groups)do for _,s in ipairs(g.stages)do if s.dkp>0 then return true end end end end
  local roles=bundle.roles;if roles and(roles.tankEnabled and roles.tank>0 or roles.healerEnabled and roles.healer>0)then return true end
+ if bundle.loot and bundle.loot.nativeMethod=='group'and bundle.loot.groupDistribution=='NATIVE_NEED'then return false end
  for _,row in pairs(bundle.loot and bundle.loot.matrix or {})do if row.NM=='DKP'or row.HC=='DKP'then return true end end
  return false
 end
 function A.InstallRaidProfileSnapshot(s,bundle)
  s.policy=A.Copy(bundle);s.configVersion=4;s.financial=A.ProfileNeedsFinance(bundle)
  s.lm=A.NormalizeLMPolicy(A.Copy(bundle.loot));s.lm.routingVersion=4;s.lm.flow='DEFER';s.lm.manualAuction=s.lm.auctionStart=='MANUAL'
+ s.lootPolicyABI=A.HasLootPolicy(s)and 1 or nil
  s.lm.opening=bundle.dkp and bundle.dkp.opening or 0;s.lm.step=bundle.dkp and bundle.dkp.step or 0;s.lm.maximum=bundle.dkp and bundle.dkp.maximum or 0
  s.rewardPolicy=A.Copy(bundle.raid.common);s.rewardPolicies={}
  for _,m in ipairs({'NM','HC'})do local p=A.Copy(bundle.raid.modes[m]);p.consumables={};p.bonuses={tank=0,healer=0};s.rewardPolicies[s.size..' '..m]=p end

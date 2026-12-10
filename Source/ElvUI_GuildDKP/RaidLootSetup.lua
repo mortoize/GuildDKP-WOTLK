@@ -12,6 +12,16 @@ function A.RaidLootMasterValues()
  for key,r in pairs(A.GetRoster()) do values[key]=r.name end
  return values
 end
+function A.ApplyNativeRaidLoot(method,target,threshold)
+ if not A.CanConfigureRaidLoot()or A.sim or InCombatLockdown and InCombatLockdown()then return nil,'NO_AUTHORITY'end
+ if method~='group'and method~='master'then return nil,'INVALID_MODE'end
+ if not SetLootMethod or not SetLootThreshold then return nil,'NO_API'end
+ local member=A.GetRoster()[A.Name(target)]
+ if method=='master'and not member then return nil,'NO_RECIPIENT'end
+ local ok=method=='master'and pcall(SetLootMethod,'master',member.name)or method=='group'and pcall(SetLootMethod,'group')
+ if ok then ok=pcall(SetLootThreshold,threshold or 2)end
+ return ok,not ok and 'WRITE_REJECTED'or nil
+end
 function A.ConfigureRaidLoot(target)
  if not A.CanConfigureRaidLoot() then return false,'A játékbeli lootbeállítást csak a raidvezető módosíthatja.' end
  if InCombatLockdown and InCombatLockdown() then return false,'A lootbeállítás harc után módosítható.' end
@@ -19,6 +29,7 @@ function A.ConfigureRaidLoot(target)
  local name=target or s and s.roles and s.roles.lm or current or leader()
  local member=A.GetRoster()[A.Name(name)]
  if not member then return false,'A kijelölt Loot Master nincs a raidben.' end
+ if s and s.lm and s.policy then return A.ApplyNativeRaidLoot(s.lm.nativeMethod=='KEEP'and GetLootMethod()or s.lm.nativeMethod,member.name,s.lm.threshold)end
  if not SetLootMethod or not SetLootThreshold then return false,'A kliens lootbeállító API-ja nem érhető el.' end
  if not current or A.Name(current)~=A.Name(name) then
   local ok=pcall(SetLootMethod,'master',member.name)

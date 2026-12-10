@@ -51,7 +51,7 @@ end
 function A.RaidSessionDescriptor(s)
  local out={}
  for _,key in ipairs({'id','host','name','difficulty','protocol','configVersion','roles','size','mixedDifficulty','templateID','templateName',
-  'lm','rewardPolicy','rewardPolicies','phase','successBoss','autoSuccess','startedAt','active','rewardsClosed','monitoringClosed','financeReleased','members','policy','financial','auctionQueue','nativeLootSetup'}) do out[key]=A.Copy(s[key]) end
+  'lm','rewardPolicy','rewardPolicies','phase','successBoss','autoSuccess','startedAt','active','rewardsClosed','monitoringClosed','financeReleased','members','policy','financial','auctionQueue','nativeLootSetup','lootPolicyABI'}) do out[key]=A.Copy(s[key]) end
  out.roster=A.Copy(A.GetRoster());out.drops={};out.revision=s.revision;out.serial=s.serial or 0;out.lootPresent=#s.drops>0
  out.activeAuction=s.round and {id=s.round.id,phase=s.round.phase} or nil
  return out
@@ -75,7 +75,7 @@ function A.BeginRaidTemplate(id,roles,overrides,resolved)
  local grant=A.book.roleGrant
  if not A.VerifiedController(A.Viewer()) and not (grant and A.Name(grant.rl)==rl and A.Name(grant.lm)==lm and A.GetRoster()[A.Name(grant.by)]) then return nil,'ROLE_GRANT_REQUIRED' end
  local raid,size,kind=A.LMInstance();if kind=='raid'and(raid~=t.raid or not size or size:match('^%d+')~=t.size)then return nil,'WRONG_INSTANCE' end
- local ready,peerError=A.ProfilePeerReady(lm);if not ready then return nil,peerError end
+ local ready,peerError=A.ProfilePeerReady(lm,A.HasLootPolicy({lm=bundle.loot}));if not ready then return nil,peerError end
  A.book.raidSerial=(A.book.raidSerial or 0)+1
  local epoch=grant and grant.epoch or rl..':'..time()..':'..A.book.raidSerial
  local s=A.Session('RAID:'..rl..':'..time()..':'..A.book.raidSerial,roster[lm].name,t.raid,t.size,roster)
@@ -90,7 +90,7 @@ function A.BeginRaidTemplate(id,roles,overrides,resolved)
  A.session=s;A.book.live=s;A.book.raids[s.id]=s
  if A.InitializeConsumptionInventory then A.InitializeConsumptionInventory() end
  A.book.roleBalances={};A.reply=nil;A.pending=nil;A.roundAuto=nil
- send('RAID_SESSION',A.RaidSessionDescriptor(s))
+ send(s.lootPolicyABI==1 and 'LOOT_POLICY_SESSION'or'RAID_SESSION',A.RaidSessionDescriptor(s))
  A.PublishFinanceSnapshot()
  if A.IsHost() then A.Publish(nil,nil,true) end
  if A.Refresh then A.Refresh() end
@@ -281,7 +281,7 @@ local discoveries={}
 local function discover(s,target)
  if not s or me()~=A.Name(s.roles.rl) or not A.GetRoster()[A.Name(target)] then return end
  local key=A.Name(target);if GetTime()-(discoveries[key] or -100)<1 then return end;discoveries[key]=GetTime();A.book.addonPeers[key]=true
- send('RAID_SESSION',A.RaidSessionDescriptor(s),target)
+ send(s.lootPolicyABI==1 and 'LOOT_POLICY_SESSION'or'RAID_SESSION',A.RaidSessionDescriptor(s),target)
  local grant=A.book.roleGrant
  if not A.VerifiedController(A.Viewer()) and grant and A.GetRoster()[A.Name(grant.by)] then
   send('ROLE_PROOF_REQUEST',{session=s.id,epoch=s.roles.epoch,requester=target},grant.by)
@@ -316,7 +316,9 @@ function A.HandleRoleProtocol(kind,d,channel,sender)
    if channel=='WHISPER' then send('SESSION_REQUEST',{session=d.session,epoch=d.epoch,requester=A.Viewer()},d.rl) end
   end
   return true
- elseif kind=='RAID_SESSION' then
+ elseif kind=='RAID_SESSION' or kind=='LOOT_POLICY_SESSION' then
+   if kind=='LOOT_POLICY_SESSION'and(type(d)~='table'or d.lootPolicyABI~=1)then return true end
+   if kind=='RAID_SESSION'and type(d)=='table'and(d.lootPolicyABI==1 or s and s.lootPolicyABI==1)then return true end
   if channel~='RAID' and channel~='WHISPER' or type(d)~='table' or d.protocol~=3 or type(d.roles)~='table' or type(d.id)~='string' then return true end
   if key~=A.Name(d.roles.rl) or not A.GetRoster()[key] or not A.GetRoster()[A.Name(d.roles.lm)] or A.Name(d.host)~=A.Name(d.roles.lm) then return true end
   local grant=A.book.roleGrant

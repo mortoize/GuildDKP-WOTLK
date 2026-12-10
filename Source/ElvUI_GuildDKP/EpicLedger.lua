@@ -37,7 +37,7 @@ function A.PublicEpicDrop(d)
  local out={}
  for _,key in ipairs({'id','item','label','boss','source','status','winner','cost','difficulty','quantity','quality','custody','custodian',
   'disposition','observedAt','receivedAt','deliveredAt','origin','lootMode','heldId','noWinner','provenance','ledgerRevision','raidSession','auctionContext','confirmedCustodian',
-  'manualDecision','manualAllocation','closure','classification','bossBatch','inspectionComplete','receiptProof','routeOverride'}) do out[key]=A.Copy(d[key]) end
+  'manualDecision','manualAllocation','closure','classification','bossBatch','inspectionComplete','receiptProof','routeOverride','nativeBOP','logDisenchantable','nativeOnly','nativeCompleted'}) do out[key]=A.Copy(d[key]) end
  if d.reserve then out.reserve={character=d.reserve.character,cost=d.reserve.cost,note=d.reserve.note,blocked=d.reserve.blocked,auto=d.reserve.auto} end
  if d.pending then out.deliveryPending=true;out.deliveryError=d.pending.error;out.receiptConfirmed=d.pending.received end
  if d.custodyPending then out.collecting=d.custodyPending.target end
@@ -239,9 +239,17 @@ function A.ConfirmLMCustody(id,name,dropID,proof)
  end
  return ok
 end
+local deferredReceipts={}
 function A.ObserveEpicReceipt(id,name,text,quantity)
+ if A.IsDisenchantMaterial(id)then return false end
  if A.IsCurrencyItem(id)then return false end -- History.lua retains the native receipt.
  local s=A.Active();local quality=select(3,GetItemInfo(id))
+ if A.HasLootPolicy(s)and(A.sim or not A.LMContextValid(s))then return false end
+ if modern(s)and A.IsHost()and not quality then
+  for i=#deferredReceipts,1,-1 do if GetTime()-deferredReceipts[i].at>30 then table.remove(deferredReceipts,i)end end
+  if #deferredReceipts<32 then deferredReceipts[#deferredReceipts+1]={id=id,name=name,text=text,quantity=quantity,session=s.id,epoch=s.roles.epoch,at=GetTime()}end
+  return false
+ end
  if not modern(s)or not A.IsHost()or quality~=4 and not(s.policy and quality and A.ProfileTrackQuality(s,quality))then return false end
  if not A.GetRoster()[A.Name(name)] then return false end
  for _,d in ipairs(s.drops)do
@@ -260,7 +268,9 @@ function A.ObserveEpicReceipt(id,name,text,quantity)
  local method=GetLootMethod()
  if method=='group' then
   local d
-  for _,row in ipairs(s.drops) do if row.item==id and not row.custody and not row.pending and not row.custodyPending then d=row;break end end
+  for _,row in ipairs(s.drops) do if row.item==id and not row.custody and not row.pending and not row.custodyPending and row.status~='AWARDED'and(row.status~='CLOSED'or row.nativeOnly and not row.receiptProof)then
+   if d then s.receiptAmbiguity={item=id,recipient=name,quantity=quantity,at=time()};return false end;d=row
+  end end
   if not d then
    d=A.Drop(s,id,A.Label(id),'Group Loot',A.Category(id));d.quality=quality;d.quantity=quantity or 1;d.raidSession=s.id;d.observedAt=time();d.provenance='GROUP_RECEIPT';A.ReserveDrop(A.Prefs(),s,d)
   end
@@ -268,7 +278,12 @@ function A.ObserveEpicReceipt(id,name,text,quantity)
    d.custodian=name;d.custody=A.Name(name)==A.Name(s.roles.lm) and 'LM' or 'RAID_MEMBER';d.receivedAt=time();d.receiptProof='CHAT_MSG_LOOT';d.slot=nil;d.window=nil
    d.confirmedCustodian=name
    d.origin={raid=s.name,difficulty=d.difficulty or s.difficulty,boss=d.boss,session=s.id}
-   if d.custody=='LM' then d.heldId=d.id;A.ActiveBook().heldLoot=A.ActiveBook().heldLoot or {};A.ActiveBook().heldLoot[d.id]=A.Copy(d) end
+   local route=A.MandatoryLootRoute(s,d)
+   if A.HasLootPolicy(s)and(route=='NATIVE'or route=='DE'or route=='GUILD_BANK')then
+    d.nativeOnly=true;d.status='CLOSED';d.disposition=route=='DE'and'DE_PENDING'or route;d.closedAt=time()
+    if route=='GUILD_BANK'and d.custody=='LM'then d.guildBank=true;d.custody='GUILD_BANK'end
+   end
+   if d.custody=='LM'and not d.nativeOnly then d.heldId=d.id;A.ActiveBook().heldLoot=A.ActiveBook().heldLoot or {};A.ActiveBook().heldLoot[d.id]=A.Copy(d) end
    A.Touch(s);A.Publish(d);return true
   end
  end
@@ -322,7 +337,7 @@ function A.HandleRoleProtocol(kind,d,channel,sender)
  end
  return previous(kind,d,channel,sender)
 end
-local frame=CreateFrame('Frame');frame:RegisterEvent('START_LOOT_ROLL');frame:RegisterEvent('GET_ITEM_INFO_RECEIVED')
+local frame=CreateFrame('Frame');frame:RegisterEvent('GET_ITEM_INFO_RECEIVED')
 frame:RegisterEvent('LOOT_SLOT_CLEARED')
 frame:SetScript('OnEvent',function(_,event,rollID)
  if event=='LOOT_SLOT_CLEARED' then
@@ -333,16 +348,12 @@ frame:SetScript('OnEvent',function(_,event,rollID)
   end
   return
  end
- if event=='GET_ITEM_INFO_RECEIVED' then if A.IsHost() then A.CaptureLMLoot() end;return end
- local s=A.Active();if not modern(s) or not s.active or not A.LMContextValid(s) or GetLootMethod()~='group' then return end
- local link=GetLootRollItemLink and GetLootRollItemLink(rollID);local id=A.ItemID(link)
- if not id then return end
- if A.IsCurrencyItem(id)then return end
- local quality=select(3,GetItemInfo(id));if quality~=4 and not(s.policy and quality and A.ProfileTrackQuality(s,quality))then return end
- if s.policy then local d={item=id,quality=quality};if A.ProfileLootAction(s,d)=='IGNORE'then return end end
- if A.IsHost() and s.lm.autoCollect then
-  local canNeed=select(6,GetLootRollItemInfo(rollID));if canNeed then RollOnLoot(rollID,1) end
- elseif A.Prefs().autoPassToLM==true and A.Name(s.roles.lm)~=A.Name(A.Viewer()) then RollOnLoot(rollID,0) end
+ if event=='GET_ITEM_INFO_RECEIVED' then
+  local todo=deferredReceipts;deferredReceipts={};local s=A.Active()
+  for _,r in ipairs(todo)do if s and s.id==r.session and s.roles.epoch==r.epoch and GetTime()-r.at<=30 and GetItemInfo(r.id)then A.ObserveEpicReceipt(r.id,r.name,r.text,r.quantity)else if GetTime()-r.at<=30 and s and s.id==r.session and s.roles.epoch==r.epoch then deferredReceipts[#deferredReceipts+1]=r end end end
+  if A.IsHost()then A.CaptureLMLoot()end;return
+ end
+
 end)
 
 -- The LM selects the exact ledger copy, then places the item in the native trade UI.

@@ -1,3 +1,13 @@
 # Itemváltozatok és disenchanter nélkül
 
 A lootmátrix alapból csak Epic itemekhez mutat külön Normal/Heroic útvonalat. Poor/Common/Uncommon/Rare/Legendary közös szabályt kap; a régi eltérő Normal/Heroic beállítások megőrizve láthatók, amíg kézzel közösre nem állítod. Az item saját változata számít, nem a boss vagy az instance pillanatnyi módja. Eltérő Epic útvonalaknál az ismeretlen itemmód kézi döntést kér. A Disenchanter választó Nincs állapotot is enged. Nincs, offline vagy kiosztásra nem jogosult disenchanter esetén a DE-loot az LM-nél marad későbbi kézi döntésre, 0 DKP-val. Ez nem Disenchant és nem új automatikus licit; a következő jogosult licit haladhat. Az LM-nél tárolás csak a tényleges átvétel után igazolt. Nem bontható itemet nem adunk DE-ként tovább. A közös raidloot-napló továbbra csak epic.
+
+## Loot elosztása és az eredeti item naplója
+
+A Lootmód és begyűjtés oldalon három működés választható. Group Loot - szabad BOP Need: Epic BOE esetén az LM Needel a guild bank számára; Epic BOP esetén a tagok szabadon döntenek, az LM Disenchantot vagy Greedet választ, és nincs addon ROLL/DKP. Group Loot - LM begyűjtés: az Epic BOE és BOP is az LM-hez kerül Needdel, későbbi addon ROLL-ra. Master Loot - LM begyűjtés: az Epic BOE a guild bank számára, az Epic BOP későbbi ROLL/DKP-ra kerül az LM-hez az item Normal/Heroic útvonala szerint.
+
+Mindhárom módban a nem Epic, disenchantolható Uncommon/Rare felszerelés DE-útvonala az elsődleges. Group Loot alatt az LM Disenchantot választ, ha elérhető, egyébként Greedet. Master Loot alatt az elérhető és jogosult disenchanter kapja, hiányában az LM tárolja. Az alapanyag a guild bankba kerül; az addon nem castol Disenchantot és nem követi az alapanyagokat vagy a bankbetétet. Az új módok lootküszöbe Uncommon. A többi tag automatikus Pass-a saját, külön bekapcsolható beállítás; szabad BOP Need esetén BOP-ra nem alkalmazódik. Régi, nem egyértelmű Group Loot profilnál válassz elosztást.
+
+A személyes Loot napló minőségi küszöbe állítható. Csak az eredeti, disenchantolható item jelenik meg; a végső ROLL/DKP-nyertes ugyanazt a sort frissíti. Az LM átvétele nem egy második nyertes. DE-alapanyag, currency és nem disenchantolható item nem kerül ebbe a naplóba. A korábbi tárolt adatok és pénzügyi audit megmaradnak. Két egyszerre rollolt, azonos item bizonytalan átvételét a rendszer kézi egyeztetésre hagyja.
+
+A friss ElvUI rollkezelő átadja az automatizálást a DKP-nak, a kézi kattintást pedig jelzi neki. Régebbi, automatikusan rolloló ElvUI esetén az érintett zöld BOE kézi választásra marad. A BoP-megerősítés csak a saját, már elküldött választáshoz fogadható el.

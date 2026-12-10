@@ -5,6 +5,7 @@ function A.ProfilePhysicalLootVerified(s,d)
  return configured(s)and d and w and d.slot and d.window==w.id and w.slots[d.slot]==d and A.LMContextValid(s)and A.ItemID(GetLootSlotLink(d.slot))==d.item or false
 end
 function A.ProfileTrackQuality(s,q)
+ if A.HasLootPolicy(s)and(q==2 or q==3)then return true end
  if q==4 then return true end
  local r=s.lm.matrix and s.lm.matrix[q];return r and(r.NM~='IGNORE'or r.HC~='IGNORE')or false
 end
@@ -15,6 +16,8 @@ function A.LMProcessingRows(s)
 end
 function A.ProfileLootAction(s,d)
  if A.IsCurrencyItem(d.item)then return 'IGNORE'end
+ local mandatory,why=A.MandatoryLootRoute(s,d)
+ if mandatory then return mandatory end;if why=='WAIT_ITEM_INFO'then return nil end
  if d.reserve then return 'RESERVE'end
  if s.lm.boeMode=='GUILD_BANK'then local b=A.RaidBoEAction(d,s.lm);if b==nil then return nil end;if b=='GUILD_BANK'then return b end end
  if d.noWinner then return s.lm.noWinner=='DE'and 'DE'or 'MANUAL'end
@@ -38,6 +41,7 @@ function A.Transfer(drop,automatic)
  return transfer(drop,automatic)
 end
 function A.ProfileCollectDrop(s,d)
+ if A.sim then return false end
  if not A.IsHost()or d.custody or d.pending or d.custodyPending or d.status=='AWARDED'or d.status=='CLOSED'then return false end
  local action=A.ProfileLootAction(s,d)
  if action=='RESERVE'then if d.reserve.auto and not d.reserve.blocked then A.ObserveResultAuthorization(s);return A.Transfer(d,true)end;return false end
@@ -153,7 +157,7 @@ function A.ProfileLootQueueTick(s)
    local inScope=q.mode~='AFTER_BOSS'or q.manualScope or batch and batch.inspected
    if inScope then
     local action=A.ProfileLootAction(s,d)
-    if action=='IGNORE'or action=='HOLD'or action=='GUILD_BANK'or action=='DE'then
+    if action=='NATIVE'or action=='IGNORE'or action=='HOLD'or action=='GUILD_BANK'or action=='DE'then
      -- Collection is independent. These routes never become auctions.
     elseif d.reserve then q.reason='RESERVATION';return
     elseif not action then q.reason='WAIT_ITEM_INFO';return

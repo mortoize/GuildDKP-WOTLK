@@ -1,6 +1,6 @@
 # ElvUI_GuildDKP
 
-> Documentation for version `0.16.1` (stable release).
+> Documentation for version `0.16.2` (stable release).
 
 ## Support development
 

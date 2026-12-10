@@ -12948,6 +12948,54 @@
       "koKR": "sent/expired/invalidated/failed: ",
       "zhCN": "sent/expired/invalidated/failed: ",
       "zhTW": "sent/expired/invalidated/failed: "
+    },
+    "RAID_LOOT_75E4367825": {
+      "enUS": "Loot distribution",
+      "huHU": "Loot elosztása",
+      "deDE": "Loot distribution",
+      "frFR": "Loot distribution",
+      "esES": "Loot distribution",
+      "esMX": "Loot distribution",
+      "ruRU": "Loot distribution",
+      "koKR": "Loot distribution",
+      "zhCN": "Loot distribution",
+      "zhTW": "Loot distribution"
+    },
+    "RAID_LOOT_819A491508": {
+      "enUS": "Group Loot - free BOP Need",
+      "huHU": "Group Loot - szabad BOP Need",
+      "deDE": "Group Loot - free BOP Need",
+      "frFR": "Group Loot - free BOP Need",
+      "esES": "Group Loot - free BOP Need",
+      "esMX": "Group Loot - free BOP Need",
+      "ruRU": "Group Loot - free BOP Need",
+      "koKR": "Group Loot - free BOP Need",
+      "zhCN": "Group Loot - free BOP Need",
+      "zhTW": "Group Loot - free BOP Need"
+    },
+    "RAID_LOOT_217B76E2DB": {
+      "enUS": "Group Loot - collect at LM",
+      "huHU": "Group Loot - LM begyűjtés",
+      "deDE": "Group Loot - collect at LM",
+      "frFR": "Group Loot - collect at LM",
+      "esES": "Group Loot - collect at LM",
+      "esMX": "Group Loot - collect at LM",
+      "ruRU": "Group Loot - collect at LM",
+      "koKR": "Group Loot - collect at LM",
+      "zhCN": "Group Loot - collect at LM",
+      "zhTW": "Group Loot - collect at LM"
+    },
+    "RAID_LOOT_B63EC0A11F": {
+      "enUS": "Master Loot - collect at LM",
+      "huHU": "Master Loot - LM begyűjtés",
+      "deDE": "Master Loot - collect at LM",
+      "frFR": "Master Loot - collect at LM",
+      "esES": "Master Loot - collect at LM",
+      "esMX": "Master Loot - collect at LM",
+      "ruRU": "Master Loot - collect at LM",
+      "koKR": "Master Loot - collect at LM",
+      "zhCN": "Master Loot - collect at LM",
+      "zhTW": "Master Loot - collect at LM"
     }
   },
   "sourceIndex": {
@@ -15073,7 +15121,15 @@
     "Output queue: ": "WHISPER_AEF6AA0218DC",
     "Válaszsor: ": "WHISPER_AEF6AA0218DC",
     "sent/expired/invalidated/failed: ": "WHISPER_3E1EEE8B5979",
-    "elküldött/lejárt/érvénytelenített/hibás: ": "WHISPER_3E1EEE8B5979"
+    "elküldött/lejárt/érvénytelenített/hibás: ": "WHISPER_3E1EEE8B5979",
+    "Loot distribution": "RAID_LOOT_75E4367825",
+    "Loot elosztása": "RAID_LOOT_75E4367825",
+    "Group Loot - free BOP Need": "RAID_LOOT_819A491508",
+    "Group Loot - szabad BOP Need": "RAID_LOOT_819A491508",
+    "Group Loot - collect at LM": "RAID_LOOT_217B76E2DB",
+    "Group Loot - LM begyűjtés": "RAID_LOOT_217B76E2DB",
+    "Master Loot - collect at LM": "RAID_LOOT_B63EC0A11F",
+    "Master Loot - LM begyűjtés": "RAID_LOOT_B63EC0A11F"
   },
   "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency. Expanded whisper help: authored HU/EN; new untranslated entries use explicit English fallback; existing translations and source aliases retained.",
   "reviewed_hungarian": [
@@ -15112,6 +15168,10 @@
     "THIS_ITEM_HAS_NO_CONFIRMED_RECIPIENT_C431F777",
     "WAITING_FOR_RL_FUNDING_APPROVAL_ITEM_DELIVERY_HAS_NO_9DA967EA",
     "WHICH_ITEMS_SHOULD_BE_PROCESSED_EB781092",
-    "Z_LD_K_K_ALAPB_L_DE_EPIC_LEGENDARY_ALAPB_L_LICIT_ROL_5FDB4C62"
+    "Z_LD_K_K_ALAPB_L_DE_EPIC_LEGENDARY_ALAPB_L_LICIT_ROL_5FDB4C62",
+    "RAID_LOOT_75E4367825",
+    "RAID_LOOT_819A491508",
+    "RAID_LOOT_217B76E2DB",
+    "RAID_LOOT_B63EC0A11F"
   ]
 }

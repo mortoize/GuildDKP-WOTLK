@@ -40,6 +40,7 @@ function A.RaidBoEAction(drop,policy)
 end
 function A.GuildBankBoEProtected(drop)
  if drop.guildBank then return true end
+ if A.HasLootPolicy and A.HasLootPolicy(A.Active())then return A.MandatoryLootRoute(A.Active(),drop)=='GUILD_BANK'end
  local s=A.Active();if not s or not s.lm or s.lm.boeMode~='GUILD_BANK' then return false end
  local action=A.RaidBoEAction(drop,s.lm)
  if action==nil then return nil end

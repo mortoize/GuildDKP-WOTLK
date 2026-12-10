@@ -1,6 +1,6 @@
 # ElvUI_GuildDKP — Magyar
 
-> A `0.16.1` verzió dokumentációja (stabil kiadás).
+> A `0.16.2` verzió dokumentációja (stabil kiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Szerepek és indítás](management-roles.md)

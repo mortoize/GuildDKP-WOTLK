@@ -153,6 +153,36 @@ def history_vm(files):
 
 
 class ReleaseIntegrationContracts(unittest.TestCase):
+    def test_raid_loot_optional_bridge_preserves_plan_and_native_writer_in_both_load_orders(self):
+        provider='ElvUI_GuildDKP/RaidLootAPI.lua'in self.files
+        consumer='Mortoizes_RaidCooldowns/DKPLootBridge.lua'in self.files
+        for before in (False,True):
+            with self.subTest(provider_first=before):
+                v=mrc_vm(self.files)
+                v.execute("""NativeWrites=0;SetLootMethod=function()NativeWrites=NativeWrites+1 end;SetLootThreshold=SetLootMethod
+                GetLootMethod=function()return 'group'end;GetLootThreshold=function()return 2 end
+                A={book={},settings={},Name=function(n)return tostring(n):lower()end,Copy=function(x)local function c(t)if type(t)~='table'then return t end;local o={};for k,v in pairs(t)do o[k]=c(v)end;return o end;return c(x)end,
+                GetRoster=function()return {leader={name='Leader',guid='GUID-L'}}end,LMContextValid=function()return true end,ProfileTick=function()end}
+                Raid={id='raid',name='ICC',size=10,protocol=3,active=true,rolesAccepted=true,roles={rl='Leader',lm='Leader',epoch='e'},lm={lootPolicyABI=1,nativeMethod='group',groupDistribution='COLLECT_LM',threshold=2,revision=1}}
+                A.Active=function()return Raid end
+                Plan={id='p',guild=M:ManagementGuildKey(),raid='ICC',size=10,slots={{characterName='Leader',lootMaster=false},{characterName='Other',lootMaster=true}}}
+                """)
+                def load_provider():
+                    if provider:
+                        for f in ('GroupLootPolicy.lua','RaidLootAPI.lua'):
+                            v.execute(text(self.files,'ElvUI_GuildDKP',f),'ElvUI_GuildDKP',v.globals().A)
+                if before:load_provider()
+                if consumer:v.execute(text(self.files,'Mortoizes_RaidCooldowns','DKPLootBridge.lua'))
+                if not before:load_provider()
+                if provider and consumer:
+                    v.execute("local c=assert(M:PremadeLootContext(Plan));assert(c.lm=='Leader'and c.desiredMethod=='group');local run={plan=Plan};M:RefreshPremadeLoot(run);assert(run.lootStatus=='APPLIED'and run.effectiveLM=='Leader');c.lm='X';assert(MortoizeGuildDKPRaidLootAPI.GetContext().lm=='Leader');assert(not Plan.slots[1].lootMaster and Plan.slots[2].lootMaster);MortoizeGuildDKPRaidLootAPI=nil;M:RefreshPremadeLoot(run);assert(not run.effectiveLM and run.lootStatus=='UNAVAILABLE')")
+                elif consumer:
+                    v.execute("assert(select(2,M:PremadeLootContext(Plan))=='UNAVAILABLE');assert(not Plan.slots[1].lootMaster and Plan.slots[2].lootMaster)")
+                else:
+                    self.assertTrue(v.eval("type(M.ApplyPremadeRaidRoles)=='function'"))
+                    if provider:self.assertEqual(1,v.eval('MortoizeGuildDKPRaidLootAPI.GetCapabilities().context'))
+                self.assertEqual(0,v.eval('NativeWrites'))
+
     files = None
     external = None
     subject = None
@@ -522,6 +552,8 @@ SHARED_TEST = 'test_shared_gear_metrics_reach_grm_and_public_note_without_anothe
 
 
 def contract_subjects(name):
+    if name=='test_raid_loot_optional_bridge_preserves_plan_and_native_writer_in_both_load_orders':
+        return {'ElvUI_GuildDKP','Mortoizes_RaidCooldowns'}
     whisper_extensions={
         'test_whisper_optional_capabilities_keep_legacy_help_and_deliver_outcome_burst':set(WHISPER),
         'test_whisper_grm_class_catalogue_and_exact_gs_reach_native_request_owner':{'ElvUI_GRM'},
@@ -576,6 +608,8 @@ def input_products(subject=None):
         return products
     needed={subject}
     for name in contract_names(subject):
+        if name=='test_raid_loot_optional_bridge_preserves_plan_and_native_writer_in_both_load_orders':
+            needed.update({'ElvUI_GuildDKP','Mortoizes_RaidCooldowns'});continue
         if name == ARCHITECTURE_TEST:
             continue
         if name.startswith('test_guilddkp_'):

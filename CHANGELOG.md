@@ -1,3 +1,7 @@
+## 0.16.2 - 2026-12-10
+
+Correct Group Loot free-choice and LM-collection modes, Master Loot collection, non-Epic disenchant priority and original-item loot history. Exact roll ownership and BoP confirmation tracking prevent competing auto-rolls and stale bars. Exposes optional read-only raid-loot capabilities for Premade and ElvUI. New policy, runtime, history and interoperability regressions are mandatory CI checks. Original WoW 3.3.5a (12340), Lua 5.1. Offline regression evidence is separate from native raid/combat/render acceptance.
+
 ## 0.16.1 - 2026-12-09
 
 Stable release of the latest maintained 0.16.0-RC12 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.

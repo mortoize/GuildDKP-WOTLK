@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_GuildDKP",
   "repository": "mortoize/GuildDKP-WOTLK",
-  "version": "0.16.1",
-  "previous_version": "0.16.0-RC11",
+  "version": "0.16.2",
+  "previous_version": "0.16.1",
   "roots": [
     "ElvUI_GuildDKP",
     "ElvUI_GuildDKP_Documentation"
@@ -331,7 +331,11 @@
     "ElvUI_GuildDKP/docs/zhTW/management-sharing.md": "docs/zhTW/management-sharing.md",
     "ElvUI_GuildDKP/docs/zhTW/management-test.md": "docs/zhTW/management-test.md",
     "ElvUI_GuildDKP_Documentation/ElvUI_GuildDKP_Documentation.toc": "Source/ElvUI_GuildDKP_Documentation/ElvUI_GuildDKP_Documentation.toc",
-    "ElvUI_GuildDKP_Documentation/GuideData.lua": "Source/ElvUI_GuildDKP_Documentation/GuideData.lua"
+    "ElvUI_GuildDKP_Documentation/GuideData.lua": "Source/ElvUI_GuildDKP_Documentation/GuideData.lua",
+    "ElvUI_GuildDKP/GroupLootPolicy.lua": "Source/ElvUI_GuildDKP/GroupLootPolicy.lua",
+    "ElvUI_GuildDKP/GroupLoot.lua": "Source/ElvUI_GuildDKP/GroupLoot.lua",
+    "ElvUI_GuildDKP/RaidLootAPI.lua": "Source/ElvUI_GuildDKP/RaidLootAPI.lua",
+    "ElvUI_GuildDKP/HistoryCanonical.lua": "Source/ElvUI_GuildDKP/HistoryCanonical.lua"
   },
   "tests": [
     [
@@ -415,6 +419,84 @@
     ],
     [
       "Development/test_whisper_outcomes.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_group_loot_policy.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_group_loot_runtime.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_loot_original_history.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_raid_loot_contract.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_elvui_loot_owner.py"
+    ],
+    [
+      "Development/test_profile_composition.py"
+    ],
+    [
+      "Development/test_profile_controls.py"
+    ],
+    [
+      "Development/test_profile_editor_recovery.py"
+    ],
+    [
+      "Development/test_profile_inputs.py"
+    ],
+    [
+      "Development/test_profile_loot.py"
+    ],
+    [
+      "Development/test_profile_rewards.py"
+    ],
+    [
+      "Development/test_profile_row_layout.py"
+    ],
+    [
+      "Development/test_profile_sessions.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_comm_guard.py"
     ]
   ],
   "ci_dependencies": [
@@ -425,7 +507,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "release_notes": "Correct Group Loot free-choice and LM-collection modes, Master Loot collection, non-Epic disenchant priority and original-item loot history. Exact roll ownership and BoP confirmation tracking prevent competing auto-rolls and stale bars. Exposes optional read-only raid-loot capabilities for Premade and ElvUI. New policy, runtime, history and interoperability regressions are mandatory CI checks. Original WoW 3.3.5a (12340), Lua 5.1. Offline regression evidence is separate from native raid/combat/render acceptance.",
   "previous_local_candidate": "0.16.0-RC2",
   "integration": {
     "required": true,

@@ -182,7 +182,7 @@ local function statisticsIndex()
  local out={book=book,raids=book.raids,revision=book.revision,lootSerial=book.lootSerial,observed=observed and observed.revision,active=active and active.revision,at=GetTime(),total=0,characters={}}
  local function person(name)local key=A.Name(name);local r=out.characters[key];if not r then r={character=name,attended=0,loot={},delivered=0};out.characters[key]=r end;return r end
  for _,s in pairs(A.HistoryRaids())do local members=s.members or s.roster or {};if next(members)then out.total=out.total+1;local seen={};for key,m in pairs(members)do local name=m.name or key;local key=A.Name(name);if not seen[key]then seen[key]=true;local r=person(name);r.attended=r.attended+1 end end end end
- for _,loot in ipairs(A.HistoryLootRows())do local r=person(loot.character);r.loot[#r.loot+1]=loot;if not loot.observed or loot.received then r.delivered=r.delivered+1 end end
+ for _,loot in ipairs(A.HistoryLootRows())do if loot.character and loot.character~=''then local r=person(loot.character);r.loot[#r.loot+1]=loot;if not loot.observed or loot.received then r.delivered=r.delivered+1 end end end
  for _,r in pairs(out.characters)do r.total=out.total;r.percent=out.total>0 and math.floor(100*r.attended/out.total+.5)or nil end
  statistics=out;return out
 end

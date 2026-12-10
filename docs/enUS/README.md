@@ -1,6 +1,6 @@
 # ElvUI_GuildDKP — English
 
-> Documentation for version `0.16.1` (stable release).
+> Documentation for version `0.16.2` (stable release).
 
 - [Installation and updates](installation.md)
 - [Roles and starting](management-roles.md)

@@ -20,10 +20,10 @@ function A.ValidateRaidBundle(value)
  t.common.minHeroicBosses=tonumber(t.common.minHeroicBosses)
  return b
 end
-function A.ProfilePeerReady(name)
+function A.ProfilePeerReady(name,requireLoot)
  if A.sim or A.Name(name)==A.Name(A.Viewer())then return true end
  local key=A.Name(name);local peers=A.ActiveBook().profilePeers or {};local p=peers[key]
- if p and p.schema==4 and GetTime()-p.at>=0 and GetTime()-p.at<120 and A.GetRoster()[key]then return true end
+ if p and p.schema==4 and(not requireLoot or p.raidLootPolicy==1)and GetTime()-p.at>=0 and GetTime()-p.at<120 and A.GetRoster()[key]then return true end
  local r=requests[key]
  if not r or GetTime()-r.sent>10 then r={sent=GetTime(),nonce=A.Name(A.Viewer())..':'..GetTime()};requests[key]=r
   local member=A.GetRoster()[key]
@@ -69,7 +69,7 @@ function A.StartConfiguredRaid()
  local roster=A.GetRoster();rl=roster[A.Name(rl)]and roster[A.Name(rl)].name or rl;lm=roster[A.Name(lm)]and roster[A.Name(lm)].name or lm
  if A.Name(rl)~=A.Name(A.Viewer())then
   if A.Name(lm)~=A.Name(A.Viewer())or not A.GetRoster()[A.Name(rl)]then return nil,'INVALID_ROLES'end
-  local ready,e=A.ProfilePeerReady(rl);if not ready then return nil,e end
+  local ready,e=A.ProfilePeerReady(rl,A.HasLootPolicy({lm=bundle.loot}));if not ready then return nil,e end
   A.Transmit('PROFILE_START_PROPOSAL',{schema=4,bundle=bundle,rl=rl,lm=lm,at=time()},'WHISPER',rl)
   return nil,'START_PROPOSED'
  end
@@ -83,21 +83,23 @@ function A.AcceptProfileStartProposal()
 end
 local handler=A.HandleRoleProtocol
 function A.HandleRoleProtocol(kind,d,channel,sender)
+ if kind=='LOOT_POLICY_SESSION'and(type(d)~='table'or d.configVersion~=4 or d.lootPolicyABI~=1)then return true end
  if kind=='PROFILE_CAPS_QUERY'or kind=='PROFILE_CAPS'then
   if channel~='WHISPER'or type(d)~='table'or not A.GetRoster()[A.Name(sender)]then return true end
   if kind=='PROFILE_CAPS_QUERY'then
-   if type(d.nonce)=='string'and #d.nonce<100 then A.Transmit('PROFILE_CAPS',{schema=4,nonce=d.nonce,version=A.version},'WHISPER',sender)end
+   if type(d.nonce)=='string'and #d.nonce<100 then A.Transmit('PROFILE_CAPS',{schema=4,nonce=d.nonce,version=A.version,raidLootPolicy=1},'WHISPER',sender)end
   else
    local key=A.Name(sender);local r=requests[key]
-   if r and d.nonce==r.nonce and d.schema==4 then A.ActiveBook().profilePeers=A.ActiveBook().profilePeers or {};A.ActiveBook().profilePeers[key]={schema=4,version=d.version,at=GetTime()}end
+   if r and d.nonce==r.nonce and d.schema==4 then A.ActiveBook().profilePeers=A.ActiveBook().profilePeers or {};A.ActiveBook().profilePeers[key]={schema=4,version=d.version,raidLootPolicy=d.raidLootPolicy,at=GetTime()}end
   end
   return true
  elseif kind=='PROFILE_START_PROPOSAL'then
   if channel~='WHISPER'or type(d)~='table'or A.Name(d.lm)~=A.Name(sender)or A.Name(d.rl)~=A.Name(A.Viewer())or not A.GetRoster()[A.Name(sender)]or type(d.at)~='number'or math.abs(time()-d.at)>30 then return true end
   local b=A.ValidateRaidBundle(d.bundle);if not b then return true end
   A.profileStartProposal={bundle=b,rl=d.rl,lm=d.lm,received=GetTime()};A.OpenOperations('raid');return true
- elseif kind=='RAID_SESSION'and type(d)=='table'and type(d.configVersion)=='number'and d.configVersion>=4 then
+ elseif(kind=='RAID_SESSION'or kind=='LOOT_POLICY_SESSION')and type(d)=='table'and type(d.configVersion)=='number'and d.configVersion>=4 then
   local checked=A.ValidateRaidBundle(d.policy);if not checked then return true end
+  if kind=='LOOT_POLICY_SESSION'and not A.HasLootPolicy({lm=checked.loot})then return true end
  end
  return handler(kind,d,channel,sender)
 end
@@ -114,9 +116,7 @@ function A.ProfileLootSetupTick(s)
  if (state.attempts or 0)>=3 or state.last and GetTime()-state.last<2 then return end
  state.last=GetTime();state.attempts=(state.attempts or 0)+1
  if not SetLootMethod or not SetLootThreshold then state.error='NO_API';return end
- local ok
- if p.nativeMethod=='master'then ok=pcall(SetLootMethod,'master',s.roles.lm)else ok=pcall(SetLootMethod,'group')end
- if ok then ok=pcall(SetLootThreshold,p.threshold)end
+ local ok=A.ApplyNativeRaidLoot(p.nativeMethod,s.roles.lm,p.threshold)
  state.state=ok and 'REQUESTED'or 'REJECTED';state.error=not ok and 'WRITE_REJECTED'or nil
 end
 local last=0

@@ -1,4 +1,4 @@
-"""Currency receipts remain history; physical loot, allocation and DKP stay distinct."""
+"""Original-equipment Loot log; archived financial data and custody stay distinct."""
 import json
 from pathlib import Path
 import unittest
@@ -16,7 +16,7 @@ def fixture():
       function GetTime()return now end;function time()return 1000 end
       function GetNumRaidMembers()return 2 end;function GetNumPartyMembers()return 0 end
       function GetLootMethod()return 'group'end
-      function GetItemInfo(value)local id=tonumber(tostring(value):match('(%d+)'));return 'Item '..id,'item:'..id,4,80,80,'Miscellaneous','Junk',1,''end
+      function GetItemInfo(value)local id=tonumber(tostring(value):match('(%d+)'));return 'Item '..id,'item:'..id,4,80,80,id==34057 and'Trade Goods'or'Miscellaneous',id==34057 and'Enchanting'or'Junk',1,''end
       function GetLootSlotLink(i)return slots[i]end;function GetNumLootItems()return #slots end
       function GetLootSlotInfo()return nil,nil,2 end
       function A.Text(hu,en)return hu end
@@ -34,10 +34,11 @@ def fixture():
       A.LMContextValid=function()return true end
       A.ObserveResultAuthorization=function()end;A.Publish=function()end;A.Transfer=function()error('unexpected transfer')end
       A.UpdateProvisionalWins=function()end
+      A.LMDisenchantable=function(id)return id==50363 end
       A.NewDrop=function(value,boss,slot,window,source)return A.Drop(s,A.ItemID(value),value,boss,nil,slot,window,source)end
       slots={};A.lootWindow={id='WINDOW',boss='Boss',slots={}}
     ''')
-    for name in ['EpicLedger.lua','ProfileLoot.lua','History.lua']:
+    for name in ['GroupLootPolicy.lua','EpicLedger.lua','ProfileLoot.lua','History.lua','HistoryCanonical.lua']:
         load((SOURCE/name).read_text('utf-8'),name)
     runtime=(SOURCE/'Runtime.lua').read_text('utf-8')
     parser=runtime[runtime.index('local function escapePattern('):runtime.index('A.ParseLocalizedMessage=localized')+len('A.ParseLocalizedMessage=localized')]
@@ -72,14 +73,12 @@ class CurrencyLootTests(unittest.TestCase):
                   assert(#s.drops==0 and not next(book.heldLoot) and not next(book.loot))
                 ''')
 
-    def test_currency_native_receipt_is_preserved_in_history_without_a_dkp_award(self):
+    def test_currency_receipt_is_excluded_from_optional_loot_log_without_deleting_archive(self):
         v=fixture()
-        v.execute("receipt=A.ObserveLootHistory('Writer receives loot: item:49426x2.')")
-        self.assertEqual(49426,v.eval('receipt.item'))
-        self.assertEqual(2,v.eval('receipt.quantity'))
-        self.assertTrue(v.eval('receipt.received'))
-        self.assertEqual('NATIVE_LOOT_MESSAGE',v.eval('receipt.source'))
-        self.assertEqual(1,v.eval('#A.HistoryLootRows()'))
+        v.execute("local db=A.ObservedHistory();db.loot[1]={id='OLD',item=49426,quantity=2,character='Writer',stamp=1000,received=true};receipt=A.ObserveLootHistory('Writer receives loot: item:49426x2.')")
+        self.assertIsNone(v.eval('receipt'))
+        self.assertEqual(0,v.eval('#A.HistoryLootRows()'))
+        self.assertEqual((49426,2,True),v.eval('A.ObservedHistory().loot[1].item,A.ObservedHistory().loot[1].quantity,A.ObservedHistory().loot[1].received'))
         self.assertEqual(0,v.eval('#s.drops'))
         self.assertEqual(0,v.eval('#book.loot'))
 

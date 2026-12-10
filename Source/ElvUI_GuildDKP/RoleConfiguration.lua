@@ -205,7 +205,7 @@ function A.LootMasterRoleOptions()
   setup=run('Natív Master Loot beállítása a kijelölt LM-re','Set native Master Loot to the selected LM',14,function()report(A.ConfigureRaidLoot(roles().lm))end),
   group=run('Natív Group Loot beállítása','Set native Group Loot',15,function()
    if not A.CanConfigureRaidLoot() or InCombatLockdown and InCombatLockdown() then return report(nil,'NO_AUTHORITY')end
-   if SetLootMethod then SetLootMethod('group');SetLootThreshold(4)end
+   report(A.ApplyNativeRaidLoot('group',roles().lm,2))
   end),
   info=desc('Egyszerre egy kézzel indított licit. Szünet/Folytatás, +10 mp, teljes idő, új üres kör és megszakítás az LM panelen. Érvényes ajánlat csak az utolsó 5 másodpercben hosszabbít 5-re.','One manually started auction at a time. Pause/Resume, +10s, full duration, fresh restart and cancel are on the LM panel. A valid bid restores 5 seconds only during the final 5 seconds.',16),
  }
