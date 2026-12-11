@@ -193,7 +193,8 @@
       "responsibility": "Raid/loot megfigyelés, licit/foglalás, pénzügyi döntés, visszaigazolt DKP-könyvelés és annak naplója.",
       "module_responsibilities": "Runtime/Raid/Loot/History: helyi megfigyelés; BankResolver/Finance/OfficerNote: friss pénzügyi jogosultság és ACK; Bids/Reservations/Queries: saját folyamatok; BoundedComm/ConfigTransfer: szinkron; WhisperProvider: dkp parancs.",
       "storage_semantics": "ElvUI_MortoizeGuildDKPDB: guild/bank, journal, loot/raid history, policy és outbox. Szerver Officer Note pénzügyi mezője az aktuális natív igazság; GRM-main és pénzügyi bank külön fogalom.",
-      "absence_and_takeover": "Opcionális GRM nélkül a natív roster/note és saját bankfeloldás működik korlátai szerint. RaidFails incidens nem indít automatikus DKP-büntetést. DBM hiányában megfigyelési fallback nem minősíthet bizonytalan végét biztos WIPE-nak. Pénzügyet más addon nem vesz át."
+      "absence_and_takeover": "Opcionális GRM nélkül a natív roster/note és saját bankfeloldás működik korlátai szerint. RaidFails incidens nem indít automatikus DKP-büntetést. DBM hiányában megfigyelési fallback nem minősíthet bizonytalan végét biztos WIPE-nak. Pénzügyet más addon nem vesz át.",
+      "comm_decoder_contract": "GuildDKPCommDecoder"
     },
     "ElvUI_InspectData": {
       "repository": "mortoize/InspectData-WOTLK",
@@ -1325,7 +1326,7 @@
     }
   ],
   "external_boundaries": {
-    "ElvUI": "Natív fork UI/profil/font/skin; hard dependencyt tiszteletben tartjuk. A plugin mező az ElvDB-ben is lakhat, TOC-SV hiánya nem jelent RAM-only működést.",
+    "ElvUI": "Natív fork UI/profil/font/skin; hard dependencyt tiszteletben tartjuk. A plugin mező az ElvDB-ben is lakhat, TOC-SV hiánya nem jelent RAM-only működést. Opcionális AceSerializer iteratorDeserializeVersion1: a library a wire-parser gazdája, GuildDKP a korlátos RAM staging és végső pénzügyi alkalmazás gazdája; hiánykor eredeti protected fallback.",
     "DBM-Core/Cell/Merfin": "DBM encounter/pull/break; Cell frame/ready UI; Merfin lootkatalógus/media/WA API. Saját MRC és külső Cell ablak külön felület; az egyik nem bizonyítja a másikat.",
     "WeakAuras/LibGetFrame": "WA trigger/aura a WA-é; RUIS csak engedélyezett geometria. Védett embedded LGF fájlt/worker-t nem cserélünk vakon; kiválasztott LibStub minor és életciklus számít.",
     "PallyPower": "Jelenleg nincs külön telepített mappája; MRC privát PLPWR adapter megengedett. Ha elérhető, natív PallyPower elsőbbséget kap.",
@@ -1388,6 +1389,23 @@
       "absence": "Missing, old or failing optional provider preserves manual/native choice and saved Premade flags; absence never enables task takeover. Context does not overwrite the saved LM.",
       "recovery": "Re-read optional capabilities and current context on refresh; callback tokens can unregister. Native owner resumes when compatible policy explicitly returns NONE; late/duplicate events cannot recreate cancelled intents.",
       "versions": "API/capability values are independent of product versions; no matching release label requirement."
+    },
+    "GuildDKPCommDecoder": {
+      "api_version": 1,
+      "provider": "Managed mortoize/ElvUI fork, AceSerializer-3.0 optional iterator API; default protected Deserialize remains the grammar owner.",
+      "capability": [
+        "iteratorDeserializeVersion=1",
+        "iteratorDeserializeOwner==Deserialize",
+        "DeserializeIterator(iter,decodeString)"
+      ],
+      "consumer": "GuildDKP own CommDecode/BoundedComm/Runtime; only queued large native messages opt in. Current parser/default pointer identity is bound and rechecked.",
+      "storage_owner": "Only own queued RAM payload/coroutine/partial graph and numeric diagnostics until final original callback. Existing guild/account financial and native Officer Note owners unchanged.",
+      "wire": "Unchanged Ace revision1 and MORTGDKP2; library minor4, optional ABI1 and product release labels are distinct.",
+      "limits": "512KiB/raw24000token/32depth/16streams/2MiB buffered/32queue/2MiB queued; active worker counts until release.2048step/8192text-byte/2ms best-effort resume checkpoints, no hard native wall-time guarantee.",
+      "freshness": "Current book/simulation/registration/serializer/limits/source checked during progress and before final dispatch; Runtime keeps original native role/session/epoch/sequence/full-row guards. Private marker prevents untrusted prepared tuples.",
+      "failure_and_absence": "Missing/unknown/replaced/hooked optional provider uses original protected path; custom/config/small immediate route unchanged. Extra top values/hidden logical depth use compatibility fallback. Reset/cancel releases graph/thread; malformed recovery projection cannot partially publish drops/held state.",
+      "native_owner_return": "A compatible current provider enables own queued staging again; no foreign SV/note writes, peer data promotion or task takeover. No matching release version required.",
+      "acceptance": "Actual original/fork API parity, installer candidate+missing/returning reference provider, actual isolated fork and actual dependency ZIP peer, producer/consumer/source/ZIP/queue/reentry/GC/financial/recovery controls; native StabilityMonitor and raid/combat/ACK remain separate."
     }
   }
 }

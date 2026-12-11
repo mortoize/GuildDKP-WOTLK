@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dGuildDKP|r - Documentation
-## Version: 0.16.2
+## Version: 0.16.3-RC1
 ## Dependencies: ElvUI_GuildDKP
 ## LoadOnDemand: 1
 GuideData.lua

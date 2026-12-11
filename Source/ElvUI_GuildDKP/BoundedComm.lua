@@ -2,17 +2,18 @@ local _, A = ...
 -- Own-prefix receiver for the local WotLK AceComm format (control byte in prefix).
 -- SendCommMessage and all final business/authority checks remain unchanged.
 local PREFIX = "MORTGDKP2"
+local find,byte=string.find,string.byte
 local LIMIT = {bytes=524288, tokens=24000, depth=32, fragments=4096,
     streams=16, buffered=2097152, ttl=180, queue=32, queued=2097152}
 A.CommLimits = LIMIT
-local kinds = {}
+local kinds, maxKind = {}, 0
 for name in ("ACK ALLIN AWARD BAL BALANCE BALANCE_REQUEST BANK BANK_FLAG BID BOSS CATEGORY COMPENSATE "..
     "CONSUMABLE_USE DELIVERY_ACK DELIVERY_REQUEST DELIVERY_STATUS DIRECTORY_PAGE DIRECTORY_REQUEST "..
     "DIRECTORY_UPDATE EXT FINANCE_RELEASE FINANCE_SNAPSHOT FIND FUNDING_REQUEST GUILD_WRITER HISTORY "..
     "LEDGER_PAGE LEDGER_REQUEST LINK LM_RECOVERY LOOT MANUAL MY PASS PEER PENALTY PERSONAL POTION "..
     "PROFILE PROFILE_BOSS_BATCH PROFILE_CAPS PROFILE_CAPS_QUERY PROFILE_START_PROPOSAL RAID_PHASE "..
     "RAID_SESSION LOOT_POLICY_SESSION RESET RESULT_FUNDING ROLE_GRANT ROLE_PROOF_REQUEST ROLL SELF SESSION_REQUEST "..
-    "SESSION_SNAPSHOT_REQUEST SET STATE SYNC"):gmatch("%S+") do kinds[name] = true end
+    "SESSION_SNAPSHOT_REQUEST SET STATE SYNC"):gmatch("%S+") do kinds[name] = true;maxKind=math.max(maxKind,#name) end
 local stats = {rejected=0, completed=0, parsed=0, peakBuffered=0, peakQueued=0}
 A.CommDiagnostics = stats
 local streams, count, buffered = {}, 0, 0
@@ -28,19 +29,42 @@ local function clearStream(key)
     if s then buffered=buffered-s.bytes;count=count-1;streams[key]=nil end
 end
 local function reset()
+    if A.CancelCommDecode then for i=head,tail do local job=queue[i];if job and job.work then A.CancelCommDecode(job.work)end end end
     streams,count,buffered={},0,0;queue,head,tail,queued={},1,0,0
     rates,rateCount,members,membersAt={},0,nil,-100;guildMembers,guildAt=nil,-100
     if frame then frame:SetScript("OnUpdate",nil) end
 end
-function A.CommPreflight(payload)
-    if type(payload)~="string" or #payload>LIMIT.bytes then return false,"size" end
-    local kind=payload:match("^%^1%^S([A-Z_]+)%^")
-    if not kinds[kind] then return false,"kind" end
+local function denseStructure(payload)
     local depth,tokens=0,0
     for token in payload:gmatch("%^(.)") do
         tokens=tokens+1
         if token=="T" then depth=depth+1 elseif token=="t" then depth=depth-1 end
         if depth<0 or depth>LIMIT.depth or tokens>LIMIT.tokens then return false,"structure" end
+    end
+    if depth~=0 then return false,"structure" end
+    return true
+end
+function A.CommPreflight(payload,checkpoint)
+    if type(payload)~="string" or #payload>LIMIT.bytes then return false,"size" end
+    -- Four header bytes, the longest whitelisted kind and its delimiter suffice.
+    -- Unknown long uppercase names need not run a pattern over the whole body.
+    local kind=payload:sub(1,maxKind+5):match("^%^1%^S([A-Z_]+)%^")
+    if not kinds[kind] then return false,"kind" end
+    local depth,tokens=0,0
+    local cooperative=type(checkpoint)=="function"
+    local at=1
+    while true do
+        local caret=find(payload,"^",at,true)
+        if not caret or caret==#payload then break end
+        local token=byte(payload,caret+1)
+        at=caret+2 -- Consume nonoverlapping ^x pairs, exactly like the old guard.
+        tokens=tokens+1
+        if token==84 then depth=depth+1 elseif token==116 then depth=depth-1 end
+        if depth<0 or depth>LIMIT.depth or tokens>LIMIT.tokens then return false,"structure" end
+        -- The original iterator is faster for dense control-token runs.
+        -- Probe at most64 tokens, then restart its unchanged structural guard.
+        if cooperative then checkpoint()
+        elseif tokens==64 and caret<512 and #payload>=4096 then return denseStructure(payload) end
     end
     if depth~=0 then return false,"structure" end
     return true
@@ -87,24 +111,52 @@ local function rate(sender,now,size)
     b.messages=b.messages-1
     return bucket(b,now,262144,32768,size) and bucket(global,now,1048576,262144,size)
 end
-local function deliver(payload,channel,sender,base)
+local function deliver(payload,channel,sender,base,prepared,marker,checked)
     local spec=registrations[base or PREFIX]
     if not spec or #payload>spec.bytes then return reject("size") end
     if not related(channel,sender,GetTime()) then return reject("source_changed") end
     local ok,why=true,nil
-    if (base or PREFIX)==PREFIX then ok,why=A.CommPreflight(payload) end
+    if (base or PREFIX)==PREFIX and not checked then ok,why=A.CommPreflight(payload) end
     if not ok then return reject(why) end
     stats.completed=stats.completed+1
-    spec.callback(base or PREFIX,payload,channel,sender,true)
+    if prepared then spec.callback(base or PREFIX,payload,channel,sender,true,prepared,marker)
+    else spec.callback(base or PREFIX,payload,channel,sender,true)end
     return true
 end
 local function tick(self,elapsed)
     local now=GetTime()
     for key,s in pairs(streams) do if now-s.started>=LIMIT.ttl then clearStream(key) end end
     if head<=tail then
-        local job=queue[head];queue[head]=nil;head=head+1;queued=queued-#job[1]
-        -- Exactly one bounded large payload per frame; never drain a whole batch.
-        deliver(job[1],job[2],job[3],job[4])
+        local job=queue[head]
+        local spec=registrations[job[4]or PREFIX]
+        if not job.work and spec and spec.stage then
+            job.work=spec.stage(job[1])
+            if queue[head]~=job then A.CancelCommDecode(job.work);return end
+            if job.work then job.spec=spec;job.book=A.book end
+        end
+        local state,prepared,marker
+        if job.work then
+            if A.sim or A.book~=job.book then
+                A.CancelCommDecode(job.work);state="scope"
+            elseif spec~=job.spec or not A.CommDecodeCurrent(job.work)then
+                A.CancelCommDecode(job.work);state="fallback"
+            elseif not related(job[2],job[3],now)then
+                A.CancelCommDecode(job.work);state="source"
+            else state,prepared,marker=A.ResumeCommDecode(job.work)end
+            -- A reset during a provider/checkpoint hook owns the new queue.
+            if queue[head]~=job then A.CancelCommDecode(job.work);return end
+            if state=="decoded"then
+                if A.sim or A.book~=job.book then state="scope"
+                elseif registrations[job[4]or PREFIX]~=job.spec or not A.CommDecodeCurrent(job.work)then state="fallback"end
+            end
+        end
+        if state~="yield"then
+            queue[head]=nil;head=head+1;queued=queued-#job[1];job.work=nil
+            if state=="decoded"then deliver(job[1],job[2],job[3],job[4],prepared,marker,true)
+            elseif state=="reject"then reject(prepared)
+            elseif state=="scope"or state=="source"then reject("source_changed")
+            else deliver(job[1],job[2],job[3],job[4])end
+        end
     end
     if head>tail then queue,head,tail={},1,0 end
     if count==0 and head>tail then self:SetScript("OnUpdate",nil) end
@@ -150,9 +202,9 @@ function A.BoundedReceive(prefix,payload,channel,sender)
     end
     return true
 end
-function A.RegisterBoundedPrefix(prefix,fn,maxBytes)
+function A.RegisterBoundedPrefix(prefix,fn,maxBytes,stage)
     if prefix~=PREFIX and prefix~="MORTGDKPCFG1" then error("Unexpected GuildDKP prefix") end
-    registrations[prefix]={callback=fn,bytes=maxBytes or LIMIT.bytes}
+    registrations[prefix]={callback=fn,bytes=maxBytes or LIMIT.bytes,stage=type(stage)=="function"and stage or nil}
     if frame then return end
     frame=CreateFrame("Frame");A.commGuardFrame=frame
     for _,event in ipairs({"CHAT_MSG_ADDON","PLAYER_ENTERING_WORLD","PLAYER_GUILD_UPDATE","GUILD_ROSTER_UPDATE","RAID_ROSTER_UPDATE","PARTY_MEMBERS_CHANGED"}) do frame:RegisterEvent(event) end
@@ -164,4 +216,4 @@ function A.RegisterBoundedPrefix(prefix,fn,maxBytes)
     end)
 end
 
-function A.RegisterBoundedComm(fn)return A.RegisterBoundedPrefix(PREFIX,fn,LIMIT.bytes)end
+function A.RegisterBoundedComm(fn,stage)return A.RegisterBoundedPrefix(PREFIX,fn,LIMIT.bytes,stage)end

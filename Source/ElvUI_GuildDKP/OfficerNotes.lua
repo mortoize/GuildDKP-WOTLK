@@ -78,6 +78,7 @@ function A.OfficerDebit(bank,cost,pending,retry)
     if A.Name(name)~=A.Name(row.name) or current~=row.raw or #after>31 then
         return nil,"A guildlista megváltozott. Ellenőrizd újra a levonást."
     end
+    if A.InvalidateFinanceBlockers then A.InvalidateFinanceBlockers() end
     pending.note={before=row.raw,after=after,sent=time()}
     local ok=A.SubmitOfficerNote(row.index,bank,row.raw,after)
     if not ok then pending.note=nil;return nil,"A kliens elutasította az officer note módosítását." end

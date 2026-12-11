@@ -1,3 +1,7 @@
+## 0.16.3-RC1 - 2026-12-11
+
+Coalesces native loot context reads, bounds announcement/receiver work and cooperatively decodes reviewed Ace payloads with atomic recovery. Financial, sender, authority, freshness and queue guards remain intact. Optional AceSerializer iterator ABI1 is supplied by the separately released mortoize/ElvUI fork; legacy providers retain the compatible synchronous path. RC release of the previously installed performance candidate PerformanceS28_20261211_1. The user reports a game test without errors. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.
+
 ## 0.16.2 - 2026-12-10
 
 Correct Group Loot free-choice and LM-collection modes, Master Loot collection, non-Epic disenchant priority and original-item loot history. Exact roll ownership and BoP confirmation tracking prevent competing auto-rolls and stale bars. Exposes optional read-only raid-loot capabilities for Premade and ElvUI. New policy, runtime, history and interoperability regressions are mandatory CI checks. Original WoW 3.3.5a (12340), Lua 5.1. Offline regression evidence is separate from native raid/combat/render acceptance.

@@ -2,7 +2,7 @@
 
 # Mortoize's GuildDKP
 
-[![CI](https://github.com/mortoize/GuildDKP-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/GuildDKP-WOTLK/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/mortoize/GuildDKP-WOTLK?label=release&style=flat)](https://github.com/mortoize/GuildDKP-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
+[![CI](https://github.com/mortoize/GuildDKP-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/GuildDKP-WOTLK/actions/workflows/ci.yml) [![RC release](https://img.shields.io/github/v/release/mortoize/GuildDKP-WOTLK?include_prereleases&sort=semver&label=release&style=flat)](https://github.com/mortoize/GuildDKP-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
 
 [![GitHub issues](https://img.shields.io/github/issues/mortoize/GuildDKP-WOTLK?style=flat)](https://github.com/mortoize/GuildDKP-WOTLK/issues) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-support-ffdd00?style=flat&logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/mortoize)
 
@@ -14,7 +14,7 @@
 
 **Manage raid rewards, bidding, reservations and loot accounting through explicit organizer controls.**
 
-[Download](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.2/GuildDKP-WOTLK-0.16.2.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GuildDKP-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.3-RC1/GuildDKP-WOTLK-0.16.3-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GuildDKP-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -39,9 +39,9 @@
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable ZIP:** [GuildDKP-WOTLK-0.16.2.zip](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.2/GuildDKP-WOTLK-0.16.2.zip)
+**Download the installable RC ZIP:** [GuildDKP-WOTLK-0.16.3-RC1.zip](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.3-RC1/GuildDKP-WOTLK-0.16.3-RC1.zip)
 
-Current version: **0.16.2** — stable release. [Release notes and SHA256 checksums](https://github.com/mortoize/GuildDKP-WOTLK/releases/tag/v0.16.2). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
+Current candidate: **0.16.3-RC1** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/GuildDKP-WOTLK/releases/tag/v0.16.3-RC1). GitHub's automatic **Source code (zip)** archive is the development checkout.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

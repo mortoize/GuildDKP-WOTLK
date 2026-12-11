@@ -1,6 +1,6 @@
 # ElvUI_GuildDKP — 한국어
 
-> 버전 `0.16.2` 문서 (정식 릴리스).
+> 버전 `0.16.3-RC1` 문서 (RC 사전 릴리스).
 
 - [설치 및 업데이트](installation.md)
 - [역할 및 시작](management-roles.md)

@@ -36,6 +36,7 @@ function A.OfficerCredit(bank,amount,pending)
  local after=head..(tonumber(net)+amount)..middle..(tonumber(gross)+amount)..tail
  local name,_,_,_,_,_,_,current=GetGuildRosterInfo(row.index)
  if A.Name(name)~=A.Name(row.name) or current~=row.raw or #after>31 then return nil,'A guildlista megváltozott vagy a note túl hosszú.' end
+ if A.InvalidateFinanceBlockers then A.InvalidateFinanceBlockers() end
  pending.note={before=row.raw,after=after,sent=time()}
  local ok=A.SubmitOfficerNote(row.index,bank,row.raw,after)
  if not ok then pending.note=nil;return nil,'A kliens elutasította a jóváírást.' end

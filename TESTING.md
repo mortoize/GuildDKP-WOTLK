@@ -41,3 +41,58 @@ Whisper help/bridge regressions: `python -B -X utf8 Development/test_whisper_out
 - `python -m unittest discover -s Development -p test_loot_original_history.py`
 - `python -m unittest discover -s Development -p test_raid_loot_contract.py`
 - `python -m unittest discover -s Development -p test_elvui_loot_owner.py`
+
+
+PerformanceS25: `python -X utf8 -B Development/test_announcement_progress.py`
+loads the actual TOC/journal/announcement queue with controlled native API/time.
+It covers bounded ready-group progress, independent GUILD/RAID retry and sends,
+pending/partial batches, sent-index reload, dedup and changing destinations.
+Each tick visits at most16 groups and attempts at most one chat API call/second.
+The saved head remains the oldest incomplete group. RAM scan/channel cursors
+do not enter SavedVariables; optional per-channel retry records live beside
+the existing saved sent indices. Native chat delivery/ACK and StabilityMonitor
+CPU/heap/latency acceptance remain separate.
+
+
+PerformanceS26: `python -X utf8 -B Development/test_finance_blockers.py`
+loads actual money, note, state, ledger and role paths. Separate weak-key RAM
+indexes cover stored raid/drop notes and active reward-row notes. Discovery
+stops at a first blocker, continues later for other banks, and only marks a
+negative complete after all rows. Positive refs recheck note/bank/done/except.
+Touch, note creation, delivery-bank assignment and accepted snapshot/ledger/
+role/raid lifecycle replacements invalidate; root changes and unknown name
+hooks use fresh discovery. These indexes never enter SavedVariables.
+Native finance authority/expected note/identity/ACK and active-only busy scope
+remain mandatory. Host iteration reductions do not prove native ms/heap gains;
+native StabilityMonitor and raid/combat/ACK acceptance remain pending.
+
+
+PerformanceS27: `python -X utf8 -B Development/test_preflight_scanner.py`
+compares the real guard to the exact frozen own preflight receiver in
+`Development/tests/preflight_before.lua` (separate namespace, never runtime).
+It covers all57 kinds, binary/caret/byte/token/depth boundaries,10,000raw-byte
+cases,500actual serializer cases and real rejected native fragment ingress.
+The host AceSerializer cannot serialize every extended byte; all256 raw bytes
+are still compared directly, while actual serializer cases use supported
+0..127 control/escape bytes. No third-party library was changed.
+Literal caret search avoids sparse raw pattern scanning; a64-token probe keeps
+the old structural iterator for dense prefixes. Dense-prefix/long-tail payloads
+may retain the old pattern cost. This prerequisite leaves the full synchronous
+AceSerializer decode/apply and native StabilityMonitor acceptance open.
+
+
+PerformanceS28: test_cooperative_decode.py, test_serializer_iterator.py and
+test_recovery_atomic.py are mandatory. The exact reviewed optional managed-fork
+patch is reproduced over the real locked Ace dependency by
+serializer_iterator_fixture.py; no new parser or third-party blob is embedded.
+GDKP_TEST_SERIALIZER_SOURCE selects an actual reviewed fork/ZIP provider file.
+Both its normalized hash and the portable extension must match the reviewed
+ABI1 source. Default CI includes the old provider fallback and exact reference
+extension; current-byte actual fork and dependency-ZIP results remain separate.
+The installer contract also loads its actual candidate TOC and proves missing,
+returning and compatible provider behavior. Active queue bytes/jobs, reset,
+book/source/callback/hook changes, partial graph collection and late native
+authority are required. Default Serialize/Deserialize/embed remain compatible.
+LM recovery now prepares all owned fields before publishing or announcing.
+Native StabilityMonitor/per-frame CPU/heap/GC and real raid/combat/ACK remain
+unmeasured here; compatibility fallback and final callbacks may be indivisible.

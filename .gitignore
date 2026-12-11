@@ -402,3 +402,17 @@
 !/Development/IntegrationFixtures/integration_whisper335.lua
 !/Development/test_currency_loot.py
 !/Development/test_whisper_outcomes.py
+!/Development/test_loot_context_work.py
+
+!/Development/test_announcement_progress.py
+
+!/Development/test_finance_blockers.py
+
+!/Development/test_preflight_scanner.py
+!/Development/tests/preflight_before.lua
+
+!/Source/ElvUI_GuildDKP/CommDecode.lua
+!/Development/serializer_iterator_fixture.py
+!/Development/test_cooperative_decode.py
+!/Development/test_serializer_iterator.py
+!/Development/test_recovery_atomic.py

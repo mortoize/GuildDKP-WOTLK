@@ -1,7 +1,7 @@
 local _,A=...
 local callbacks,sequence={},0
-local function guid(name)
- local r=A.GetRoster()[A.Name(name)];return r and(r.guid or r.unit and UnitGUID and UnitGUID(r.unit))
+local function guid(roster,name)
+ local r=roster[A.Name(name)];return r and(r.guid or r.unit and UnitGUID and UnitGUID(r.unit))
 end
 function A.GetRaidLootContext()
  if not A.book or not A.settings then return {status='NOT_READY',collectionActive=false}end
@@ -19,8 +19,9 @@ function A.GetRaidLootContext()
   local roles=A.Prefs().roles or {};rl,lm=roles.rl or A.Viewer(),roles.lm or A.Viewer();raid,size=t.raid,t.size
  end
  local method,_,masterIndex=GetLootMethod();local active=source=='ACTIVE'and not s.rewardsClosed and A.LMContextValid(s)and true or false
+ local roster=A.GetRoster()
  local out={api=1,source=source,status=A.HasLootPolicy({lm=p})and 'READY'or'SELECT_MODE',guild=tostring(GetRealmName and GetRealmName()or'')..':'..tostring(GetGuildInfo and GetGuildInfo('player')or''),
-  raid=raid,size=size,selectionKey=selection,policyRevision=revision or 0,lm=lm,lmGUID=guid(lm),rl=rl,nativeWriterGUID=guid(rl),
+  raid=raid,size=size,selectionKey=selection,policyRevision=revision or 0,lm=lm,lmGUID=guid(roster,lm),rl=rl,nativeWriterGUID=guid(roster,rl),
   desiredMethod=p and p.nativeMethod,desiredThreshold=p and p.threshold,actualMethod=method,actualThreshold=GetLootThreshold and GetLootThreshold(),
   groupDistribution=p and p.groupDistribution,collectionActive=active,settlementOnly=source=='ACTIVE'and not active or false,
   sessionID=source~='PLANNED'and s.id or nil,rolesEpoch=source~='PLANNED'and s.roles.epoch or nil,

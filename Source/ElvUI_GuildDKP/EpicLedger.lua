@@ -61,6 +61,7 @@ function A.EpicRows(id,includeProjected)
  table.sort(rows,function(a,b) return a.id<b.id end);return rows
 end
 function A.ReconcileProjectedLoot(session)
+ if A.InvalidateFinanceBlockers then A.InvalidateFinanceBlockers() end
  local book=A.ActiveBook();book.raids=book.raids or {};book.raids[session.id]=session
  for _,d in ipairs(session.drops)do
   local owner=d.raidSession
@@ -323,6 +324,7 @@ function A.HandleRoleProtocol(kind,d,channel,sender)
   elseif channel=='RAID' or channel=='WHISPER' then
    if A.Name(sender)~=A.Name(s.roles.lm) and A.Name(sender)~=A.Name(s.roles.rl) then return true end
    if type(d.rows)~='table' or #d.rows>8 or not A.Number(d.revision,0,1000000000) or d.revision<(s.ledgerRevision or 0) then return true end
+   if A.InvalidateFinanceBlockers then A.InvalidateFinanceBlockers() end
    s.ledgerRevision=d.revision
    for _,row in ipairs(d.rows) do
     if type(row)=='table' and type(row.id)=='string' and row.quality==4 and A.ItemID(row.item) then

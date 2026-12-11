@@ -52,7 +52,8 @@ UnitFactionGroup=function() return 'Alliance' end
 Me='Reader'
 ''')
     lua.execute((ACE/'LibStub/LibStub.lua').read_text(encoding='utf-8-sig'))
-    lua.execute((ACE/'AceSerializer-3.0/AceSerializer-3.0.lua').read_text(encoding='utf-8-sig'))
+    serializer_source=Path(os.environ.get('GDKP_TEST_SERIALIZER_SOURCE',str(ACE/'AceSerializer-3.0/AceSerializer-3.0.lua')))
+    lua.execute(serializer_source.read_text(encoding='utf-8-sig'))
     lua.execute('SetSerializer(LibStub("AceSerializer-3.0"));LibStub=MockLibrary')
     addon=lua.table();lua.globals().A=addon
     load=lua.eval('function(source,name,a) assert(loadstring(source,"@"..name))("ElvUI_GuildDKP",a) end')
@@ -65,8 +66,8 @@ Me='Reader'
 NativeReceive=Receive
 if A.RegisterBoundedComm then
  local register=A.RegisterBoundedComm
- A.RegisterBoundedComm=function(callback)
-  local result=register(callback)
+ A.RegisterBoundedComm=function(callback,...)
+  local result=register(callback,...)
   Receive=function(payload,channel,sender)callback("MORTGDKP2",payload,channel,sender)end
   return result
  end

@@ -2,6 +2,7 @@ local addon, A = ...
 local E = ElvUI[1]
 local M = E:NewModule("MortoizeGuildDKP")
 local PREFIX = "MORTGDKP2"
+local decodeMarker={}
 local lastRequest, pendingHistory = {}, {}
 local lastRefresh, lastPulse = 0,0
 local lastFinance=-1
@@ -441,6 +442,7 @@ function A.Commit(drop, quiet)
         drop.pending.received=true
         bank=drop.pending.bank or bank
         drop.pending.bank=bank
+        if A.InvalidateFinanceBlockers then A.InvalidateFinanceBlockers() end
         if session.protocol==3 then drop.pending.reservation=drop.id end
         local reason
         if A.RewardBankBusy and A.RewardBankBusy(bank) then return end
@@ -541,6 +543,7 @@ local function saveState(data,sender)
     session.revision=math.max(session.revision or 0,data.revision)
     if A.Number(data.serial,0,1000000000) then session.serial=math.max(session.serial or 0,data.serial)end
     if session.protocol==3 then session.lootRevision=data.revision end
+    if (data.drops or data.drop) and A.InvalidateFinanceBlockers then A.InvalidateFinanceBlockers() end
     if data.drops then session.drops=data.drops end
     if data.loot then
         session.visibleLoot={}
@@ -579,11 +582,13 @@ local function saveState(data,sender)
     if A.Refresh then A.Refresh() end
 end
 
-local function receive(_, payload, channel, sender, checked)
+local function receive(_, payload, channel, sender, checked,prepared,marker)
     if A.sim or A.Name(sender)==A.Name(player()) or not A.book then return end
     if not checked and not A.CommPreflight(payload) then return end
     A.CommDiagnostics.parsed=A.CommDiagnostics.parsed+1
-    local ok, kind, data = A.serializer:Deserialize(payload)
+    local ok,kind,data
+    if marker==decodeMarker and type(prepared)=="table"then ok,kind,data=prepared[1],prepared[2],prepared[3]
+    else ok,kind,data=A.serializer:Deserialize(payload)end
     if not ok or type(kind)~="string" then return end
     if kind=='BID' and A.session and A.session.protocol==3 then return end
     if A.HandleRoleProtocol and A.HandleRoleProtocol(kind,data,channel,sender) then return end
@@ -826,7 +831,7 @@ function M:Initialize()
     A.serializer=LibStub("AceSerializer-3.0",true)
     if A.comm and A.serializer then
         if A.InitializeConfigTransfer then A.InitializeConfigTransfer()end
-        A.RegisterBoundedComm(receive)
+        A.RegisterBoundedComm(receive,A.NewCommDecodeFactory(A.serializer,decodeMarker))
     else A.comm=nil end
     A.InitializeUI(addon)
     prepare()

@@ -122,35 +122,70 @@ function A.FinanceAnnouncementMessages(e,progress)
  return A.SplitFinanceAnnouncement(table.concat(parts,' · '))
 end
 local last=-1
+-- RAM-only round-robin cursor; the saved head remains the oldest incomplete
+-- group, and saved per-channel sent indices remain the delivery authority.
+local scans=setmetatable({},{__mode='k'})
+local nextChannels=setmetatable({},{__mode='k'})
+local destinations={'GUILD','RAID'}
 function A.FinanceAnnouncementTick()
  if A.sim or not A.book or GetTime()-last<1 then return end;last=GetTime()
- local db=store();local id=db.order[db.head or 1];local e=id and db.groups[id];if not e then return end
- if e.completed then db.head=(db.head or 1)+1;return end
- if e.retryAt and GetTime()<e.retryAt then return end
- if not e.messages then
-  local progress=A.FinanceAnnouncementProgress(e)
-  if time()-(e.updated or e.created)<2 or progress.pending>0 and progress.failed==0 then return end
-  e.messages=A.FinanceAnnouncementMessages(e,progress)
- end
+ local db=store()
  local channels=A.FinanceAnnouncementSettings().channels
- for _,channel in ipairs({'GUILD','RAID'})do if channels[channel]and(e.sent[channel]or 0)<#e.messages then
-  local available=channel=='GUILD'and IsInGuild and IsInGuild()or channel=='RAID'and GetNumRaidMembers()>0
-  if available then
-   local index=(e.sent[channel]or 0)+1
-   local ok,err=pcall(SendChatMessage,e.messages[index],channel)
-   if ok and err~=false then e.sent[channel]=index;e.error=nil;e.failures=0;e.retryAt=nil
-   else
-    e.error=tostring(err);e.failures=(e.failures or 0)+1;e.retryAt=GetTime()+math.min(30,e.failures*2)
-    if not e.sendErrorNotified then e.sendErrorNotified=true;A.Message(T('A DKP könyvelve; a chatküldés sikertelen, újrapróbálásra vár.','DKP is posted; chat sending failed and will be retried.'))end
+ local scan=scans[db]
+ if not scan or scan.order~=db.order or scan.head~=(db.head or 1) or
+    scan.guild~=channels.GUILD or scan.raid~=channels.RAID or scan.cursor>#db.order then
+  scan={order=db.order,head=db.head or 1,cursor=db.head or 1,guild=channels.GUILD,raid=channels.RAID};scans[db]=scan
+ end
+ local visits=math.min(16,math.max(0,#db.order-(db.head or 1)+1))
+ for _=1,visits do
+  local head=db.head or 1
+  if head>#db.order then return end
+  local pos=scan.cursor;if pos<head or pos>#db.order then pos=head end
+  scan.cursor=pos+1
+  local e=db.groups[db.order[pos]]
+  if e then
+   if not e.completed and(not e.retryAt or GetTime()>=e.retryAt)then
+    if not e.messages then
+     local progress=A.FinanceAnnouncementProgress(e)
+     if time()-(e.updated or e.created)>=2 and not(progress.pending>0 and progress.failed==0)then
+      e.messages=A.FinanceAnnouncementMessages(e,progress)
+     end
+    end
+    if e.messages then
+     for offset=0,1 do
+      local which=((nextChannels[e]or 1)+offset-1)%2+1;local channel=destinations[which]
+      local retry=e.channelRetries and e.channelRetries[channel]
+      if channels[channel]and(e.sent[channel]or 0)<#e.messages and(not retry or GetTime()>=retry.retryAt)then
+       local available=channel=='GUILD'and IsInGuild and IsInGuild()or channel=='RAID'and GetNumRaidMembers()>0
+       if available then
+        local index=(e.sent[channel]or 0)+1
+        local previousFailures=retry and retry.failures or not e.channelRetries and(e.failures or 0)or 0
+        local ok,err=pcall(SendChatMessage,e.messages[index],channel)
+        nextChannels[e]=which%2+1
+        e.channelRetries=e.channelRetries or {};e.retryAt=nil
+        if ok and err~=false then
+         e.sent[channel]=index;e.channelRetries[channel]=nil;e.error=nil;e.failures=0
+         for _,failure in pairs(e.channelRetries)do e.error=failure.error;e.failures=math.max(e.failures,failure.failures)end
+        else
+         local failures=previousFailures+1
+         e.error=tostring(err);e.failures=failures
+         e.channelRetries[channel]={error=e.error,failures=failures,retryAt=GetTime()+math.min(30,failures*2)}
+         if not e.sendErrorNotified then e.sendErrorNotified=true;A.Message(T('A DKP könyvelve; a chatküldés sikertelen, újrapróbálásra vár.','DKP is posted; chat sending failed and will be retried.'))end
+        end
+        return -- At most one native attempt per second, including failures.
+       end
+      end
+     end
+     local complete=true
+     for _,channel in ipairs(destinations)do if channels[channel]and(e.sent[channel]or 0)<#e.messages then complete=false end end
+     if complete then e.completed=time()
+     elseif not e.notified then
+      e.notified=true;A.Message(T('A DKP könyvelve; a chatbejelentés a beállított csatorna elérhetőségére vár.','DKP is posted; its chat announcement is waiting for the configured channel.'))
+     end
+    end
    end
-   return
-  end
- end end
- local complete=true
- for _,channel in ipairs({'GUILD','RAID'})do if channels[channel]and(e.sent[channel]or 0)<#e.messages then complete=false end end
- if complete then e.completed=time();db.head=(db.head or 1)+1
- elseif not e.notified then
-  e.notified=true;A.Message(T('A DKP könyvelve; a chatbejelentés a beállított csatorna elérhetőségére vár.','DKP is posted; its chat announcement is waiting for the configured channel.'))
+   if e.completed and pos==(db.head or 1)then db.head=pos+1;scan.head=db.head end
+   end
  end
 end
 function A.FinanceBatchSummary(batch)

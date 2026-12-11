@@ -39,6 +39,7 @@ function A.FinalizeRaidRewards(s)
  st.deferred={}
  for _,b in pairs(st.batches) do if not b.done then s.closingRewards=true;return false end end
  s.closingRewards=nil;s.rewardsClosed=true;s.monitoringClosed=true;s.phase=s.success and 'SUCCESS' or 'ABORTED';s.rewardEndedAt=time()
+ if A.InvalidateFinanceBlockers then A.InvalidateFinanceBlockers() end
  A.ActiveBook().raids=A.ActiveBook().raids or {};A.ActiveBook().raids[s.id]=s;phaseMessage(s);return true
 end
 function A.AbortRaid(reason)

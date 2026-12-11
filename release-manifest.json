@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_GuildDKP",
   "repository": "mortoize/GuildDKP-WOTLK",
-  "version": "0.16.2",
-  "previous_version": "0.16.1",
+  "version": "0.16.3-RC1",
+  "previous_version": "0.16.2",
   "roots": [
     "ElvUI_GuildDKP",
     "ElvUI_GuildDKP_Documentation"
@@ -335,7 +335,8 @@
     "ElvUI_GuildDKP/GroupLootPolicy.lua": "Source/ElvUI_GuildDKP/GroupLootPolicy.lua",
     "ElvUI_GuildDKP/GroupLoot.lua": "Source/ElvUI_GuildDKP/GroupLoot.lua",
     "ElvUI_GuildDKP/RaidLootAPI.lua": "Source/ElvUI_GuildDKP/RaidLootAPI.lua",
-    "ElvUI_GuildDKP/HistoryCanonical.lua": "Source/ElvUI_GuildDKP/HistoryCanonical.lua"
+    "ElvUI_GuildDKP/HistoryCanonical.lua": "Source/ElvUI_GuildDKP/HistoryCanonical.lua",
+    "ElvUI_GuildDKP/CommDecode.lua": "Source/ElvUI_GuildDKP/CommDecode.lua"
   },
   "tests": [
     [
@@ -497,6 +498,27 @@
       "Development",
       "-p",
       "test_comm_guard.py"
+    ],
+    [
+      "Development/test_loot_context_work.py"
+    ],
+    [
+      "Development/test_announcement_progress.py"
+    ],
+    [
+      "Development/test_finance_blockers.py"
+    ],
+    [
+      "Development/test_preflight_scanner.py"
+    ],
+    [
+      "Development/test_cooperative_decode.py"
+    ],
+    [
+      "Development/test_serializer_iterator.py"
+    ],
+    [
+      "Development/test_recovery_atomic.py"
     ]
   ],
   "ci_dependencies": [
@@ -507,7 +529,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Correct Group Loot free-choice and LM-collection modes, Master Loot collection, non-Epic disenchant priority and original-item loot history. Exact roll ownership and BoP confirmation tracking prevent competing auto-rolls and stale bars. Exposes optional read-only raid-loot capabilities for Premade and ElvUI. New policy, runtime, history and interoperability regressions are mandatory CI checks. Original WoW 3.3.5a (12340), Lua 5.1. Offline regression evidence is separate from native raid/combat/render acceptance.",
+  "release_notes": "Coalesces native loot context reads, bounds announcement/receiver work and cooperatively decodes reviewed Ace payloads with atomic recovery. Financial, sender, authority, freshness and queue guards remain intact. Optional AceSerializer iterator ABI1 is supplied by the separately released mortoize/ElvUI fork; legacy providers retain the compatible synchronous path. RC release of the previously installed performance candidate PerformanceS28_20261211_1. The user reports a game test without errors. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.",
   "previous_local_candidate": "0.16.0-RC2",
   "integration": {
     "required": true,

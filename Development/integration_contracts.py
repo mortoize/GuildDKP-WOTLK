@@ -218,6 +218,39 @@ class ReleaseIntegrationContracts(unittest.TestCase):
         v.execute("Event('CHAT_MSG_WHISPER','?help cell','Hunter');Drain()")
         self.assertTrue(any('new-word' in row.text for row in v.globals().Sent.values()))
 
+    def test_guilddkp_optional_iterator_decoder_missing_and_returning_provider_preserves_state(self):
+        import os,tempfile
+        from unittest.mock import patch
+        import profile_fixture
+        from serializer_iterator_fixture import candidate_text
+        from test_cooperative_decode import SETUP
+        with tempfile.TemporaryDirectory(prefix='gdkp-iterator-installer-')as tmp:
+            root=Path(tmp);source=root/'ElvUI_GuildDKP'
+            for name,data in self.files.items():
+                if name.startswith('ElvUI_GuildDKP/'):
+                    dest=root/name
+                    if not dest.resolve().is_relative_to(root.resolve()):raise AssertionError('Installer escapes fixture')
+                    dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
+            peer=root/'iterator_peer.lua';peer.write_text(candidate_text(),'utf-8')
+            for present in (False,True):
+                with self.subTest(iterator_provider=present):
+                    env={'GDKP_TEST_SOURCE':str(source)}
+                    env['GDKP_TEST_SERIALIZER_SOURCE']=str(peer if present else profile_fixture.h.ACE/'AceSerializer-3.0/AceSerializer-3.0.lua')
+                    with patch.dict(os.environ,env):
+                        v=profile_fixture.client('Reader');v.execute(SETUP)
+                    v.globals().Present=present
+                    v.execute('''local p=Payload(string.rep(' ',10000));Fragments(p);Tick()
+                      if Present then assert(#A.book.loot==0 and A.CommDecodeDiagnostics.active==1);Drain()
+                      else assert(#A.book.loot==1 and A.CommDecodeDiagnostics.started==0)end
+                      assert(#A.book.loot==1 and A.CommDecodeDiagnostics.active==0 and #A.book.events==0 and not NoteWrites)
+                      if Present then
+                       local function packet(n)return A.serializer:Serialize('HISTORY',{after=n-1,cursor=n,rows={{id='row'..n,seq=n,item=50363,character='Reader',cost=1,reason=string.rep(' ',10000)}}})end
+                       A.serializer.iteratorDeserializeVersion=nil;Fragments(packet(2));Tick()
+                       assert(#A.book.loot==2 and A.CommDecodeDiagnostics.started==1)
+                       A.serializer.iteratorDeserializeVersion=1;Fragments(packet(3));Drain()
+                       assert(#A.book.loot==3 and A.CommDecodeDiagnostics.decoded==2 and A.CommDecodeDiagnostics.active==0)
+                      end''')
+
     def test_guilddkp_confirmed_kill_ignores_residual_combat_and_allows_explicit_new_pull(self):
         v=history_vm(self.files)
         v.execute("A.StartObservedBoss('Lord Marrowgar','DBM_Pull');A.EndObservedBoss('Lord Marrowgar','KILL','DBM_Kill');Now=Now+1;Frames[1].OnEvent(Frames[1],'COMBAT_LOG_EVENT_UNFILTERED',Now,'SPELL_AURA_APPLIED','Boss','Lord Marrowgar',0,'A','Alpha',0)")

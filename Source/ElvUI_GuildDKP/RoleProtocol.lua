@@ -86,6 +86,7 @@ function A.BeginRaidTemplate(id,roles,overrides,resolved)
  s.rewardState={bosses={},batches={},deferred={}};s.phase='RUNNING'
  s.successBoss=t.common.successBoss or A.DefaultTargetBoss and A.DefaultTargetBoss(t.raid)or ({ICC='The Lich King',RS='Halion',NAXX="Kel'Thuzad",EOE='Malygos',OS='Sartharion',TOC="Anub'arak",ONY='Onyxia'})[t.raid]
  s.autoSuccess=t.common.autoSuccess~=false;s.startedAt=time()
+ if A.InvalidateFinanceBlockers then A.InvalidateFinanceBlockers() end
  A.book.raids=A.book.raids or {};if active then A.book.raids[active.id]=active end
  A.session=s;A.book.live=s;A.book.raids[s.id]=s
  if A.InitializeConsumptionInventory then A.InitializeConsumptionInventory() end
@@ -324,6 +325,7 @@ function A.HandleRoleProtocol(kind,d,channel,sender)
   local grant=A.book.roleGrant
   if not A.VerifiedController(sender) and not (grant and grant.epoch==d.roles.epoch and A.Name(grant.rl)==key and A.Name(grant.lm)==A.Name(d.roles.lm)) then return true end
   if A.session and A.session.active and not A.session.rewardsClosed and A.session.id~=d.id then return true end
+  if A.InvalidateFinanceBlockers then A.InvalidateFinanceBlockers() end
   if A.session then A.book.raids=A.book.raids or {};A.book.raids[A.session.id]=A.session end
   if s and s.id==d.id then return true end
   local saved=A.book.raids and A.book.raids[d.id]
@@ -361,18 +363,33 @@ function A.HandleRoleProtocol(kind,d,channel,sender)
   return true
  elseif kind=='LM_RECOVERY' then
   if channel~='WHISPER' or not context(d,s) or key~=A.Name(s.roles.rl) or not A.GetRoster()[key] or me()~=A.Name(s.roles.lm) or not s.recoveryRequired or type(d.drops)~='table' or not A.RequiredReason(d.reason) then return true end
-  s.drops=A.Copy(d.drops);s.round=d.round and A.Copy(d.round) or nil
-  A.book.heldLoot=A.book.heldLoot or {}
-  for _,drop in ipairs(s.drops)do if drop.custody=='LM' and drop.status~='AWARDED'then drop.heldId=drop.id;A.book.heldLoot[drop.id]=A.Copy(drop)end end
-  s.serial=math.max(s.serial or 0,tonumber(d.serial) or 0)
-  s.revision=math.max(s.revision or 0,tonumber(d.revision)or 0)+1
-  for _,row in ipairs(d.loot or {})do A.RememberPublicLoot(row)end
-  s.recoveryHistory=s.recoveryHistory or {};s.recoveryHistory[#s.recoveryHistory+1]={actor=sender,at=time(),reason=d.reason,round=s.round and s.round.id}
-  if s.round and s.round.phase~='AWARD' then
-   local drop=A.FindDrop(s,s.round.drop);if drop then drop.status='WAIT';drop.started=nil end
-   s.round=nil;A.AnnounceLM('[GuildDKP] '..A.Text('A licit megszakítva.','The auction was cancelled.',true))
+  if A.InvalidateFinanceBlockers then A.InvalidateFinanceBlockers() end
+  -- Prepare the complete recovery projection before publishing any field.
+  -- In particular, a malformed later drop cannot replace the prior drop list
+  -- or install only the first held item before failing.
+  local drops=A.Copy(d.drops);local round=d.round and A.Copy(d.round) or nil
+  local held={}
+  for _,drop in ipairs(drops)do if drop.custody=='LM' and drop.status~='AWARDED'then drop.heldId=drop.id;held[drop.id]=A.Copy(drop)end end
+  local serial=math.max(s.serial or 0,tonumber(d.serial) or 0)
+  local revision=math.max(s.revision or 0,tonumber(d.revision)or 0)+1
+  local loot={};for _,row in ipairs(d.loot or {})do loot[#loot+1]=row end
+  local history=s.recoveryHistory or {}
+  assert(type(history)=='table','Invalid recovery history')
+  local entry={actor=sender,at=time(),reason=d.reason,round=round and round.id}
+  local interrupted=round and round.phase~='AWARD'
+  if interrupted then
+   local drop=A.FindDrop({drops=drops},round.drop);if drop then drop.status='WAIT';drop.started=nil end
+   round=nil
   end
-  s.recoveryRequired=nil;A.Touch(s);A.Publish(nil,nil,true);return true
+  local heldLoot=A.book.heldLoot or {}
+  if next(held)then assert(type(heldLoot)=='table','Invalid held loot')end
+  s.drops,s.round,s.serial,s.revision=drops,round,serial,revision
+  A.book.heldLoot=heldLoot;for id,drop in pairs(held)do heldLoot[id]=drop end
+  s.recoveryHistory=history;history[#history+1]=entry
+  s.recoveryRequired=nil;A.Touch(s)
+  for _,row in ipairs(loot)do A.RememberPublicLoot(row)end
+  if interrupted then A.AnnounceLM('[GuildDKP] '..A.Text('A licit megszakítva.','The auction was cancelled.',true))end
+  A.Publish(nil,nil,true);return true
  elseif kind=='FINANCE_SNAPSHOT' then
   if channel~='WHISPER' or not context(d,s) or not A.TrustedRolePeer(sender,'rl') or type(d.rows)~='table' then return true end
   if not A.Number(d.sequence,1,1000000000) or d.sequence<=(s.financeSequence or 0) then return true end

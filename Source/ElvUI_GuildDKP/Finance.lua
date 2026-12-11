@@ -27,6 +27,72 @@ function A.PendingFinanceOperations()
  for i=#index.ids,write,-1 do index.ids[i]=nil end
  return index.ids
 end
+-- Discover note-bearing references lazily, stopping at the first blocker.
+-- Never cache a negative result until every row has actually been examined.
+-- Lifecycle writers invalidate both RAM indexes; saved journals stay intact.
+local dropIndexes,rewardIndexes=setmetatable({},{__mode='k'}),setmetatable({},{__mode='k'})
+local nameOwner=A.Name
+local nilBank={}
+function A.InvalidateFinanceBlockers()
+ dropIndexes,rewardIndexes=setmetatable({},{__mode='k'}),setmetatable({},{__mode='k'})
+end
+local function dropRows(s)return s.drops end
+local function rewardRows(batch)return batch.rows or {} end
+local function dropBank(d)
+ local p=d.pending;if p and p.note then return true,A.Name(p.bank) end
+end
+local function rewardBank(r)
+ if r.note and not r.done then return true,r.bank end
+end
+local function indexedBlocker(indexes,owner,root,bank,except,rows,classify)
+ if not owner then return false end
+ if A.Name~=nameOwner then
+  -- Unknown normalization hooks retain a fresh read of their original input.
+  indexes[owner]=nil
+  for _,group in pairs(root or {})do for _,record in ipairs(rows(group))do
+   local active,key=classify(record);if active and key==bank and record~=except then return true end
+  end end
+  return false
+ end
+ local index=indexes[owner]
+ if not index or index.root~=root then
+  local iter,state,key=pairs(root or {})
+  index={root=root,banks={},groupIter=iter,groupState=state,groupKey=key};indexes[owner]=index
+ end
+ for _,record in ipairs(index.banks[bank==nil and nilBank or bank]or {})do
+  local active,key=classify(record);if active and key==bank and record~=except then return true end
+ end
+ while not index.complete do
+  if index.rowIter then
+   local key,record=index.rowIter(index.rowState,index.rowKey)
+   if key~=nil then
+    -- Read/classify before advancing: a failed row remains the next row on
+    -- retry, rather than turning a partial failed scan into a clean negative.
+    local active,recordBank=classify(record)
+    if active then
+     local bucketKey=recordBank==nil and nilBank or recordBank
+     local bucket=index.banks[bucketKey]or {};index.banks[bucketKey]=bucket;bucket[#bucket+1]=record
+    end
+    index.rowKey=key
+    if active and recordBank==bank and record~=except then return true end
+   else index.rowIter,index.rowState,index.rowKey=nil,nil,nil end
+  else
+   local key,group=index.groupIter(index.groupState,index.groupKey)
+   if key==nil then index.complete=true
+   else
+    local iter,state,first=ipairs(rows(group))
+    index.rowIter,index.rowState,index.rowKey=iter,state,first;index.groupKey=key
+   end
+  end
+ end
+ return false
+end
+local function storedDropBlocked(book,bank)
+ return indexedBlocker(dropIndexes,book,book.raids,bank,nil,dropRows,dropBank)
+end
+local function activeRewardBlocked(s,bank,except)
+ return indexedBlocker(rewardIndexes,s,s and s.rewardState and s.rewardState.batches,bank,except,rewardRows,rewardBank)
+end
 function A.FinancialBusy(bank,except)
  local f=store();bank=A.Name(bank)
  for _,id in ipairs(A.PendingFinanceOperations()) do
@@ -38,10 +104,7 @@ function A.FinancialBusy(bank,except)
   local n=d.pending and d.pending.note
   if n and A.Name(d.pending.bank or d.winner and d.winner.bank)==bank then return true end
  end
- for _,batch in pairs(s and s.rewardState and s.rewardState.batches or {}) do
-  for _,r in ipairs(batch.rows or {}) do if not r.done and r.note and r.bank==bank and r~=except then return true end end
- end
- return false
+ return activeRewardBlocked(s,bank,except)
 end
 function A.WriteMoneyNote(bank,deltaN,deltaB,pending,options)
  options=options or {};bank=A.Name(bank)
@@ -89,6 +152,7 @@ function A.WriteMoneyNote(bank,deltaN,deltaB,pending,options)
   if options.bankFlag~=nil then tail=options.bankFlag and ' G' or '' end
   local after=head..newN..middle..newB..tail
   if #after>31 then return nil,'NOTE_TOO_LONG' end
+  A.InvalidateFinanceBlockers()
   pending.note={before=row.raw,after=after,sent=0};n=pending.note
   pending.netDelta,pending.grossDelta,pending.beforeN,pending.beforeB,pending.afterN,pending.afterB=applied,deltaB,net,gross,newN,newB
  end
@@ -202,14 +266,8 @@ function A.FinanceTick()
   if op and op.state~='DONE' and op.state~='CANCELLED' and not first[op.bank] then
    first[op.bank]=true
    if op.state~='CONFLICT'and(A.CanProcessMoney and A.CanProcessMoney(op)or not A.CanProcessMoney and A.CanWrite())then
-   local blocked=false;local s=A.Active()
-   for _,raid in pairs(b.raids or {}) do
-    for _,d in ipairs(raid.drops) do if d.pending and d.pending.note and A.Name(d.pending.bank)==op.bank then blocked=true end end
-   end
-   for _,batch in pairs(s and s.rewardState and s.rewardState.batches or {}) do
-    for _,r in ipairs(batch.rows or {}) do if r.bank==op.bank and r.note and not r.done then blocked=true end end
-   end
-   if blocked then return end
+   local s=A.Active()
+   if storedDropBlocked(b,op.bank) or activeRewardBlocked(s,op.bank)then return end
    if op.expected and not op.note then
     local row=A.OfficerRow(op.bank)
     if not row or row.raw~=op.expected then op.state='CONFLICT';op.error='CONFLICT';return end
@@ -295,7 +353,7 @@ end
 function A.OfficerCredit(bank,amount,pending)
  if not A.Number(amount,1) then return nil,'INVALID_AMOUNT' end
  local f=store()
- for _,s in pairs(A.ActiveBook().raids or {})do for _,d in ipairs(s.drops)do if d.pending and d.pending.note and A.Name(d.pending.bank)==A.Name(bank)then return nil,A.Text('Átadás könyvelésére vár.','Waiting for delivery accounting.')end end end
+ if storedDropBlocked(A.ActiveBook(),A.Name(bank))then return nil,A.Text('Átadás könyvelésére vár.','Waiting for delivery accounting.')end
  for _,id in ipairs(A.PendingFinanceOperations()) do local op=f.operations[id];if op and op.bank==bank and op.state~='DONE' and op.state~='CANCELLED' then return nil,'WAIT_FINANCE' end end
  local n,err,g=A.WriteMoneyNote(bank,amount,amount,pending,{kind='REWARD',cap=pending.cap or (A.NetCap and A.NetCap() or A.Prefs().netCap) or 0})
  return n,err and A.FinanceError(err),g
