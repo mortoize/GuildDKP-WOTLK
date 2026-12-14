@@ -96,3 +96,5 @@ authority are required. Default Serialize/Deserialize/embed remain compatible.
 LM recovery now prepares all owned fields before publishing or announcing.
 Native StabilityMonitor/per-frame CPU/heap/GC and real raid/combat/ACK remain
 unmeasured here; compatibility fallback and final callbacks may be indivisible.
+
+Required compiler compatibility: the exact installer payload and inline XML scripts are checked by both pinned Lupa Lua 5.1 and LuaJIT 2.1 backends. Missing backends fail validation. Every LuaJIT function has a separate GC/numeric constant budget of 32768. Run `python -B -m unittest discover -s Development -p test_lua_compat.py` for the focused publisher regression. Native acceptance on both game clients remains separate.

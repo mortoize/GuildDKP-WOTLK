@@ -519,6 +519,15 @@
     ],
     [
       "Development/test_recovery_atomic.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lua_compat.py"
     ]
   ],
   "ci_dependencies": [

@@ -407,6 +407,8 @@
     "Development/serializer_iterator_fixture.py",
     "Development/test_cooperative_decode.py",
     "Development/test_serializer_iterator.py",
-    "Development/test_recovery_atomic.py"
+    "Development/test_recovery_atomic.py",
+    "Development/lua_compat.py",
+    "Development/test_lua_compat.py"
   ]
 }
