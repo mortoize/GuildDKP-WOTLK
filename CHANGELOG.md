@@ -1,3 +1,7 @@
+## 0.16.3-RC2 - 2026-12-14
+
+Adds mandatory Lua 5.1 and LuaJIT 2.1 compiler checks for installer Lua and inline XML scripts, with separate per-function constant budgets and required compiler backends. Existing gameplay behavior, data ownership and runtime compatibility contracts are preserved. This release carries the accepted compatibility task's build safeguards; no new native raid/server or quantitative performance acceptance is claimed.
+
 ## 0.16.3-RC1 - 2026-12-11
 
 Coalesces native loot context reads, bounds announcement/receiver work and cooperatively decodes reviewed Ace payloads with atomic recovery. Financial, sender, authority, freshness and queue guards remain intact. Optional AceSerializer iterator ABI1 is supplied by the separately released mortoize/ElvUI fork; legacy providers retain the compatible synchronous path. RC release of the previously installed performance candidate PerformanceS28_20261211_1. The user reports a game test without errors. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.
