@@ -10,6 +10,7 @@
     ".github/workflows/release.yml",
     ".gitignore",
     "CHANGELOG.md",
+    "COMPATIBILITY.md",
     "CONTRIBUTING.md",
     "Development/IntegrationFixtures/Mortoizes_GuildDKP_v0.11.0_beta2.zip",
     "Development/IntegrationFixtures/Mortoizes_GuildDKP_v0.13.0_RC3.zip",
@@ -413,6 +414,7 @@
     "docs/zhTW/management-test.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt"
+    "requirements-ci.txt",
+    "Development/elvui7_gate.py"
   ]
 }

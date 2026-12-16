@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_GuildDKP",
   "repository": "mortoize/GuildDKP-WOTLK",
-  "version": "0.16.5-RC1",
-  "previous_version": "0.16.4-RC2",
+  "version": "0.16.6-RC1",
+  "previous_version": "0.16.5-RC1",
   "roots": [
     "ElvUI_GuildDKP",
     "ElvUI_GuildDKP_Documentation"
@@ -336,7 +336,8 @@
     "ElvUI_GuildDKP/GroupLoot.lua": "Source/ElvUI_GuildDKP/GroupLoot.lua",
     "ElvUI_GuildDKP/RaidLootAPI.lua": "Source/ElvUI_GuildDKP/RaidLootAPI.lua",
     "ElvUI_GuildDKP/HistoryCanonical.lua": "Source/ElvUI_GuildDKP/HistoryCanonical.lua",
-    "ElvUI_GuildDKP/CommDecode.lua": "Source/ElvUI_GuildDKP/CommDecode.lua"
+    "ElvUI_GuildDKP/CommDecode.lua": "Source/ElvUI_GuildDKP/CommDecode.lua",
+    "ElvUI_GuildDKP/COMPATIBILITY.md": "COMPATIBILITY.md"
   },
   "tests": [
     [
@@ -534,6 +535,9 @@
     ],
     [
       "Development/test_config_byte_buffer.py"
+    ],
+    [
+      "Development/elvui7_gate.py"
     ]
   ],
   "ci_dependencies": [
@@ -541,10 +545,15 @@
       "repository": "ElvUI-WotLK/ElvUI",
       "directory": "_ElvUI_WotLK",
       "commit": "58ea24f7979740221389ce09685eb445723a6346"
+    },
+    {
+      "repository": "mortoize/ElvUI",
+      "commit": "52afcbcd0429596157ebaeb90d04e7b1916e48c0",
+      "directory": "_ElvUI7"
     }
   ],
   "dependency_addons": [],
-  "release_notes": "self-tested LuaJIT buffer reserve/commit byte writer for bounded configuration Base64 encoding and decoding. Same printable envelope, checksum, serializer, canonical padding, parser limits and Lua5.1 fallback. Own buffer storage only; no DLL/files/foreign memory or bank/note/history mutation. RC publication retains the tested Lua5.1/LuaJIT runtime. Offline/native performance and durability limits remain explicit.",
+  "release_notes": "ElvUI7 cohort compatibility: idempotent native options entry and native widget adapters; reviewed owner boundaries retained. See COMPATIBILITY.md. Native acceptance pending.",
   "previous_local_candidate": "0.16.0-RC2",
   "integration": {
     "required": true,
@@ -553,5 +562,11 @@
     "architecture": "Development/integration-architecture.json",
     "selection": "candidate_contracts",
     "schema": 2
+  },
+  "compatibility": {
+    "cohort": "2026.12.16-Mortoize-ElvUI7-RC1",
+    "elvui_api": 1,
+    "elvui_native_version": "7.01",
+    "source_commit": "4f7e28a5a26c5f462e64d339c493cc5fa8229e87"
   }
 }

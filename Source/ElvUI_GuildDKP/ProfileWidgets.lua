@@ -1,3 +1,8 @@
+-- Select only at the native constructor boundary; base retains its semantic kind.
+local function MortoizeNativeWidget(gui,kind)
+ if gui and gui.GetWidgetVersion and gui:GetWidgetVersion(kind..'-ElvUI')then return kind..'-ElvUI'end
+ return kind
+end
 local _,A=...
 local inputs=setmetatable({},{__mode='k'})
 local stageLabels=setmetatable({},{__mode='k'})
@@ -25,7 +30,7 @@ function A.ConfigurationHasFocus()
  return w and w.editbox and w.editbox:HasFocus()or false
 end
 local loader=CreateFrame('Frame');loader:RegisterEvent('ADDON_LOADED')
-loader:SetScript('OnEvent',function(_,_,name)if name=='ElvUI_OptionsUI'then A.RegisterProfileWidgets()end end)
+loader:SetScript('OnEvent',function(_,_,name)if name=='ElvUI_Options'then A.RegisterProfileWidgets()end end)
 function A.CommitProfileInputs()
  for edit in pairs(inputs)do if edit.HasFocus and edit:HasFocus()then edit:ClearFocus()end end
 end
@@ -42,7 +47,7 @@ function A.RegisterProfileWidgets()
  if (gui:GetWidgetVersion('MortoizeGuildDKPProfileInput')or 0)<2 then
  gui:RegisterWidgetType('MortoizeGuildDKPProfileInput',function()
   -- Keep the native wrapper, focus manager and pooling contract intact.
-  local w=gui:Create('EditBox');w.type='MortoizeGuildDKPProfileInput'
+  local w=gui:Create(MortoizeNativeWidget(gui,'EditBox'));w.type='MortoizeGuildDKPProfileInput'
   local acquire,release,setParent=w.OnAcquire,w.OnRelease,w.SetParent
   w.SetParent=function(self,parent)setParent(self,parent);A.SyncEditBackdrop(self.editbox,true)end
   w.frame:HookScript('OnShow',function()A.SyncEditBackdrop(w.editbox)end)

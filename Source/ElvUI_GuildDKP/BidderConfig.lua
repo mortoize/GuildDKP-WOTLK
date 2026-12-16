@@ -387,6 +387,6 @@ function A.BidderConfiguration()
  return {type='group',name=function() return __m('Licitáló') end,order=1,childGroups='tree',args=args}
 end
 function A.OpenBidderOptions()
- if E.ToggleOptionsUI then E:ToggleOptionsUI('mortoizeGuildDKP,bidder,loot')
+ if E.MortoizeOpenOptions then E:MortoizeOpenOptions('mortoizeGuildDKP,bidder,loot')
  else A.Message('/ec -> Mortoize GuildDKP -> Licitáló -> Raid és itemszabályok') end
 end

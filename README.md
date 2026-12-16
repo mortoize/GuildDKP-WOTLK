@@ -1,6 +1,6 @@
 <div align="center">
 
-**0.16.5-RC1**: Bounded configuration Base64 byte buffers on LuaJIT with the existing Lua5.1 fallback. Lua 5.1/LuaJIT compatibility is preserved.
+**0.16.6-RC1**: Bounded configuration Base64 byte buffers on LuaJIT with the existing Lua5.1 fallback. Lua 5.1/LuaJIT compatibility is preserved.
 
 # Mortoize's GuildDKP
 
@@ -88,3 +88,5 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+ElvUI7 feature candidate: see [required versions and upgrade/downgrade instructions](COMPATIBILITY.md). Native acceptance is pending.

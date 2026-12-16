@@ -410,5 +410,5 @@ function A.LMTick()
  end
 end
 function A.OpenLMSettings()
- if E.ToggleOptionsUI then E:ToggleOptionsUI('mortoizeGuildDKP,raid,current') else A.Message('/ec -> GuildDKP -> RL / Loot Master -> Raid indítása') end
+ if E.MortoizeOpenOptions then E:MortoizeOpenOptions('mortoizeGuildDKP,raid,current') else A.Message('/ec -> GuildDKP -> RL / Loot Master -> Raid indítása') end
 end

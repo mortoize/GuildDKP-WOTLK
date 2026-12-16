@@ -45,7 +45,7 @@ local function previewText()
  return table.concat(lines,'\n')
 end
 function A.OpenRoleSettings(section,page)
- if E.ToggleOptionsUI then E:ToggleOptionsUI('mortoizeGuildDKP,'..(section or 'raid')..(page and ','..page or '')) end
+ if E.MortoizeOpenOptions then E:MortoizeOpenOptions('mortoizeGuildDKP,'..(section or 'raid')..(page and ','..page or '')) end
 end
 function A.OpenLMSettings()A.OpenRoleSettings('lootMaster','auction')end
 local function templateArgs()

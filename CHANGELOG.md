@@ -1,3 +1,7 @@
+## 0.16.6-RC1
+
+ElvUI7 cohort adapters and compatibility documentation. Ingame acceptance pending.
+
 ## 2026-12-16: RC publication closure
 
 Bounded configuration Base64 byte buffers on LuaJIT with the existing Lua5.1 fallback. Current installer links and RC publication metadata now identify 0.16.5-RC1. Tested Lua/XML/TOC bytes are unchanged.

@@ -1,3 +1,8 @@
+-- Select only at the native constructor boundary; base retains its semantic kind.
+local function MortoizeNativeWidget(gui,kind)
+ if gui and gui.GetWidgetVersion and gui:GetWidgetVersion(kind..'-ElvUI')then return kind..'-ElvUI'end
+ return kind
+end
 local function __m(value) local L=_G["ElvUI_GuildDKP_DocumentationLocale"];return L and L:Source(value)or value end
 local _,A=...
 local T=A.Text
@@ -43,7 +48,7 @@ end
 function A.RegisterConfigTextWidget()
  local gui=LibStub and LibStub('AceGUI-3.0',true);if not gui or gui:GetWidgetVersion('MortoizeGuildDKPConfigText')then return end
  gui:RegisterWidgetType('MortoizeGuildDKPConfigText',function()
-  local w=gui:Create('MultiLineEditBox');w.type='MortoizeGuildDKPConfigText'
+  local w=gui:Create(MortoizeNativeWidget(gui,'MultiLineEditBox'));w.type='MortoizeGuildDKPConfigText'
   local acquire,release=w.OnAcquire,w.OnRelease
   w.OnAcquire=function(self)
    acquire(self)

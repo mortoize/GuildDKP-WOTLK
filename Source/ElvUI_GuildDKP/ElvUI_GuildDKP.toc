@@ -1,9 +1,10 @@
+## X-Mortoize-Cohort: 2026.12.16-Mortoize-ElvUI7-RC1
 ## Interface: 30300
 ## X-MWH-Provider: 1
 ## SavedVariablesPerCharacter:, MortoizeLocale_ElvUI_GuildDKP
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dGuildDKP|r
 ## Notes: Raid loot, DKP, licit, foglalas es jatekbeli szimulacio.
-## Version: 0.16.5-RC1
+## Version: 0.16.6-RC1
 ## Dependencies: ElvUI, ElvUI_GearLens
 ## OptionalDeps: ElvUI_GRM, ElvUI_InspectData, AtlasLoot, MerfinAtlasLoot, DBM-Core, Skada
 ## SavedVariables: ElvUI_MortoizeGuildDKPDB
