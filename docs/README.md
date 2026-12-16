@@ -1,6 +1,6 @@
 # ElvUI_GuildDKP
 
-> Documentation for version `0.16.3-RC2` (RC prerelease).
+> Documentation for version `0.16.5-RC1` (RC prerelease).
 
 ## Support development
 

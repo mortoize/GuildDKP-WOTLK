@@ -544,7 +544,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Development candidate: self-tested LuaJIT buffer reserve/commit byte writer for bounded configuration Base64 encoding and decoding. Same printable envelope, checksum, serializer, canonical padding, parser limits and Lua5.1 fallback. Own buffer storage only; no DLL/files/foreign memory or bank/note/history mutation. Native game review pending.",
+  "release_notes": "self-tested LuaJIT buffer reserve/commit byte writer for bounded configuration Base64 encoding and decoding. Same printable envelope, checksum, serializer, canonical padding, parser limits and Lua5.1 fallback. Own buffer storage only; no DLL/files/foreign memory or bank/note/history mutation. RC publication retains the tested Lua5.1/LuaJIT runtime. Offline/native performance and durability limits remain explicit.",
   "previous_local_candidate": "0.16.0-RC2",
   "integration": {
     "required": true,

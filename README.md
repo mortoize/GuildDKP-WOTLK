@@ -1,6 +1,6 @@
 <div align="center">
 
-Accepted Lua 5.1/LuaJIT optimization **0.16.4-RC2**. Normal operation accepted by the user; broader native/performance claims remain separate.
+**0.16.5-RC1**: Bounded configuration Base64 byte buffers on LuaJIT with the existing Lua5.1 fallback. Lua 5.1/LuaJIT compatibility is preserved.
 
 # Mortoize's GuildDKP
 
@@ -16,7 +16,7 @@ Accepted Lua 5.1/LuaJIT optimization **0.16.4-RC2**. Normal operation accepted b
 
 **Manage raid rewards, bidding, reservations and loot accounting through explicit organizer controls.**
 
-[Download](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.4-RC2/GuildDKP-WOTLK-0.16.4-RC2.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GuildDKP-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.5-RC1/GuildDKP-WOTLK-0.16.5-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GuildDKP-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -41,7 +41,7 @@ Accepted Lua 5.1/LuaJIT optimization **0.16.4-RC2**. Normal operation accepted b
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable RC ZIP:** [GuildDKP-WOTLK-0.16.4-RC2.zip](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.4-RC2/GuildDKP-WOTLK-0.16.4-RC2.zip)
+**Download the installable RC ZIP:** [GuildDKP-WOTLK-0.16.4-RC2.zip](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.5-RC1/GuildDKP-WOTLK-0.16.5-RC1.zip)
 
 Latest published installer: **0.16.4-RC2** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/GuildDKP-WOTLK/releases/tag/v0.16.4-RC2). Use the installer ZIP; GitHub's automatic source archive is for development.
 <!-- installer-download:end -->
@@ -88,5 +88,3 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-Development candidate **0.16.5-RC1** adds an optional owned LuaJIT byte buffer for configuration Base64. Native game review pending. Published links still identify accepted 0.16.4-RC2; format, original data and write authority remain.
