@@ -1,6 +1,14 @@
 local _,A=...
 -- Printable, bounded configuration data. Never evaluates imported Lua.
 A.ConfigLimits={profiles=200,raw=131072,encoded=262144,block=3072,processes=2,offers=10,timeout=60}
+-- Optional built-in LuaJIT buffer; original data format and Lua 5.1 path.
+local newTextBuffer
+do
+    if type(jit)=="table" and type(require)=="function" then
+        local ok,module=pcall(require,"string.buffer")
+        if ok and type(module)=="table" and type(module.new)=="function" then newTextBuffer=module.new end
+    end
+end
 local alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
 local decode={};for i=1,#alphabet do decode[alphabet:sub(i,i)]=i-1 end
 -- Some native AceSerializer revisions use locale-sensitive %c matching but
@@ -33,10 +41,11 @@ function A.ConfigChecksum(text)
  return string.format('%08x',b*65536+a)
 end
 local function encode64(text)
- local out={};for i=1,#text,3 do
+ local out={};local buffer=newTextBuffer and newTextBuffer();for i=1,#text,3 do
   local a,b,c=text:byte(i,i+2);local n=a*65536+(b or 0)*256+(c or 0)
-  out[#out+1]=alphabet:sub(math.floor(n/262144)%64+1,math.floor(n/262144)%64+1)..alphabet:sub(math.floor(n/4096)%64+1,math.floor(n/4096)%64+1)..(b and alphabet:sub(math.floor(n/64)%64+1,math.floor(n/64)%64+1)or '=')..(c and alphabet:sub(n%64+1,n%64+1)or '=')
- end;return table.concat(out)
+  local chunk=alphabet:sub(math.floor(n/262144)%64+1,math.floor(n/262144)%64+1)..alphabet:sub(math.floor(n/4096)%64+1,math.floor(n/4096)%64+1)..(b and alphabet:sub(math.floor(n/64)%64+1,math.floor(n/64)%64+1)or '=')..(c and alphabet:sub(n%64+1,n%64+1)or '=')
+  if buffer then buffer:put(chunk)else out[#out+1]=chunk end
+ end;return buffer and buffer:get()or table.concat(out)
 end
 local function decode64(text)
  if #text%4~=0 then return end

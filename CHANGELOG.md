@@ -268,3 +268,9 @@ Collection audit repairs and install-only runtime packaging. Data ownership and 
 ## Local 0.16.0-RC7 — guild performance (unpublished)
 
 Native original-client guild membership checks replace detailed roster walks for boolean questions. Shared Whisper library minor3 keeps group/friend paths and local-realm guards; no new mandatory addon dependency. Rank, level and note authorization paths retain their existing checks. Native startup/FPS/disconnect acceptance remains separate.
+
+## 0.16.4-RC1 development candidate
+
+Optional buffer for bounded configuration base64; original printable format/checksum/parser and finance data ownership unchanged.
+
+`python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.

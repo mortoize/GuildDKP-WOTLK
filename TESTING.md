@@ -98,3 +98,9 @@ Native StabilityMonitor/per-frame CPU/heap/GC and real raid/combat/ACK remain
 unmeasured here; compatibility fallback and final callbacks may be indivisible.
 
 Required compiler compatibility: the exact installer payload and inline XML scripts are checked by both pinned Lupa Lua 5.1 and LuaJIT 2.1 backends. Missing backends fail validation. Every LuaJIT function has a separate GC/numeric constant budget of 32768. Run `python -B -m unittest discover -s Development -p test_lua_compat.py` for the focused publisher regression. Native acceptance on both game clients remains separate.
+
+## 0.16.4-RC1 development candidate
+
+Optional buffer for bounded configuration base64; original printable format/checksum/parser and finance data ownership unchanged.
+
+`python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.
