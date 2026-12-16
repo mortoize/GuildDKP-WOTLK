@@ -104,3 +104,11 @@ Required compiler compatibility: the exact installer payload and inline XML scri
 Optional buffer for bounded configuration base64; original printable format/checksum/parser and finance data ownership unchanged.
 
 `python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.
+
+## 0.16.5-RC1: owned configuration byte buffer candidate
+
+Optional LuaJIT FFI + string.buffer reserve/commit path writes Base64 bytes directly into its own buffer. A four-byte local self-test gates the API and pointer type; missing/partial/denied capability keeps the existing buffer/string implementation. Encoding dispatch is capped at 131072 input bytes and decoding at 262144 encoded bytes; larger private inputs retain the original path. All bytes committed are initialized, no buffer mutation/yield occurs while a pointer is borrowed, the buffer remains anchored through commit, and its capacity is freed after extraction/error rejection. No DLL, native file, worker/callback or foreign-memory access.
+
+The original printable MGDKP-CONFIG:1 envelope, AceSerializer, checksum, canonical Base64 padding, tree/schema/size/depth limits and Lua5.1 path remain. Nothing imports/applies configuration automatically, or changes bank, journal, notes, live session, loot, communication authority or original saved-data ownership. `/reload`/client game acceptance remains separate; no quantified native FPS/RSS claim.
+
+`python -X utf8 -B Development/test_config_byte_buffer.py` compares accepted 0.16.4 behavior and an independent Base64 oracle on both real engines, source and actual ZIP via LUAJIT_KERNEL_ARCHIVE. It covers byte/boundary/tail/padding/error/capability behavior, bounded pointer lifetime and real serializer envelope checks. Full product and affected installer integration remain mandatory.

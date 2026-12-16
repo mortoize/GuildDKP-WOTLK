@@ -88,3 +88,5 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Development candidate **0.16.5-RC1** adds an optional owned LuaJIT byte buffer for configuration Base64. Native game review pending. Published links still identify accepted 0.16.4-RC2; format, original data and write authority remain.

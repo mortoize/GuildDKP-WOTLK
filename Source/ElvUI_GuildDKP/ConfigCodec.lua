@@ -40,7 +40,59 @@ function A.ConfigChecksum(text)
  local a,b=1,0;for i=1,#text do a=(a+text:byte(i))%65521;b=(b+a)%65521 end
  return string.format('%08x',b*65536+a)
 end
+-- Only our own buffer storage; no native DLL, file, callback or foreign address.
+local newByteBuffer,byteAlphabet,byteDecode
+do
+ if newTextBuffer and type(require)=='function'then
+  local ok,ffi=pcall(require,'ffi')
+  if ok and type(ffi)=='table'and type(ffi.istype)=='function'then
+   local buffer
+   local ready=pcall(function()
+    buffer=newTextBuffer();local p,n=buffer:reserve(4)
+    assert(ffi.istype('uint8_t *',p)and p~=nil and type(n)=='number'and n>=4)
+    p[0]=65;p[1]=0;p[2]=255;p[3]=90;buffer:commit(4)
+    assert(buffer:get()=='A\0\255Z');buffer:free()
+   end)
+   if not ready and buffer then pcall(function()buffer:free()end)end
+   if ready then
+    newByteBuffer=newTextBuffer;byteAlphabet={};byteDecode={}
+    for i=1,64 do local n=alphabet:byte(i);byteAlphabet[i]=n;byteDecode[n]=i-1 end
+   end
+  end
+ end
+end
+local function encodeBytes(text)
+ local size=math.floor((#text+2)/3)*4;if size==0 then return ''end
+ local buffer=newByteBuffer();local p,capacity=buffer:reserve(size)
+ assert(p~=nil and type(capacity)=='number'and capacity>=size,'Invalid own config buffer capacity')
+ local at=0
+ for i=1,#text,3 do
+  local a,b,c=text:byte(i,i+2);local n=a*65536+(b or 0)*256+(c or 0)
+  p[at]=byteAlphabet[math.floor(n/262144)%64+1];p[at+1]=byteAlphabet[math.floor(n/4096)%64+1]
+  p[at+2]=b and byteAlphabet[math.floor(n/64)%64+1]or 61;p[at+3]=c and byteAlphabet[n%64+1]or 61;at=at+4
+ end
+ buffer:commit(size);local result=buffer:get();buffer:free();return result
+end
+local function decodeBytes(text)
+ if #text%4~=0 then return end
+ local size=#text/4*3;if size==0 then return ''end
+ local buffer=newByteBuffer();local p,capacity=buffer:reserve(size)
+ assert(p~=nil and type(capacity)=='number'and capacity>=size,'Invalid own config buffer capacity')
+ local at=0
+ for i=1,#text,4 do
+  local x,y,z,w=text:byte(i,i+3);local a,b,c,d=byteDecode[x],byteDecode[y],byteDecode[z],byteDecode[w]
+  if not a or not b or z~=61 and not c or w~=61 and not d or z==61 and w~=61 or (z==61 or w==61)and i+3~=#text
+   or z==61 and b%16~=0 or w==61 and c and c%4~=0 then buffer:free();return end
+  local n=a*262144+b*4096+(c or 0)*64+(d or 0)
+  p[at]=math.floor(n/65536)%256;at=at+1
+  if c then p[at]=math.floor(n/256)%256;at=at+1 end
+  if d then p[at]=n%256;at=at+1 end
+ end
+ buffer:commit(at);local result=buffer:get();buffer:free();return result
+end
+
 local function encode64(text)
+ if newByteBuffer and #text<=131072 then return encodeBytes(text)end
  local out={};local buffer=newTextBuffer and newTextBuffer();for i=1,#text,3 do
   local a,b,c=text:byte(i,i+2);local n=a*65536+(b or 0)*256+(c or 0)
   local chunk=alphabet:sub(math.floor(n/262144)%64+1,math.floor(n/262144)%64+1)..alphabet:sub(math.floor(n/4096)%64+1,math.floor(n/4096)%64+1)..(b and alphabet:sub(math.floor(n/64)%64+1,math.floor(n/64)%64+1)or '=')..(c and alphabet:sub(n%64+1,n%64+1)or '=')
@@ -48,6 +100,7 @@ local function encode64(text)
  end;return buffer and buffer:get()or table.concat(out)
 end
 local function decode64(text)
+ if newByteBuffer and #text<=262144 then return decodeBytes(text)end
  if #text%4~=0 then return end
  local out={};for i=1,#text,4 do
   local x,y,z,w=text:sub(i,i),text:sub(i+1,i+1),text:sub(i+2,i+2),text:sub(i+3,i+3)

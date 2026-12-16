@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_GuildDKP",
   "repository": "mortoize/GuildDKP-WOTLK",
-  "version": "0.16.4-RC2",
-  "previous_version": "0.16.3-RC2",
+  "version": "0.16.5-RC1",
+  "previous_version": "0.16.4-RC2",
   "roots": [
     "ElvUI_GuildDKP",
     "ElvUI_GuildDKP_Documentation"
@@ -531,6 +531,9 @@
     ],
     [
       "Development/test_luajit_runtime.py"
+    ],
+    [
+      "Development/test_config_byte_buffer.py"
     ]
   ],
   "ci_dependencies": [
@@ -541,7 +544,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Optional buffer for bounded configuration base64; original printable format/checksum/parser and finance data ownership unchanged. Both Lua5.1 and LuaJIT supported; User accepted normal operation; no quantified FPS/full classical-client acceptance claimed. Installer links and accepted-state documentation refreshed.",
+  "release_notes": "Development candidate: self-tested LuaJIT buffer reserve/commit byte writer for bounded configuration Base64 encoding and decoding. Same printable envelope, checksum, serializer, canonical padding, parser limits and Lua5.1 fallback. Own buffer storage only; no DLL/files/foreign memory or bank/note/history mutation. Native game review pending.",
   "previous_local_candidate": "0.16.0-RC2",
   "integration": {
     "required": true,
