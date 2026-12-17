@@ -1,3 +1,5 @@
+> Current development candidate: `0.16.7-RC1`, reviewed with ElvUI `2026.12.17-Mortoize-RC4`. See [compatibility](COMPATIBILITY.md). Native acceptance is pending.
+
 <div align="center">
 
 **0.16.6-RC1**: Bounded configuration Base64 byte buffers on LuaJIT with the existing Lua5.1 fallback. Lua 5.1/LuaJIT compatibility is preserved.

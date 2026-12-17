@@ -24,6 +24,7 @@
     "Development/IntegrationFixtures/mrc_dkp_loot_bridge.lua",
     "Development/IntegrationPatches/CellPullInteger.json",
     "Development/LMConfig050.lua",
+    "Development/elvui7_gate.py",
     "Development/framexml_fixture.py",
     "Development/input_surface_fixture.py",
     "Development/integration-architecture.json",
@@ -48,6 +49,7 @@
     "Development/test_currency_loot.py",
     "Development/test_design_identity.py",
     "Development/test_display_labels.py",
+    "Development/test_ec_navigation.py",
     "Development/test_editbox_native.py",
     "Development/test_elvui_loot_owner.py",
     "Development/test_finance_blockers.py",
@@ -414,7 +416,6 @@
     "docs/zhTW/management-test.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt",
-    "Development/elvui7_gate.py"
+    "requirements-ci.txt"
   ]
 }

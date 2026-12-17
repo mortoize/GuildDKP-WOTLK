@@ -428,3 +428,5 @@
 # Owned LuaJIT byte buffer regressions and accepted reference.
 !/Development/test_config_byte_buffer.py
 !/Development/luajit_reference/ConfigCodec_v0164.lua
+
+!/Development/test_ec_navigation.py
