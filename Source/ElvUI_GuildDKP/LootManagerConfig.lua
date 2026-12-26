@@ -197,10 +197,10 @@ function A.LMOptions()
  delivery.note.set=function(_,v) if reserve() then local t=A.Trim(v):gsub('[\r\n|]',' ');if #t<=80 then reserve().note=t;notify() else A.Message('Legfeljebb 80 bájtos rövid megjegyzést adj meg.') end end end
  res.delivery=frame('Kinek és milyen feltételekkel?',3,delivery);res.delivery.disabled=noReserve;res.target.disabled=noReserve
  local controls={actions=frame('Loot és licit',1,{open=exe(__m('Loot manager ablak'),1,A.OpenRL),countdown=exe(__m('Visszaszámlálás indítása / újraindítása'),2,A.BeginLMCountdown),cancel=exe(__m('Cancel'),3,A.CancelLMAuction),restart=exe(__m('Restart'),4,A.RestartLMAuction),finish=exe(__m('Kör lezárása'),5,A.Finish),queue=text(A.LMQueueSummary,6),note=text(__m('Táskás loot: húzd a tárgyat az LM ablakra. A kereskedés utáni tényleges átadást a Kiosztás gombnál igazold vissza.'),7)})}
- local account={authority=frame('DKP-könyvelő · automatikus Loot Master',1,{
-  current=text(function() return 'Aktuális Loot Master: '..(A.Authority() or 'nincs kijelölve') end,1),
-  permission=text(function() return A.CanWrite() and 'Ezen a karakteren az officer-note könyvelés engedélyezett.' or 'Írni az aktuális Loot Master tud, officer-note írási joggal.' end,2),
-  info=text(__m('A Loot Mastert a kliens lootbeállítása határozza meg. Külön könyvelőnevet nem kell megadni. Loot Master-váltáskor a korábbi kezelő könyvelése leáll; a futó raid nem kerül át automatikusan.'),3)}),ledger=frame('Elszámolás és bónuszadatok',2,{status=text(A.RewardStatus,1),bonus=text(A.RaidBonusStatus,2)})}
+ local account={authority=frame('DKP-könyvelő',1,{
+  current=text(function() return 'Aktuális DKP-könyvelő: '..(A.Authority() or 'nincs kijelölve') end,1),
+  permission=text(function() return A.CanWrite() and 'Ezen a karakteren az Officer Note-könyvelés engedélyezett.' or 'Az aktuális DKP-könyvelő írhat, megfelelő Officer Note-joggal.' end,2),
+  info=text(__m('A DKP-könyvelőt az aktuális jogosultsági és raidkontextus határozza meg. Szerepkörös raidben az elfogadott RL könyvel; az LM a Loot kezeléséért felel. Az Officer Note-jogot minden írás előtt ellenőrzi a rendszer.'),3)}),ledger=frame('Elszámolás és bónuszadatok',2,{status=text(A.RewardStatus,1),bonus=text(A.RaidBonusStatus,2)})}
  local recovery={pending=choose(__m('Függő jóváírás'),1,function() local t={};for key,item in pairs(A.PendingRewardRows()) do t[key]=item.row.bank..' · '..item.batch.reason..' · +'..item.batch.amount end;return t end,function() return pendingReward end,function(v) pendingReward=v end),
  details=text(function() local i=pendingReward and A.PendingRewardRows()[pendingReward];if not i then return '' end;local row=A.OfficerRow(i.row.bank);return 'Előtte: '..i.row.note.before..'\nVárt: '..i.row.note.after..'\nAktuális: '..(row and row.raw or '?') end,2)}
  local function noRecovery() return not pendingReward or not A.PendingRewardRows()[pendingReward] end

@@ -430,3 +430,8 @@
 !/Development/luajit_reference/ConfigCodec_v0164.lua
 
 !/Development/test_ec_navigation.py
+
+# Reviewed Hungarian localization regression inputs.
+!/Development/hungarian_review.py
+!/Development/test_hungarian_review.py
+!/docs/hungarian-review.json

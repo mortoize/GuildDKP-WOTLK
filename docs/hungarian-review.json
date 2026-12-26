@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "policy": "wotlk-hungarian-localization/2026-12-26",
+  "reviewed_messages": {
+    "PASSZ_B0D047D6": {
+      "enUS": "Passz",
+      "huHU": "Passz",
+      "audit_id": "HU-022",
+      "category": "unrelated_content"
+    },
+    "UPGRADE_DFE9787A": {
+      "enUS": " upgrade · ",
+      "huHU": " upgrade · ",
+      "audit_id": "HU-137",
+      "category": "protected_name_or_term"
+    },
+    "UPGRADES_D63D959F": {
+      "enUS": " upgrades",
+      "huHU": " upgrade-ek",
+      "audit_id": "HU-138",
+      "category": "protected_name_or_term"
+    },
+    "HEROIC_4D9A10C2": {
+      "enUS": "Heroic",
+      "huHU": "Heroic",
+      "audit_id": "HU-139",
+      "category": "protected_name_or_term"
+    },
+    "ITEM_652BCC3A": {
+      "enUS": "Item",
+      "huHU": "Item",
+      "audit_id": "HU-140",
+      "category": "protected_name_or_term"
+    },
+    "ITEMLINK_VAGY_ITEM_ID_6DA1B115": {
+      "enUS": "Itemlink vagy item ID",
+      "huHU": "Itemlink vagy item ID",
+      "audit_id": "HU-141",
+      "category": "protected_name_or_term"
+    },
+    "MS_UPGRADES_A6B07030": {
+      "enUS": "MS upgrades",
+      "huHU": "MS upgrade-ek",
+      "audit_id": "HU-142",
+      "category": "protected_name_or_term"
+    },
+    "ITEM_77AACB59": {
+      "enUS": "item:",
+      "huHU": "item:",
+      "audit_id": "HU-143",
+      "category": "protected_name_or_term"
+    },
+    "BOSS_6A6AC838": {
+      "enUS": "Boss",
+      "huHU": "Boss",
+      "audit_id": "HU-144",
+      "category": "protected_name_or_term"
+    },
+    "A_DKP_BANKKAPCSOL_SI_K_RELMEDET_ELUTAS_TOTT_K_KERESD_17B30A57": {
+      "enUS": "Your DKP bank link request was rejected. Contact the DKP operator.",
+      "huHU": "A DKP-bankkapcsolási kérelmedet elutasították. Keresd a DKP-kezelőt.",
+      "audit_id": "HU-205",
+      "category": "source_pair_corruption"
+    },
+    "A_K_VETKEZ_DKP_K_R_S_EL_TT_V_RJ_T_M_SODPERCET_B5F117B0": {
+      "enUS": "Wait five seconds before the next DKP request.",
+      "huHU": "A következő DKP-kérés előtt várj öt másodpercet.",
+      "audit_id": "HU-206",
+      "category": "source_pair_corruption"
+    },
+    "AZONNALI_LOOT_F595A41E": {
+      "enUS": "Immediate loot",
+      "huHU": "Azonnali loot",
+      "audit_id": "HU-207",
+      "category": "source_pair_corruption"
+    },
+    "CSAK_AZONOS_REALM_KARAKTER_T_MOGATOTT_251C9613": {
+      "enUS": "Only characters on the same realm are supported.",
+      "huHU": "Csak azonos realmű karakter támogatott.",
+      "audit_id": "HU-208",
+      "category": "source_pair_corruption"
+    },
+    "MS_LICIT_E8A0D2F6": {
+      "enUS": "MS · licit ",
+      "huHU": "MS · licit ",
+      "audit_id": "HU-209",
+      "category": "meaning_or_operation"
+    },
+    "ONLY_LOCAL_REALM_CHARACTERS_ARE_SUPPORTED_C5687488": {
+      "enUS": "Only local-realm characters are supported.",
+      "huHU": "Csak azonos realmű karakter támogatott.",
+      "audit_id": "HU-210",
+      "category": "meaning_or_operation"
+    },
+    "SIMULATION_25_CD77E3C5": {
+      "enUS": "Simulation 25",
+      "huHU": "Szimuláció 25",
+      "audit_id": "HU-211",
+      "category": "meaning_or_operation"
+    },
+    "TESZT_GUILDDKP_RAIDLOOT_6948CDBC": {
+      "enUS": "TESZT · GuildDKP raidloot",
+      "huHU": "TESZT · GuildDKP raidloot",
+      "audit_id": "HU-212",
+      "category": "meaning_or_operation"
+    },
+    "MP_4863556D": {
+      "enUS": " s",
+      "huHU": " mp",
+      "audit_id": "HU-213",
+      "category": "source_pair_corruption"
+    },
+    "BOSS_ALAPJUTALOM_DKP_5E5CB563": {
+      "enUS": "Boss alapjutalom (DKP)",
+      "huHU": "Boss alapjutalom (DKP)",
+      "audit_id": "HU-214",
+      "category": "meaning_or_operation"
+    },
+    "THE_DESIGNATED_RL_CAN_WRITE_WITH_CURRENT_OFFICER_NOT_D6B1B411": {
+      "enUS": "The current DKP accountant can write with the required Officer Note permissions.",
+      "huHU": "Az aktuális DKP-könyvelő írhat, megfelelő Officer Note-joggal.",
+      "audit_id": "HU-294_context",
+      "category": "authority_context"
+    },
+    "OFFICER_NOTE_ACCOUNTING_IS_ENABLED_ON_THIS_CHARACTER_C67B01FE": {
+      "enUS": "Officer Note accounting is enabled on this character.",
+      "huHU": "Ezen a karakteren az Officer Note-könyvelés engedélyezett.",
+      "audit_id": "HU-294_context",
+      "category": "authority_context"
+    },
+    "FINANCE_WRITER_RL_FE721DE8": {
+      "enUS": "DKP accountant",
+      "huHU": "DKP-könyvelő",
+      "audit_id": "HU-294_context",
+      "category": "authority_context"
+    },
+    "CURRENT_LOOT_MASTER_B1CD55A3": {
+      "enUS": "Current DKP accountant: ",
+      "huHU": "Aktuális DKP-könyvelő: ",
+      "audit_id": "HU-294_context",
+      "category": "authority_context"
+    },
+    "THE_NATIVE_LOOT_METHOD_DETERMINES_DELIVERY_PERMISSIO_F891DC84": {
+      "enUS": "The current permission and raid context determines the DKP accountant. In a role-based raid the accepted RL handles accounting; the LM handles Loot. Officer Note permission is checked before each write.",
+      "huHU": "A DKP-könyvelőt az aktuális jogosultsági és raidkontextus határozza meg. Szerepkörös raidben az elfogadott RL könyvel; az LM a Loot kezeléséért felel. Az Officer Note-jogot minden írás előtt ellenőrzi a rendszer.",
+      "audit_id": "HU-294_context",
+      "category": "authority_context"
+    }
+  },
+  "excluded_source_literals": {},
+  "native_aliases": []
+}
