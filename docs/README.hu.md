@@ -1,15 +1,15 @@
 # GuildDKP-WOTLK
 
-> A `0.16.0-RC5` verzió dokumentációja (RC előkiadás).
+> A 0.16.8 stabil verzió dokumentációja.
 
 Guild DKP, raid loot operations and explicit permission-controlled workflows.
 
-Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.15.2-RC2.
+Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.16.8.
 
 <!-- installer-download:start -->
-**Telepíthető ZIP letöltése:** [GuildDKP-WOTLK-0.15.2-RC2.zip](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.8-RC1/GuildDKP-WOTLK-0.16.8-RC1.zip)
+**Telepíthető stabil ZIP** [GuildDKP-WOTLK-0.16.8.zip](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.8/GuildDKP-WOTLK-0.16.8.zip)
 
-[Kiadási leírás és SHA256 ellenőrzőösszeg](https://github.com/mortoize/GuildDKP-WOTLK/releases/tag/v0.15.2-RC2). Ez RC/beta prerelease; a ZIP tartós kiadási melléklet, bejelentkezés nélkül letölthető. A GitHub `releases/latest` rövidítése nem listáz prerelease-t. Az automatikus **Source code (zip)** fejlesztői forrás, nem a telepítő.
+[Kiadási leírás és SHA256-ellenőrzőösszeg](https://github.com/mortoize/GuildDKP-WOTLK/releases/tag/v0.16.8)
 <!-- installer-download:end -->
 
 

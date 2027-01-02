@@ -1,4 +1,4 @@
-> Current release candidate: `0.16.8-RC1`. Hungarian localization repaired and checked in Lua 5.1 and LuaJIT. Native rendering and live raid/server acceptance remain separate.
+> Stable release 0.16.8.
 
 <div align="center">
 
@@ -18,7 +18,7 @@
 
 **Manage raid rewards, bidding, reservations and loot accounting through explicit organizer controls.**
 
-[Download](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.8-RC1/GuildDKP-WOTLK-0.16.8-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GuildDKP-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.8/GuildDKP-WOTLK-0.16.8.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/GuildDKP-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -43,9 +43,9 @@
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable RC ZIP:** [GuildDKP-WOTLK-0.16.4-RC2.zip](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.8-RC1/GuildDKP-WOTLK-0.16.8-RC1.zip)
+**Stable installer** [GuildDKP-WOTLK-0.16.8.zip](https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.8/GuildDKP-WOTLK-0.16.8.zip)
 
-Latest published installer: **0.16.4-RC2** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/GuildDKP-WOTLK/releases/tag/v0.16.4-RC2). Use the installer ZIP; GitHub's automatic source archive is for development.
+[Release notes and SHA256 checksums](https://github.com/mortoize/GuildDKP-WOTLK/releases/tag/v0.16.8)
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

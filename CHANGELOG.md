@@ -1,3 +1,7 @@
+## 0.16.8 — 2027-01-02
+
+- Stable release based on 0.16.8-RC1. Includes the tested addon behavior with updated version metadata and installation links.
+
 ## 0.16.7-RC1 - 2026-12-17
 
 ## 0.16.8-RC1 — 2026-12-26
